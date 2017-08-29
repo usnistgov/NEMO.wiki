@@ -1,6 +1,4 @@
-# How to deploy NEMO
-
-## What you will need
+# What you will need
 
 NEMO is a standard Django/Python web application. The following components are **required** with a basic NEMO deployment:
 
@@ -18,7 +16,7 @@ These components are recommended for NEMO to work well:
   * **[SQLite](https://www.sqlite.org/)** will suffice for most organizations
   * **[PostgreSQL](https://www.postgresql.org/)** is recommended for larger organizations with hundreds of concurrent users
 
-## Recommended web server packages
+# Recommended web server packages
 
 NEMO can be deployed with any Python WSGI compatible web server, including Apache HTTPD, Nginx, Gunicorn, and more. Considerable effort was invested into evaluating these options, and the following configuration is the recommended deployment for NEMO:
 
