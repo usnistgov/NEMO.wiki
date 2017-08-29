@@ -1,6 +1,8 @@
 # Execute this command with root privileges:
 `yum -y install gcc wget sqlite-devel openssl-devel git`
 
+`useradd -c "NEMO" nemo`
+
 # Execute these commands as the `nemo` user (unprivileged):
 
 `cd /home/nemo`
