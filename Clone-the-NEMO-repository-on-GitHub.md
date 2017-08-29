@@ -10,4 +10,4 @@ Send the **public** key (`.ssh/id_rsa.pub`) to NIST. You'll be able to clone the
 
 Run this command from the `/home/nemo/` directory. The code will be downloaded from GitHub and deposited in a new folder named `/home/nemo/NEMO`:
 
-git clone git@github.com:usnistgov/NEMO.git
+`git clone git@github.com:usnistgov/NEMO.git`
