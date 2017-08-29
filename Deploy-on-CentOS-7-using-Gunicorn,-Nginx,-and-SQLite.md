@@ -1,9 +1,7 @@
-# Deploy on CentOS 7 using Gunicorn, Nginx, and SQLite
-
-## Execute this command with root privileges:
+# Execute this command with root privileges:
 `yum -y install gcc wget sqlite-devel openssl-devel git`
 
-## Execute these commands as the `nemo` user (unprivileged):
+# Execute these commands as the `nemo` user (unprivileged):
 
 `cd /home/nemo`
 
