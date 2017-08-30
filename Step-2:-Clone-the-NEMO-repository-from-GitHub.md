@@ -1,4 +1,4 @@
-# Generate a key pair for GitHub authentication
+# Generate a key pair for GitHub authentication (only needed during the beta test - this step will be removed when NEMO is fully open source)
 
 Run this command from the `/home/nemo/` directory:
 
