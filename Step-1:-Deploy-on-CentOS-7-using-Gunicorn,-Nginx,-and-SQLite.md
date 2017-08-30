@@ -1,4 +1,4 @@
-# Execute this command with root privileges:
+# Execute these commands with root privileges:
 `yum -y install gcc wget sqlite-devel openssl-devel git`
 
 `useradd -c "NEMO" nemo`
