@@ -2,6 +2,7 @@
 For the sake of simplicity, this guide assumes the following environment:
 
 * CentOS 7 (operating system)
+* Python 3.6
 * Gunicorn (Python WSGI server)
 * Nginx (static content server and reverse proxy)
 * SQLite (database)
