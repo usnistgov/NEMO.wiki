@@ -7,14 +7,9 @@ cd /home/nemo
 mkdir media static
 ```
 
-You'll need to generate a [secret key](https://docs.djangoproject.com/en/1.11/ref/settings/#std:setting-SECRET_KEY) which is used by Django for password and session hashing. Here is a small Python snippet that would help you generate a secret key that's 50 characters long.
+You'll need to generate a [secret key](https://docs.djangoproject.com/en/1.11/ref/settings/#std:setting-SECRET_KEY) which is used by Django for password and session hashing. The NEMO package comes with an executable script that assists with this. `nemo generate_secret_key` will output a random 50 character key to standard output, which can be redirected to a file. Reference this file in your `settings.py`.
 
-```
-from django.utils.crypto import get_random_string
-print(get_random_string(50, "abcdefghijklmnopqrstuvwxyz0123456789!@$%&=-+#(*_^)"))
-```
-
-You can run the code, and paste the result into a file named `django_secret_key.txt`. Reference this file in your `settings.py`.
+`nemo generate_secret_key > django_secret_key.txt`
 
 # Configure environment variables
 All Django projects (including NEMO) read in their configuration from one important file: `settings.py`. The Django [documentation states](https://docs.djangoproject.com/en/1.11/topics/settings/#designating-the-settings) you should specify the settings location using the environment variable `DJANGO_SETTINGS_MODULE`. The value of `DJANGO_SETTINGS_MODULE` should be in Python path syntax.
