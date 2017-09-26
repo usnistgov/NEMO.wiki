@@ -1,6 +1,6 @@
 Ensure the proper Python interpreter is available in your `PATH` environment variable using `which python`.
 
-If you need to, edit your .bashrc to set environment variables to point to the correct Python interpreter for the `nemo` user.
+If you need to, edit your `.bashrc` to set environment variables to point to the correct Python interpreter for the `nemo` user.
 
 ```
 PATH=/home/nemo/python/bin:$PATH
