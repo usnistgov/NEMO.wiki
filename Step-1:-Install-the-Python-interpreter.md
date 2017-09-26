@@ -1,3 +1,13 @@
+# Recommended environment
+For the sake of simplicity, this guide assumes the following environment:
+
+* CentOS 7 (operating system)
+* Gunicorn (Python WSGI server)
+* Nginx (static content server and reverse proxy)
+* SQLite (database)
+
+There is nothing to prevent you from using NEMO in a different environment, however, we have only tested NEMO in this production environment.
+
 # Install the Python 3.6 interpreter
 
 ## Execute these commands with root privileges:
