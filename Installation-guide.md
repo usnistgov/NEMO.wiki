@@ -35,6 +35,8 @@ cd /home/nemo
 rm -rf Python-3.6.2 Python-3.6.2.tgz
 ```
 
+Python is now installed in the `/home/nemo/python/` directory.
+
 # Configure environment variables
 
 You'll need to set some environment variables to specify the location of the Python interpreter, and where NEMO should read its settings from.
