@@ -78,3 +78,12 @@ cd /home/nemo/NEMO
 /home/nemo/python/bin/python3 manage.py makemigrations NEMO
 /home/nemo/python/bin/python3 manage.py migrate
 ```
+
+# "Run once" command
+
+`gunicorn --bind 127.0.0.1:9000 NEMO.wsgi:application`
+
+# TODO: add instructions for
+* systemd configuration (automatic startup on boot, and more)
+* ensure the firewall is open on TCP port 443
+* Nginx reverse proxy and static content server
