@@ -39,11 +39,11 @@ rm -rf Python-3.6.2 Python-3.6.2.tgz
 
 You'll need to set some environment variables to specify the location of the Python interpreter, and where NEMO should read its settings from.
 
-All Django projects (including NEMO) read in their configuration from one important file: `settings.py`. The Django [documentation states](https://docs.djangoproject.com/en/1.11/topics/settings/#designating-the-settings) you should specify the settings location using the environment variable `DJANGO_SETTINGS_MODULE`. The value of `DJANGO_SETTINGS_MODULE` should be in Python path syntax.
+All Django projects (including NEMO) read in their settings from one important file: `settings.py`. The Django [documentation states](https://docs.djangoproject.com/en/1.11/topics/settings/#designating-the-settings) you should specify the settings location using the environment variable `DJANGO_SETTINGS_MODULE`. The value of `DJANGO_SETTINGS_MODULE` should be in Python path syntax.
 
 Additionally, the settings file should be on the Python import search path. You will probably also need to set `PYTHONPATH` to the directory that contains the settings file. For example, if the file `settings.py` resides in the directory `/home/nemo/`, you would set `PYTHONPATH=/home/nemo` and `DJANGO_SETTINGS_MODULE=settings`.
 
-Edit `/home/nemo/.bashrc` to set environment variables to point to the correct Python interpreter for the `nemo` user by adding:
+Edit `/home/nemo/.bashrc` to set environment variables to point to the correct Python interpreter and settings by adding:
 
 ```
 PATH=/home/nemo/python/bin:$PATH
@@ -52,7 +52,7 @@ DJANGO_SETTINGS_MODULE="settings"
 export PATH PYTHONPATH DJANGO_SETTINGS_MODULE
 ```
 
-Refresh the environment variables by closing the bash terminal and reopening it. Ensure the proper Python interpreter is available in your `PATH` environment variable using `which python`... the first line of output should be `/home/nemo/python/bin`.
+Refresh the environment variables by closing the bash terminal and reopening it as the `nemo` user. Ensure the proper Python interpreter is available in your `PATH` environment variable using `which python`... the first line of output should be `/home/nemo/python/bin`.
 
 # Install NEMO
 
@@ -74,9 +74,9 @@ You'll need to generate a [secret key](https://docs.djangoproject.com/en/1.11/re
 # Create the database
 
 ```
-cd /home/nemo/NEMO
-/home/nemo/python/bin/python3 manage.py makemigrations NEMO
-/home/nemo/python/bin/python3 manage.py migrate
+cd /home/nemo/
+python3 manage.py makemigrations NEMO
+python3 manage.py migrate
 ```
 
 # "Run once" command
