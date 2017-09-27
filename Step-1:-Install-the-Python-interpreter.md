@@ -11,6 +11,8 @@ There is nothing to prevent you from using NEMO in a different environment, howe
 
 # Install the Python 3.6 interpreter
 
+Download and install the following packages in order to compile Python. Also create a `nemo` user which will run the NEMO application and web server.
+
 ## Execute these commands with root privileges:
 ```
 yum -y install gcc wget sqlite-devel openssl-devel git
@@ -18,6 +20,9 @@ useradd -c "NEMO" nemo
 ```
 
 ## Execute these commands as the `nemo` user (unprivileged):
+
+To compile and install Python...
+
 ```
 cd /home/nemo
 wget https://www.python.org/ftp/python/3.6.2/Python-3.6.2.tgz
