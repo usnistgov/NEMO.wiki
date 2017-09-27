@@ -1,5 +1,7 @@
 # Configure environment variables
 
+You'll need to set some environment variables to specify the location of the Python interpreter, and where NEMO should read its settings from.
+
 Edit `/home/nemo/.bashrc` to set environment variables to point to the correct Python interpreter for the `nemo` user by adding:
 
 ```
