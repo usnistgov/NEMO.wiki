@@ -60,7 +60,7 @@ Refresh the environment variables by closing the bash terminal and reopening it 
 
 # Set up filesystem and external dependencies
 
-You will need a place to store [media](https://docs.djangoproject.com/en/1.11/ref/settings/#std:setting-MEDIA_ROOT) and [static](https://docs.djangoproject.com/en/1.11/ref/settings/#std:setting-STATIC_ROOT) contact that NEMO uses:
+You will need a place to store [media](https://docs.djangoproject.com/en/1.11/ref/settings/#std:setting-MEDIA_ROOT) and [static](https://docs.djangoproject.com/en/1.11/ref/settings/#std:setting-STATIC_ROOT) content that NEMO uses:
 
 ```
 cd /home/nemo
