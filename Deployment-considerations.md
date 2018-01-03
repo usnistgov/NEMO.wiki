@@ -7,6 +7,8 @@ NEMO is a standard Django/Python web application. The following components are *
 * An external authentication server (usually LDAP or Kerberos) for NEMO to authenticate users against
   * A Kerberos keytab and service account if you choose to authenticate with Kerberos
 
+# Recommended infrastructure
+
 These components are recommended for NEMO to work well:
 
 * A dedicated computer or virtual machine to run NEMO
