@@ -1,5 +1,5 @@
 # Install and run NEMO
-Install and run NEMO with Docker is a quick and easy way to get start. NEMO Docker images can be found at [TODO DockerHub](https://hub.docker.com/).
+Installing and running NEMO with Docker is a quick and easy way to get start. NEMO Docker images can be found at [TODO DockerHub](https://hub.docker.com/).
 
 Assuming you already have [Docker](https://docs.docker.com/engine/installation/) installed, you can download and run NEMO with following command:
 
