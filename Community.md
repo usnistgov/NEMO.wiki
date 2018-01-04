@@ -1,4 +1,4 @@
-NEMO is intended to be a collaborative effort, primarily for nanofabrication labs, and for other labs in general. NIST welcomes ideas and discussion.
+NEMO is intended to be a collaborative effort, primarily for nanofabrication labs, and for other labs in general. NIST welcomes ideas, discussion, and questions on the [NEMO mailing list](https://groups.google.com/a/list.nist.gov/d/forum/nemo) hosted by Google Groups.
 
 # Contributions
 
