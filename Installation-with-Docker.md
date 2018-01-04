@@ -31,7 +31,7 @@ The `-v` option mounts your settings file `/home/user/mysettings.py` to containe
 
 ### Binding address
 
-NEMO in the container is running behind Gunicorn which is a Python WSGI http server. The default binding address of Gunicorn server is `0.0.0.0:9000`. It can be modified by setting BIND_ADDR environment variable when starting the container. For instance, changing the address to `0.0.0.0:8080`:
+NEMO in the container is running behind Gunicorn which is a Python WSGI http server. The default binding address of Gunicorn server is `0.0.0.0:9000`. It can be modified by setting `BIND_ADDR` environment variable when starting the container. For instance, changing the address to `0.0.0.0:8080`:
 
 ```
 $ docker run -p 8080:8080 -e "BIND_ADDR=0.0.0.0:8080" nanofab/nemo:latest
