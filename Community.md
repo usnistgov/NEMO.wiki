@@ -1,4 +1,4 @@
-NEMO is intended to be a collaborative effort, primarily for nanofabrication labs, and for other labs in general. NIST welcomes ideas and discussion via the NEMO email list, [nemo@list.nist.gov](nemo@list.nist.gov). The email list is hosted by Google Groups, so you can also [post to the list via the web interface](https://groups.google.com/a/list.nist.gov/d/forum/nemo).
+NEMO is intended to be a collaborative effort, primarily for nanofabrication labs, and for other labs in general. NIST welcomes ideas and discussion via the NEMO email list, [nemo@list.nist.gov](https://groups.google.com/a/list.nist.gov/d/forum/nemo). The email list is hosted by Google Groups.
 
 # Contributions
 
