@@ -11,7 +11,7 @@ where `-p 9000:9000` option maps the Docker container's 9000 port to your host's
 
 Now you can open NEMO with your web browser at address http://localhost:9000. You should be able to see the login page.
 
-# Customized configurations
+# Customize configurations
 
 There are several configurations can be customized including NEMO's settings file and binding address.
 
