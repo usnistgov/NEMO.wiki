@@ -1,4 +1,4 @@
-# Wiki table of contents
+# Table of contents
 
 ## Use the sidebar on the right to navigate...
 
