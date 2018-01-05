@@ -1,10 +1,10 @@
 # Install and run NEMO
-Installing and running NEMO with Docker is a quick and easy way to get start. NEMO Docker images can be found at [TODO DockerHub](https://hub.docker.com/).
+Installing and running NEMO with Docker is a quick and easy way to get start. NEMO Docker images can be found at [TODO DockerHub](https://hub.docker.com/r/dylanklomparens/nemo/).
 
 Assuming you already have [Docker](https://docs.docker.com/engine/installation/) installed, you can download and run NEMO with following command:
 
 ```
-$ docker run -p 9000:9000 nanofab/nemo
+$ docker run -p 9000:9000 dylanklomparens/nemo
 ```
 
 where `-p 9000:9000` option maps the Docker container's 9000 port to your host's 9000 port.
@@ -24,7 +24,7 @@ $ docker run -p 9000:9000 \
   -v /home/user/mysettings.py:/root/NEMO/mysettings.py \
   -e "PYTHONPATH=/root/NEMO" \
   -e "DJANGO_SETTINGS_MODULE=mysettings" \
-  nanofab/nemo
+  dylanklomparens/nemo
 ```
 
 The `-v` option mounts your settings file `/home/user/mysettings.py` to container at `/root/NEMO/mysettings.py`; `-e "PYTHONPATH=/root/NEMO"` option tells NEMO where to search your settings file (it's a Python file); `-e "DJANGO_SETTINGS_MODULE=mysettings"` option specifies the module name `mysettings` of the settings file.
@@ -34,5 +34,5 @@ The `-v` option mounts your settings file `/home/user/mysettings.py` to containe
 NEMO in the container is running behind Gunicorn which is a Python WSGI http server. The default binding address of Gunicorn server is `0.0.0.0:9000`. It can be modified by setting `BIND_ADDR` environment variable when starting the container. For instance, changing the address to `0.0.0.0:8080`:
 
 ```
-$ docker run -p 8080:8080 -e "BIND_ADDR=0.0.0.0:8080" nanofab/nemo
+$ docker run -p 8080:8080 -e "BIND_ADDR=0.0.0.0:8080" dylanklomparens/nemo
 ```
