@@ -83,7 +83,11 @@ python3 manage.py migrate
 
 # "Run once" command
 
-`gunicorn --bind 127.0.0.1:9000 NEMO.wsgi:application`
+To start NEMO on the command line: `gunicorn NEMO.wsgi:application`
+
+This will serve NEMO on the default address for Gunicorn: `127.0.0.1:8000`.
+
+To test NEMO by fetching the root URL, use: `curl 127.0.0.1:8000` or `curl localhost:8000`
 
 # TODO: add instructions for
 * systemd configuration (automatic startup on boot, and more)
