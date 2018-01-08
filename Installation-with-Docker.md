@@ -1,38 +1,34 @@
 # Install and run NEMO
-Installing and running NEMO with Docker is a quick and easy way to get start. NEMO Docker images can be found at [DockerHub](https://hub.docker.com/r/dylanklomparens/nemo/).
+Installing and running NEMO with Docker is a quick and easy way to get started. NEMO Docker images are hosted on [Docker Hub](https://hub.docker.com/r/dylanklomparens/nemo/).
 
 Assuming you already have [Docker](https://docs.docker.com/engine/installation/) installed, you can download and run NEMO with following command:
 
 ```
-$ docker run -p 9000:9000 dylanklomparens/nemo
+$ docker run --publish 8000:8000 dylanklomparens/nemo
 ```
 
-where `-p 9000:9000` option maps the Docker container's 9000 port to your host's 9000 port.
+where `--publish 8000:8000` option maps the Docker container's port 8000 to your host's 8000 port.
 
-Now you can open NEMO with your web browser at address http://localhost:9000. You should be able to see the login page.
+Now you can open NEMO with your web browser at address http://localhost:8000. You should be able to see the login page.
 
-# Customize configurations
+# Customizations
 
-There are several configurations can be customized including NEMO's settings file and binding address.
+NEMO's `settings.py` file and environment variables can be customized.
 
-### Settings file
-
-You can attach your setting file in your host file system to NEMO container and set environment variables to let the container use your setting file. The command is as follow:
+These command line arguments:
+* Attach your setting file in your host file system to the NEMO container, and...
+* Set environment variables to use the `settings.py` file
 
 ```
-$ docker run -p 9000:9000 \
-  -v /home/user/mysettings.py:/root/NEMO/mysettings.py \
-  -e "PYTHONPATH=/root/NEMO" \
-  -e "DJANGO_SETTINGS_MODULE=mysettings" \
+$ docker run --publish 8000:8000 \
+  --volume /home/user/settings.py:/root/NEMO/settings.py \
+  --env "PYTHONPATH=/root/NEMO" \
+  --env "DJANGO_SETTINGS_MODULE=settings" \
   dylanklomparens/nemo
 ```
 
-The `-v` option mounts your settings file `/home/user/mysettings.py` to container at `/root/NEMO/mysettings.py`; `-e "PYTHONPATH=/root/NEMO"` option tells NEMO where to search your settings file (it's a Python file); `-e "DJANGO_SETTINGS_MODULE=mysettings"` option specifies the module name `mysettings` of the settings file.
+The `--volume` option mounts your settings file `/home/user/settings.py` to container at `/root/NEMO/settings.py`.
 
-### Binding address
+The `--env "PYTHONPATH=/root/NEMO"` option tells NEMO where to search your settings file (it's a Python file)
 
-NEMO in the container is running behind Gunicorn which is a Python WSGI http server. The default binding address of Gunicorn server is `0.0.0.0:9000`. It can be modified by setting `BIND_ADDR` environment variable when starting the container. For instance, changing the address to `0.0.0.0:8080`:
-
-```
-$ docker run -p 8080:8080 -e "BIND_ADDR=0.0.0.0:8080" dylanklomparens/nemo
-```
+The `--env "DJANGO_SETTINGS_MODULE=settings"` option specifies the module name `settings` of the settings file.
