@@ -1,6 +1,6 @@
 Below is a sample `settings.py` file that will allow NEMO to run on your personal computer. These settings can be used without modification for development and testing of NEMO.
 
-The settings reference particular locations on the disk that must exist. You can either create these directories and files so that the settings will work, or you can change the settings to point to a new location:
+The settings reference particular locations on the disk that must exist. You can either create these directories and files so that the settings will work, or you can change the settings to point to a new location.
 
 For this settings file, all NEMO runtime data is kept in the NEMO folder of the root directory (`C:\` in Windows or `/` in Linux/Mac). To use the development `settings.py` file, create these directories and files first...
 
