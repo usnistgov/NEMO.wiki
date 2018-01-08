@@ -12,7 +12,7 @@ NEMO/
 |--- secrets/                     # Contains all passwords, certificates, and keys that NEMO uses
      |--- django_secret_key.txt   # Used by Django for hashing and signing
 |--- static/                      # JavaScript, images, and CSS
-|--- sqlite.db                    # SQLite database
+|--- sqlite.db                    # SQLite database - this is automatically created by NEMO (see deployment instructions)
 ```
 
 ## **Do not use these settings for a production NEMO deployment. Many of the security settings have been disabled.**
