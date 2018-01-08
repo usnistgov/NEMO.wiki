@@ -54,11 +54,11 @@ DJANGO_SETTINGS_MODULE="settings"
 export PATH PYTHONPATH DJANGO_SETTINGS_MODULE
 ```
 
-Refresh the environment variables by closing the bash terminal and reopening it as the `nemo` user. Ensure the proper Python interpreter is available in your `PATH` environment variable using `which python`... the first line of output should be `/home/nemo/python/bin`.
+Refresh the environment variables by closing the bash terminal and reopening it as the `nemo` user. Ensure the proper Python interpreter is available in your `PATH` environment variable using `which python3`... the first line of output should be `/home/nemo/python/bin`.
 
 # Install NEMO
 
-`pip3 install NEMO-0.0.0-py3-none-any.whl`
+`pip3 install git+https://github.com/usnistgov/NEMO.git`
 
 # Set up filesystem and external dependencies
 
