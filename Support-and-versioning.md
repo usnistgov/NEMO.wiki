@@ -14,4 +14,4 @@ Development support for NEMO at NIST is a limited resource. Therefore, NIST will
 
 If your organization plans to depend heavily on NEMO for lab management, it is prudent to plan appropriately to upgrade NEMO regularly, and stay current with the most recent version of the software.
 
-NIST is committed to making NEMO upgrades as simple as possible, and we welcome advice on the matter via the [NEMO email discussion list](mailto:nemo@list.nist.gov).
+NIST is committed to making NEMO upgrades as simple as possible, and we welcome advice on the matter via the [NEMO email discussion list](https://groups.google.com/a/list.nist.gov/d/forum/nemo).
