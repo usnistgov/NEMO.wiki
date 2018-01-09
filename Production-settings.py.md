@@ -23,8 +23,7 @@ _TO DO: discuss email, LDAP servers, allowed hosts, database (with dbshell), ext
 ## `settings.py` template for production deployment of NEMO
 ```
 # -------------------- Django settings for NEMO --------------------
-# These are standard Django settings that can safely be left unmodified,
-# and will work well for your organization in most cases. Documentation can be found at:
+# Customize these to suit your needs. Documentation can be found at:
 # https://docs.djangoproject.com/en/1.11/ref/settings/
 
 # Core settings
