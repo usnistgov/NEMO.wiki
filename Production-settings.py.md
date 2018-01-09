@@ -18,6 +18,9 @@ NEMO/
 |--- sqlite.db                    # SQLite database - this is automatically created by NEMO (see deployment instructions)
 ```
 
+_TO DO: discuss email, LDAP servers, allowed hosts, database (with dbshell), external certs_
+
+## `settings.py` template for production deployment of NEMO
 ```
 # -------------------- Django settings for NEMO --------------------
 # These are standard Django settings that can safely be left unmodified,
