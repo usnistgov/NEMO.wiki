@@ -6,5 +6,6 @@
 * Settings for ...
     * [Development & testing](https://github.com/usnistgov/NEMO/wiki/Development-&-test-settings.py)  
     * [Production](https://github.com/usnistgov/NEMO/wiki/Production-settings.py)  
+* [Community](https://github.com/usnistgov/NEMO/wiki/Community)
 * [Security policy](https://github.com/usnistgov/NEMO/wiki/Security-policy)  
 * [Support and versioning](https://github.com/usnistgov/NEMO/wiki/Support-and-versioning)  
