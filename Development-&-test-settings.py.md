@@ -10,7 +10,7 @@ NEMO/
 |--- email/                       # All emails NEMO would normally send are instead written here as text files
 |--- media/                       # Images and files uploaded to NEMO are stored here
 |--- secrets/                     # Contains all passwords, certificates, and keys that NEMO uses
-     |--- django_secret_key.txt   # Used by Django for hashing and signing
+|    |--- django_secret_key.txt   # Used by Django for hashing and signing
 |--- sqlite.db                    # SQLite database - this is automatically created by NEMO (see deployment instructions)
 ```
 
