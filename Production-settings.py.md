@@ -28,6 +28,8 @@ _TO DO: discuss email, LDAP servers, allowed hosts, database (with dbshell), ext
 # https://docs.djangoproject.com/en/1.11/ref/settings/
 
 # Core settings
+# DANGER: SETTING "DEBUG = True" ON A PRODUCTION SYSTEM IS EXTREMELY DANGEROUS.
+# ONLY SET "DEBUG = True" FOR DEVELOPMENT AND TESTING!!!
 DEBUG = False
 AUTH_USER_MODEL = 'NEMO.User'
 WSGI_APPLICATION = 'NEMO.wsgi.application'
