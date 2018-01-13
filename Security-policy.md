@@ -10,4 +10,4 @@ Once you’ve submitted an issue via email, you should receive an acknowledgment
 
 # How we disclose security issues
 
-When a security issue has been resolved and the NEMO code is patched, we will send a notification via the [nemo@list.nist.gov](https://groups.google.com/a/list.nist.gov/d/forum/nemo) email list that a security release of NEMO available.
+When a security issue has been resolved and the NEMO code is patched, we will send a notification via the [nemo@list.nist.gov](https://groups.google.com/a/list.nist.gov/d/forum/nemo) email list that a security release of NEMO is available.
