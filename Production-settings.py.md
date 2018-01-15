@@ -29,6 +29,9 @@ When you're ready to test your settings, you can [use `manage.py` to send a test
 
 If you get an error, or do not receive the test email, you can ask questions on the [NEMO email list](https://groups.google.com/a/list.nist.gov/forum/#!forum/nemo). If you encounter a problem that you think is particularly common, please help us by improving the documentation on this wiki.
 
+## Allowed hosts
+In a production deployment of NEMO, the site should be served from a domain name such as `nemo.example.org`. `ALLOWED_HOSTS` controls where NEMO site content can come from.
+
 _TO DO: discuss email, LDAP servers, allowed hosts, database (with dbshell), external certs_
 
 ## `settings.py` template for production deployment of NEMO
@@ -145,7 +148,7 @@ REST_FRAMEWORK = {
 # https://docs.djangoproject.com/en/1.11/ref/settings/
 
 ALLOWED_HOSTS = [
-	'.example.org',
+	'nemo.example.org',
 ]
 
 SERVER_EMAIL = 'NEMO Server Administrator <nemo.admin@example.org>'
