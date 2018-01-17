@@ -3,18 +3,22 @@ Below is a template for NEMO settings that would be suitable for production. The
 The settings reference particular locations on disk that must exist, and external services that must be available for NEMO to work properly. A single, consolidated directory that contains all NEMO runtime information is recommended. Here is the suggested directory strcuture and contents:
 
 ```
-NEMO/
+nemo/
 |
-|--- python/                      # Python 3.6+ interpreter with NEMO package installed
-|--- media/                       # Images and files uploaded to NEMO are stored here
-|--- secrets/                     # Contains all passwords, certificates, and keys that NEMO uses
-     |--- django_secret_key.txt   # Used by Django for hashing and signing
-     |--- database_password.txt   # To connect to the database
-     |--- nemo.example.org.key    # Private TLS key used for encryption
-     |--- nemo.example.org.crt    # Public TLS certificate, signed by a certificate authority
-     |--- Other certificates      # Other certificates, such as public TLS certs for email or LDAPS authentication
-|--- static/                      # JavaScript, images, and CSS
 |--- logs/                        # Optional: store all log files. (Recommended approach: don't store logs locally... instead, send them to a central logging server via syslog so your disk never overflows)
+|--- media/                       # Images and files uploaded to NEMO are stored here
+|--- nginx/                       # Reverse proxy and static content server
+|    |--- configuration           # Configuration file for Nginx
+|    |--- nginx                   # Nginx binary executable
+|--- python/                      # Python 3.6+ interpreter with NEMO package installed
+|--- secrets/                     # Contains all passwords, certificates, and keys that NEMO uses
+|    |--- django_secret_key.txt   # Used by Django for hashing and signing
+|    |--- database_password.txt   # To connect to the database
+|    |--- nemo.example.org.key    # Private TLS key used for encryption
+|    |--- nemo.example.org.crt    # Public TLS certificate, signed by a certificate authority
+|    |--- Other certificates      # Other certificates, such as public TLS certs for email or LDAPS authentication
+|--- static/                      # JavaScript, images, and CSS
+|--- settings.py                  # NEMO settings file
 |--- sqlite.db                    # SQLite database - this is automatically created by NEMO (see deployment instructions)
 ```
 
