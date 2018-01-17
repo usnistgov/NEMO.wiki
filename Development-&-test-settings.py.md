@@ -11,6 +11,7 @@ NEMO/
 |--- media/                       # Images and files uploaded to NEMO are stored here
 |--- secrets/                     # Contains all passwords, certificates, and keys that NEMO uses
 |    |--- django_secret_key.txt   # Used by Django for hashing and signing
+|--- settings.py                  # NEMO settings file
 |--- sqlite.db                    # SQLite database - this is automatically created by NEMO (see deployment instructions)
 ```
 
