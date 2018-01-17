@@ -105,24 +105,24 @@ ALLOWED_HOSTS = [
 ]
 
 EMAIL_BACKEND = 'django.core.mail.backends.filebased.EmailBackend'
-EMAIL_FILE_PATH = '/NEMO/email'
+EMAIL_FILE_PATH = '/nemo/email'
 
 TIME_ZONE = 'America/New_York'
 
 DATABASES = {
 	'default': {
 		'ENGINE': 'django.db.backends.sqlite3',
-		'NAME': '/NEMO/sqlite.db',
+		'NAME': '/nemo/sqlite.db',
 	}
 }
 
-STATIC_ROOT = '/NEMO/static'
+STATIC_ROOT = '/nemo/static'
 STATIC_URL = '/static/'
-MEDIA_ROOT = '/NEMO/media'
+MEDIA_ROOT = '/nemo/media'
 MEDIA_URL = '/media/'
 
 # Make this unique, and don't share it with anybody.
-SECRET_KEY = get_file_contents('/NEMO/secrets/django_secret_key.txt')
+SECRET_KEY = get_file_contents('/nemo/secrets/django_secret_key.txt')
 
 # -------------------- Third party Django addons for NEMO --------------------
 # These are third party capabilities that NEMO employs. They are documented on
@@ -157,12 +157,12 @@ LDAP_SERVERS = [
 	{
 		'url': 'ldap.another.org',
 		'domain': 'ANOTHER',
-		'certificate': '/NEMO/secrets/root.crt',
+		'certificate': '/nemo/secrets/root.crt',
 	},
 	{
 		'url': 'ldap.example.org',
 		'domain': 'EXAMPLE',
-		'certificate': '/NEMO/secrets/root.crt',
+		'certificate': '/nemo/secrets/root.crt',
 	},
 ]
 
