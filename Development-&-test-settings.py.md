@@ -5,7 +5,7 @@ The settings reference particular locations on the disk that must exist. You can
 For this settings file, all NEMO runtime data is kept in the NEMO folder of the root directory (`C:\` in Windows or `/` in Linux/Mac). To use the development `settings.py` file, create these directories and files first...
 
 ```
-NEMO/
+nemo/
 |
 |--- email/                       # All emails NEMO would normally send are instead written here as text files
 |--- media/                       # Images and files uploaded to NEMO are stored here
