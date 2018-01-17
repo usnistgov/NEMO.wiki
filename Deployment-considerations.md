@@ -1,6 +1,6 @@
 # What you will need
 
-NEMO is a standard Django/Python web application. The following components are **required** with a basic NEMO deployment:
+NEMO is a standard Django/Python web application. The following components are **required** for a production NEMO deployment:
 
 * **[Python 3.6](https://www.python.org/)** interpreter
 * TLS certificate for encrypted communication
