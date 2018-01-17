@@ -7,7 +7,7 @@ For the sake of simplicity, this guide assumes the following environment:
 * Nginx (static content server and reverse proxy)
 * SQLite (database)
 
-There is nothing to prevent you from using NEMO in a different environment, however, we have only tested NEMO in this production environment.
+There is nothing to prevent you from using NEMO in a different environment, however, the recommended components are tested and known to work well.
 
 # Install the Python 3.6 interpreter
 
