@@ -15,8 +15,9 @@ Download and install the following packages in order to compile Python. Also cre
 
 ## Execute these commands with root privileges:
 ```
-yum -y install gcc wget sqlite-devel openssl-devel git
-useradd -c "NEMO" nemo
+yum --assumeyes install gcc wget sqlite-devel openssl-devel git
+useradd --comment "NEMO" nemo
+su nemo
 ```
 
 ## Execute these commands as the `nemo` user (unprivileged):
@@ -25,14 +26,14 @@ To compile and install Python...
 
 ```
 cd /home/nemo
-wget https://www.python.org/ftp/python/3.6.2/Python-3.6.2.tgz
-tar xf Python-3.6.2.tgz
-cd Python-3.6.2/
+wget https://www.python.org/ftp/python/3.6.4/Python-3.6.4.tgz
+tar xf Python-3.6.4.tgz
+cd Python-3.6.4/
 ./configure --prefix=/home/nemo/python
 make
 make install
 cd /home/nemo
-rm -rf Python-3.6.2 Python-3.6.2.tgz
+rm -rf Python-3.6.4 Python-3.6.4.tgz
 ```
 
 Python is now installed in the `/home/nemo/python/` directory.
