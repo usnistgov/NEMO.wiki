@@ -15,7 +15,7 @@ nemo/
 |--- sqlite.db                    # SQLite database - this is automatically created by NEMO (see deployment instructions)
 ```
 
-These development settings are not intended to be used with a static content server or reverse proxy. This is a major difference between the development and production settings. You should use a static content server and reverse proxy in production. Nginx is recommended because it is easy to configure and use.
+These development settings are not intended to be used with a static content server or reverse proxy. Static content is served by the Python WSGI server when `DEBUG = True`. This is a major difference between the development and production settings. You should use a static content server and reverse proxy in production. Nginx is recommended because it is easy to configure and use.
 
 ## **Do not use these settings for a production NEMO deployment. Many of the security settings have been disabled.**
 
