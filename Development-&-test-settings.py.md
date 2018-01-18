@@ -99,11 +99,6 @@ def get_file_contents(path):
 	with open(path) as f:
 		return f.read().strip()
 
-ALLOWED_HOSTS = [
-	'localhost',
-	'127.0.0.1',
-]
-
 EMAIL_BACKEND = 'django.core.mail.backends.filebased.EmailBackend'
 EMAIL_FILE_PATH = '/nemo/email'
 
