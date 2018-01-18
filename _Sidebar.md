@@ -9,3 +9,4 @@
 * [Community](https://github.com/usnistgov/NEMO/wiki/Community)
 * [Security policy](https://github.com/usnistgov/NEMO/wiki/Security-policy)  
 * [Support and versioning](https://github.com/usnistgov/NEMO/wiki/Support-and-versioning)  
+* [Dependencies](https://github.com/usnistgov/NEMO/wiki/Dependencies)  
