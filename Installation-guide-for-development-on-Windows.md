@@ -50,7 +50,4 @@ You may be prompted with a Windows Security Alert. Click "Allow access". This al
 
 ![Windows Security Alert](https://github.com/usnistgov/NEMO/blob/master/documentation/windows_security_alert.png)
 
-You will also be prompted to choose the visual style you like for the IDE. Select your preference and continue.
-
-![Style settings](https://github.com/usnistgov/NEMO/blob/master/documentation/pycharm_initial_configuration.png)
-
+There are a number of introductory screens for PyCharm, such as selecting a visual style. Select your preferences and proceed.
