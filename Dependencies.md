@@ -22,7 +22,7 @@ Latest stable NEMO version:
 | [DateTimePicker](https://github.com/Eonasdan/bootstrap-datetimepicker) | JavaScript | 4.17.43 | ![](https://badge.fury.io/gh/Eonasdan%2Fbootstrap-datetimepicker.svg) | GitHub |
 | [FullCalendar](http://fullcalendar.io/download/) | JavaScript | 2.7.3 | ![](https://badge.fury.io/js/fullcalendar.svg) | GitHub |
 | [PickADate](http://amsul.github.io/pickadate.js) | JavaScript | 3.5.6 | ![](https://badge.fury.io/gh/amsul%2Fpickadate.js.svg) | GitHub |
-| [jQuery](http://jquery.com/download/) | JavaScript | 2.1.3 | ![](https://badge.fury.io/gh/jquery%2Fjquery.svg) | GitHub |
+| [jQuery](http://jquery.com/download/) | JavaScript | 2.1.3 | ![](https://badge.fury.io/js/jquery.svg) | GitHub |
 | [Moment](http://momentjs.com/) | JavaScript | 2.10.2 | ![](https://badge.fury.io/js/moment.svg) | GitHub |
 | [TypeAhead](https://twitter.github.io/typeahead.js/) | JavaScript | 0.10.5 | ![](https://badge.fury.io/gh/twitter%2Ftypeahead.js.svg) | GitHub |
 
