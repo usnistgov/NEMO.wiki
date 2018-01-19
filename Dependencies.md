@@ -30,8 +30,8 @@ Latest stable NEMO version:
 | Name | Language | Current version | Source |
 | --- | --- | --- | --- |
 | cx_Oracle | Python | ![](https://badge.fury.io/py/cx_Oracle.svg) | pip |
-| django-debug-toolbar | Python | ![](https://badge.fury.io/py/cx_Oracle.svg) | pip |
-| gunicorn | Python | ![](https://badge.fury.io/py/cx_Oracle.svg) | pip |
+| django-debug-toolbar | Python | ![](https://badge.fury.io/py/django-debug-toolbar.svg) | pip |
+| gunicorn | Python | ![](https://badge.fury.io/py/gunicorn.svg) | pip |
 | [Nginx](http://nginx.org/en/download.html) | C | 1.12.2 as of January 2018 | Direct download |
 | [OpenSSL](https://www.openssl.org/source/) | C | 1.1.0g as of January 2018 | Direct download |
 
