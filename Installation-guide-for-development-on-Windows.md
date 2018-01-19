@@ -9,15 +9,21 @@ Open your web browser and navigate to [https://www.python.org/](https://www.pyth
 
 Run the installer. The following tweaks are recommended when installing Python, and this guide will assume you follow these recommendations:
 * Click "Customize installation"
-* Check the following boxes
-  * Documentation
-  * pip
-  * Python test suite
-* Uncheck the following boxes
-  * tcl/tk and IDLE
-  * py launcher
-  * for all users (requires elevation)
-* Change the install location to `C:\Python36`
+* Under Optional Features
+  * Check the following boxes
+    * Documentation
+    * pip
+    * Python test suite
+  * Uncheck the following boxes
+    * tcl/tk and IDLE
+    * py launcher
+    * for all users (requires elevation)
+  * Change the install location to `C:\Python36`
+* Under Advanced Options
+  * Check the following boxes
+    * Precompile standard library
+    * Install for all users
+  * Uncheck all other boxes for Advanced Options
 
 ![Customize installation](https://github.com/usnistgov/NEMO/blob/master/documentation/install_python_1.png)
 
