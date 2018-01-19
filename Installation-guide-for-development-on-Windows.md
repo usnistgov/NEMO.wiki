@@ -1,6 +1,19 @@
 This guide covers how to install NEMO on your Microsoft Windows personal computer, and what tools are most useful for testing and development. Once installed, you can safely try out new features and settings for NEMO, and gain insight into NEMO's internal operation with a debugger. Best practices and helpful tips are also discussed.
 
+It can take up to 4 hours to completely work through this guide. Make sure you're comfortable, and preferably can't be interrupted.
+
+# Upfront requirements
+
 **You will need Administrator access to your computer to proceed.**
+
+**You will need a GitHub account to proceed.** You can create an account at [https://github.com/](https://github.com/).
+
+Three software programs are necessary to run NEMO on your personal computer:
+* The Python programming language
+* Git version control
+* PyCharm Integrated Development Environment
+
+If you already have this software installed then proceed to step # to download, configure, and run NEMO.
 
 # Step 1: install Python 3.6+
 Open your web browser and navigate to [https://www.python.org/](https://www.python.org/). Find `Download` from the site's menubar, and download the latest version of Python 3.
