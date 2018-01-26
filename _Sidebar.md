@@ -19,7 +19,7 @@
 
 ***
 
-### Policies and (mostly) non-technical information
+### Policies and general information
 
 * [Community](https://github.com/usnistgov/NEMO/wiki/Community)
 * [Security policy](https://github.com/usnistgov/NEMO/wiki/Security-policy)
