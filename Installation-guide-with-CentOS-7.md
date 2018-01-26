@@ -1,3 +1,7 @@
+This guide is intended for setting up a **production instance of NEMO**. See the [desktop development guide](https://github.com/usnistgov/NEMO/wiki/Installation-guide-for-desktop-development-on-Windows) if you just want to try out NEMO and explore its features.
+
+This guide assumes you have the CentOS 7 operating system installed, and nothing else.
+
 # Recommended environment
 For the sake of simplicity, this guide assumes the following environment:
 
@@ -8,8 +12,6 @@ For the sake of simplicity, this guide assumes the following environment:
 * SQLite (database)
 
 There is nothing to prevent you from using NEMO in a different environment, however, the recommended components are tested and known to work well.
-
-**This guide assumes that only the CentOS 7 operating system is installed, and will walk you through installing the remaining components.**
 
 # Install the Python 3.6 interpreter
 
