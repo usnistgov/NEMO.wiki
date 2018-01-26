@@ -63,16 +63,18 @@ export PATH PYTHONPATH DJANGO_SETTINGS_MODULE
 
 Refresh the environment variables by closing the bash terminal and reopening it as the `nemo` user. Ensure the proper Python interpreter is available in your `PATH` environment variable using `which python3`... the first line of output should be `/home/nemo/python/bin`.
 
-# Install NEMO
+# Install NEMO and Gunicorn
 
-`pip3 install git+https://github.com/usnistgov/NEMO.git`
+`pip3 install git+https://github.com/usnistgov/NEMO.git gunicorn`
 
-Below is a template for NEMO settings that would be suitable for production. The settings **must be customized appropriately for your organization**. This is the single most important file for NEMO to run properly, and you should take your time to ensure it is correct. Furthermore, it's probably the most likely place where things can go wrong when configured improperly. So grab a coffee, take your time, and be thorough when crafting this file for your organization. In order to make things easier, several methods are described below to test your configuration and ensure it's working properly.
+# Runtime information and settings customization
+
+Below is a template for NEMO settings that would be suitable for production. The settings **must be customized appropriately for your organization**. This is the single most important file for NEMO to run properly, and you should take your time to ensure it is correct. Furthermore, it's probably the most likely place where things can go wrong when configured improperly. So grab a coffee, take your time, and be thorough when crafting this file for your organization. In order to make things easier, several methods are described on the [Initialization wiki page](https://github.com/usnistgov/NEMO/wiki/Initialization) to test your configuration and ensure it's working properly.
 
 The settings reference particular locations on disk that must exist, and external services that must be available for NEMO to work properly. A single, consolidated directory that contains all NEMO runtime information is recommended. Here is the suggested directory strcuture and contents:
 
 ```
-nemo/
+/home/nemo/
 |
 |--- logs/                        # Optional: store all log files. (Recommended approach: don't store logs locally... instead, send them to a central logging server via syslog so your disk never overflows)
 |--- media/                       # Images and files uploaded to NEMO are stored here
@@ -81,8 +83,6 @@ nemo/
 |    |--- nginx                   # Nginx binary executable
 |--- python/                      # Python 3.6+ interpreter with NEMO package installed
 |--- secrets/                     # Contains all passwords, certificates, and keys that NEMO uses
-|    |--- django_secret_key.txt   # Used by Django for hashing and signing
-|    |--- database_password.txt   # To connect to the database
 |    |--- nemo.example.org.key    # Private TLS key used for encryption
 |    |--- nemo.example.org.crt    # Public TLS certificate, signed by a certificate authority
 |    |--- Other certificates      # Other certificates, such as public TLS certs for email or LDAPS authentication
@@ -91,21 +91,9 @@ nemo/
 |--- sqlite.db                    # SQLite database - this is automatically created by NEMO (see deployment instructions)
 ```
 
-## Testing email settings
-Much of NEMO's functionality relies on sending emails, so it is important to ensure it interfaces correctly with your organization's email server. The Django documentation contains a [reference of all email related settings](https://docs.djangoproject.com/en/1.11/ref/settings/#email-backend) that can be configured for NEMO. All the relevant settings begin with `EMAIL_`. The most important ones to configure are, `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_USE_TLS`, and `EMAIL_SSL_CERTFILE`.
+Create a `logs` directory if you intend to store logs on the web server. Alternatively, you can configure NEMO to send logs to syslog, and redirect the output to a centralized log server... however, this is outside the scope installing NEMO and is not discussed here.
 
-We highly recommend using TLS when sending email. This prevents unauthorized parties from intercepting, reading, or modifying emails.
-
-When you're ready to test your settings, you can [use `manage.py` to send a test email](https://docs.djangoproject.com/en/1.11/ref/django-admin/#sendtestemail). Configure your settings.py first. Then, from the command line, source any environment variables you might need, and invoke `manage.py`:
-
-`python manage.py sendtestemail you@example.org`
-
-If you get an error, or do not receive the test email, you can ask questions on the [NEMO email list](https://groups.google.com/a/list.nist.gov/forum/#!forum/nemo). If you encounter a problem that you think is particularly common, please help us by improving the documentation on this wiki.
-
-## Allowed hosts
-In a production deployment of NEMO, the site should be served from a domain name such as `nemo.example.org`. `ALLOWED_HOSTS` controls where NEMO site content can come from.
-
-_TO DO: discuss email, LDAP servers, allowed hosts, database (with dbshell), external certs_
+Create directories `media`, `static`, and `secrets`. Each of these directories will be referenced in the `settings.py` file.
 
 ## `settings.py` template for production deployment of NEMO
 ```
@@ -197,11 +185,6 @@ TEMPLATES = [
 ]
 
 
-def get_file_contents(path):
-	with open(path) as f:
-		return f.read().strip()
-
-
 # -------------------- Third party Django addons for NEMO --------------------
 # These are third party capabilities that NEMO employs. They are documented on
 # the respective project sites. Only customize these if you know what you're doing.
@@ -244,20 +227,20 @@ DATABASES = {
 		'ENGINE': 'django.db.backends.postgresql',
 		'NAME': 'NEMO',
 		'USER': 'NEMO',
-		'PASSWORD': get_file_contents('/path/to/secrets/database_password.txt'),
+		'PASSWORD': None,  # Replace this with an actual password. You can generate one using 'nemo generate_secret_key' on the command line.
 		'HOST': 'database.example.org',
 		'PORT': '5432',
 		'CONN_MAX_AGE': 60,  # seconds
 	}
 }
 
-STATIC_ROOT = '/path/to/static/'
+STATIC_ROOT = '/home/nemo/static/'
 STATIC_URL = '/static/'
-MEDIA_ROOT = '/path/to/media/'
+MEDIA_ROOT = '/home/nemo/media/'
 MEDIA_URL = '/media/'
 
 # Make this unique, and don't share it with anybody.
-SECRET_KEY = get_file_contents('/path/to/secrets/django_secret_key.txt')
+SECRET_KEY = None  # Replace this with an actual secret key. You can generate one using 'nemo generate_secret_key' on the command line.
 
 LOGGING = {
 	'version': 1,
@@ -270,12 +253,12 @@ LOGGING = {
 		'error_file': {
 			'level': 'WARNING',
 			'class': 'logging.FileHandler',
-			'filename': '/path/to/logs/django_error.log'
+			'filename': '/home/nemo/logs/django_error.log'
 		},
 		'security_file': {
 			'level': 'INFO',
 			'class': 'logging.FileHandler',
-			'filename': '/path/to/logs/django_security.log'
+			'filename': '/home/nemo/logs/django_security.log'
 		},
 	},
 	'loggers': {
@@ -312,12 +295,12 @@ LDAP_SERVERS = [
 	{
 		'url': 'ldap.another.org',
 		'domain': 'ANOTHER',
-		'certificate': '/path/to/secrets/root.crt',
+		'certificate': '/home/nemo/secrets/root.crt',
 	},
 	{
 		'url': 'ldap.example.org',
 		'domain': 'EXAMPLE',
-		'certificate': '/path/to/secrets/root.crt',
+		'certificate': '/home/nemo/secrets/root.crt',
 	},
 ]
 
