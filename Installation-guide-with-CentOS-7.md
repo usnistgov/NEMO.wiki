@@ -9,6 +9,8 @@ For the sake of simplicity, this guide assumes the following environment:
 
 There is nothing to prevent you from using NEMO in a different environment, however, the recommended components are tested and known to work well.
 
+**This guide assumes that only the CentOS 7 operating system is installed, and will walk you through installing the remaining components.**
+
 # Install the Python 3.6 interpreter
 
 Download and install the following packages in order to compile Python. Also create a `nemo` user which will run the NEMO application and web server.
