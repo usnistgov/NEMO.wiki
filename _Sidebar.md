@@ -5,7 +5,7 @@
 ### Setup and use
 
 * [Deployment considerations](https://github.com/usnistgov/NEMO/wiki/Deployment-considerations)
-* Installation guides
+* Installation guides for ...
     * [Docker](https://github.com/usnistgov/NEMO/wiki/Installation-with-Docker)
     * [CentOS 7](https://github.com/usnistgov/NEMO/wiki/Installation-guide-with-CentOS-7)
     * [Desktop development](https://github.com/usnistgov/NEMO/wiki/Installation-guide-for-desktop-development-on-Windows)
