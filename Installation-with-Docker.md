@@ -22,22 +22,6 @@ nemo/
 |--- sqlite.db                    # SQLite database - this is automatically created by NEMO (see deployment instructions)
 ```
 
-## Testing email settings
-Much of NEMO's functionality relies on sending emails, so it is important to ensure it interfaces correctly with your organization's email server. The Django documentation contains a [reference of all email related settings](https://docs.djangoproject.com/en/1.11/ref/settings/#email-backend) that can be configured for NEMO. All the relevant settings begin with `EMAIL_`. The most important ones to configure are, `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_USE_TLS`, and `EMAIL_SSL_CERTFILE`.
-
-We highly recommend using TLS when sending email. This prevents unauthorized parties from intercepting, reading, or modifying emails.
-
-When you're ready to test your settings, you can [use `manage.py` to send a test email](https://docs.djangoproject.com/en/1.11/ref/django-admin/#sendtestemail). Configure your settings.py first. Then, from the command line, source any environment variables you might need, and invoke `manage.py`:
-
-`python manage.py sendtestemail you@example.org`
-
-If you get an error, or do not receive the test email, you can ask questions on the [NEMO email list](https://groups.google.com/a/list.nist.gov/forum/#!forum/nemo). If you encounter a problem that you think is particularly common, please help us by improving the documentation on this wiki.
-
-## Allowed hosts
-In a production deployment of NEMO, the site should be served from a domain name such as `nemo.example.org`. `ALLOWED_HOSTS` controls where NEMO site content can come from.
-
-_TO DO: discuss email, LDAP servers, allowed hosts, database (with dbshell), external certs_
-
 ## `settings.py` template for production deployment of NEMO
 ```
 # -------------------- Django settings for NEMO --------------------
