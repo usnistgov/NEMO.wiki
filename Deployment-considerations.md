@@ -15,7 +15,7 @@ NEMO is a standard Django/Python web application. The following components are *
 These components are recommended for NEMO to work well:
 
 * A dedicated computer or virtual machine to run NEMO
-* [CentOS](https://www.centos.org/) 7 operating system
+* [CentOS](https://www.centos.org/) 7 operating system or [Docker](https://www.docker.com/) on any operating system
 * DNS name to point to the web server (such as https://nemo.example.org)
 
 # Recommended web server packages
@@ -24,4 +24,3 @@ NEMO can be deployed with any Python WSGI compatible web server, including Apach
 
 * [Gunicorn](http://gunicorn.org/) - Python WSGI web server, chosen for its simplicity and robustness
 * [Nginx](https://www.nginx.com/) - static content server and reverse proxy, chosen for its ease of customization and minimal dependencies
-
