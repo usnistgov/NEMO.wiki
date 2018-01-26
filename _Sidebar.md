@@ -15,7 +15,7 @@
 * [Initialization](https://github.com/usnistgov/NEMO/wiki/Initialization)
 * Management commands
 * First use & customization
-
+* Boot persistence
 
 ***
 
