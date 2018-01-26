@@ -14,6 +14,7 @@
     * [Production](https://github.com/usnistgov/NEMO/wiki/Production-settings.py)
 * Initialization
 * Management commands
+* First use & customization
 
 
 ***
