@@ -13,13 +13,7 @@ nemo/
 |
 |--- logs/                        # Optional: store all log files. (Recommended approach: don't store logs locally... instead, send them to a central logging server via syslog so your disk never overflows)
 |--- media/                       # Images and files uploaded to NEMO are stored here
-|--- nginx/                       # Reverse proxy and static content server
-|    |--- configuration           # Configuration file for Nginx
-|    |--- nginx                   # Nginx binary executable
-|--- python/                      # Python 3.6+ interpreter with NEMO package installed
 |--- secrets/                     # Contains all passwords, certificates, and keys that NEMO uses
-|    |--- django_secret_key.txt   # Used by Django for hashing and signing
-|    |--- database_password.txt   # To connect to the database
 |    |--- nemo.example.org.key    # Private TLS key used for encryption
 |    |--- nemo.example.org.crt    # Public TLS certificate, signed by a certificate authority
 |    |--- Other certificates      # Other certificates, such as public TLS certs for email or LDAPS authentication
