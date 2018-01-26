@@ -12,7 +12,7 @@
 * Settings for ...
     * [Development & testing](https://github.com/usnistgov/NEMO/wiki/Development-&-test-settings.py)
     * [Production](https://github.com/usnistgov/NEMO/wiki/Production-settings.py)
-* Initialization
+* [Initialization](https://github.com/usnistgov/NEMO/wiki/Initialization)
 * Management commands
 * First use & customization
 
