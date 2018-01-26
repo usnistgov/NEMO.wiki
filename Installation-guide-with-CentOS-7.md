@@ -96,6 +96,9 @@ Create a `logs` directory if you intend to store logs on the web server. Alterna
 Create directories `media`, `static`, and `secrets`. Each of these directories will be referenced in the `settings.py` file.
 
 ## `settings.py` template for production deployment of NEMO
+
+Copy and paste this template into your `settings.py` file, the customize it to suit your organization.
+
 ```
 # -------------------- Django settings for NEMO --------------------
 # Customize these to suit your needs. Documentation can be found at:
