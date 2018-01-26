@@ -16,12 +16,7 @@ _TO DO: discuss email, LDAP servers, allowed hosts, database (with dbshell), ext
 
 # Django secret key
 
-You'll need to generate a [secret key](https://docs.djangoproject.com/en/1.11/ref/settings/#std:setting-SECRET_KEY) which is used by Django for password and session hashing. The NEMO package comes with an executable script that assists with this. `nemo generate_secret_key` will output a random 50 character key to standard output, which can be redirected to a file.
-
-`nemo generate_secret_key > django_secret_key.txt`
-
-Reference this file in your `settings.py` by assigning  
-`SECRET_KEY = get_file_contents('/path/to/django_secret_key.txt')`.
+You'll need to generate a [secret key](https://docs.djangoproject.com/en/1.11/ref/settings/#std:setting-SECRET_KEY) which is used by Django for password and session hashing. The NEMO package comes with an executable script that assists with this. `nemo generate_secret_key` will output a random 50 character key to standard output. Paste the key into your `settings.py` file as the value for `SECRET_KEY`.
 
 # Create the database
 
