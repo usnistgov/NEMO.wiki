@@ -8,6 +8,7 @@
 * Installation guides
     * [Docker](https://github.com/usnistgov/NEMO/wiki/Installation-with-Docker)
     * [CentOS 7](https://github.com/usnistgov/NEMO/wiki/Installation-guide-with-CentOS-7)
+    * [Desktop development on Windows](https://github.com/usnistgov/NEMO/wiki/Installation-guide-for-desktop-development-on-Windows)
 * Settings for ...
     * [Development & testing](https://github.com/usnistgov/NEMO/wiki/Development-&-test-settings.py)
     * [Production](https://github.com/usnistgov/NEMO/wiki/Production-settings.py)
