@@ -2,6 +2,8 @@ This guide is intended for setting up a **production instance of NEMO**. See the
 
 This guide assumes you have the CentOS 7 operating system installed, and nothing else.
 
+**You will need root privileges on the server to proceed.**
+
 # Recommended environment
 The following components are recommended for running NEMO, and the installation process for each one will be explained.
 
