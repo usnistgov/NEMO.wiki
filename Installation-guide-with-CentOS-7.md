@@ -88,7 +88,7 @@ The settings reference particular locations on disk that must exist, and externa
 |    |--- Other certificates      # Other certificates, such as public TLS certs for email or LDAPS authentication
 |--- static/                      # JavaScript, images, and CSS
 |--- settings.py                  # NEMO settings file
-|--- sqlite.db                    # SQLite database - this is automatically created by NEMO (see deployment instructions)
+|--- sqlite.db                    # SQLite database - this is automatically created by NEMO
 ```
 
 Create a `logs` directory if you intend to store logs on the web server. Alternatively, you can configure NEMO to send logs to syslog, and redirect the output to a centralized log server... however, this is outside the scope installing NEMO and is not discussed here.
@@ -174,7 +174,7 @@ TEMPLATES = [
 		'APP_DIRS': True,
 		'OPTIONS': {
 			'context_processors': [
-				'NEMO.context_processors.hide_logout_button',  # Add a 'request context processor' in order to figure out whether to display the logout button. If the site is configured to use the LDAP authentication backend then we want to provide a logoff button (in the menu bar). Otherwise the Kerberos authentication backend is used and no logoff button is necessary.
+				'NEMO.context_processors.show_logout_button',  # Add a 'request context processor' in order to figure out whether to display the logout button. If the site is configured to use the LDAP authentication backend then we want to provide a logoff button (in the menu bar). Otherwise the Kerberos authentication backend is used and no logoff button is necessary.
 				'NEMO.context_processors.device',  # Informs the templating engine whether the template is being rendered for a desktop or mobile device.
 				'django.contrib.auth.context_processors.auth',
 				'django.template.context_processors.debug',
@@ -224,16 +224,8 @@ TIME_ZONE = 'America/New_York'
 
 DATABASES = {
 	'default': {
-		'OPTIONS': {
-			'threaded': True,
-		},
-		'ENGINE': 'django.db.backends.postgresql',
-		'NAME': 'NEMO',
-		'USER': 'NEMO',
-		'PASSWORD': None,  # Replace this with an actual password. You can generate one using 'nemo generate_secret_key' on the command line.
-		'HOST': 'database.example.org',
-		'PORT': '5432',
-		'CONN_MAX_AGE': 60,  # seconds
+		'ENGINE': 'django.db.backends.sqlite3',
+		'NAME': '/home/nemo/sqlite.db',
 	}
 }
 
