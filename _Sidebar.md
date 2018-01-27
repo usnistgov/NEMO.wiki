@@ -1,7 +1,3 @@
-### [Table of contents](https://github.com/usnistgov/NEMO/wiki)
-
-***
-
 ### Setup and use
 
 * [Deployment considerations](https://github.com/usnistgov/NEMO/wiki/Deployment-considerations)
