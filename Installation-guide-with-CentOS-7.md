@@ -57,7 +57,7 @@ Edit `/home/nemo/.bashrc` to set environment variables to point to the correct P
 ```
 PATH=/home/nemo/python/bin:$PATH
 PYTHONPATH=/home/nemo
-DJANGO_SETTINGS_MODULE="settings"
+DJANGO_SETTINGS_MODULE=settings
 export PATH PYTHONPATH DJANGO_SETTINGS_MODULE
 ```
 
@@ -307,3 +307,23 @@ IDENTITY_SERVICE = {
 	'domains': ['EXAMPLE', 'ANOTHER'],
 }
 ```
+
+# Create the database
+
+Now that NEMO has been installed and configured, you'll need to create the database. An SQLite database will be suitable for most organizations. If your organization has hundreds of concurrent NEMO users then consider using PostgreSQL. The procedure to construct the database is the same for SQLite and Postgres:
+
+```
+django-admin makemigrations NEMO
+django-admin migrate
+```
+
+If you are using SQLite, the file `/home/nemo/sqlite.db` should now exist.
+
+# Create a super user
+
+You will need to log in to NEMO in order to access and manage it. Create a "super user" with this command:
+
+`django-admin createsuperuser`
+
+You will be prompted for a username, first name, last name, email address, and password. Enter the appropriate information. Note, that even though you enter a password, NEMO is designed to not store passwords in the database, therefore **the password you enter is discarded**. It will not work when you try to log in. NEMO relies exclusively on external authentication sources (such as LDAP or Kerberos) for authentication.
+
