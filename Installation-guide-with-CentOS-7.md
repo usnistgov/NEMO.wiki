@@ -21,7 +21,7 @@ Download and install the following packages in order to compile Python. Also cre
 
 ## Execute these commands with root privileges:
 ```
-yum --assumeyes install gcc wget sqlite-devel openssl-devel git
+yum --assumeyes install gcc wget sqlite-devel openssl-devel git unzip
 useradd --comment "NEMO" nemo
 su nemo
 ```
@@ -55,7 +55,7 @@ Additionally, the settings file should be on the Python import search path. You 
 Edit `/home/nemo/.bashrc` to set environment variables to point to the correct Python interpreter and settings by adding:
 
 ```
-PATH=/home/nemo/python/bin:$PATH
+PATH=/home/nemo/python/bin:/home/nemo/nginx:$PATH
 PYTHONPATH=/home/nemo
 DJANGO_SETTINGS_MODULE=settings
 export PATH PYTHONPATH DJANGO_SETTINGS_MODULE
@@ -327,3 +327,138 @@ You will need to log in to NEMO in order to access and manage it. Create a "supe
 
 You will be prompted for a username, first name, last name, email address, and password. Enter the appropriate information. Note, that even though you enter a password, NEMO is designed to not store passwords in the database, therefore **the password you enter is discarded**. It will not work when you try to log in. NEMO relies exclusively on external authentication sources (such as LDAP or Kerberos) for authentication. Usernames are stored in NEMO, and these are authenticated against the external authentication source(s). So, your NEMO username must match the username of the external authentication source.
 
+# Install Nginx
+
+The [Gunicorn documentation](http://docs.gunicorn.org/en/latest/deploy.html) recommends using Nginx as a reverse proxy and static content server, and this guide follows that reference architecture. Installing Nginx will ensure you have a robust and secure production deployment of NEMO.
+
+Navigate to the NEMO home directory:
+
+`cd /home/nemo`
+
+Use the script below to install Nginx at `/home/nemo/nginx`. You can copy and paste it into a file called `compile_nginx.sh`, make it executable with `chmod 700 compile_nginx.sh`, then run it with `./compile_nginx.sh`. (Note: eventually, the ability to download, compile, and deploy Nginx will be built into the command line `nemo` executable).
+
+```
+NGINX_VERSION=1.12.2
+OPENSSL_VERSION=1.1.0f
+
+set -e # Exit the script if an error is encountered
+
+rm -rf build
+mkdir build
+cd build
+
+wget https://nginx.org/download/nginx-$NGINX_VERSION.tar.gz
+tar xf nginx-$NGINX_VERSION.tar.gz
+cd nginx-$NGINX_VERSION
+
+wget https://www.openssl.org/source/openssl-$OPENSSL_VERSION.tar.gz
+tar xf openssl-$OPENSSL_VERSION.tar.gz
+mv openssl-$OPENSSL_VERSION $OPENSSL_VERSION
+
+wget https://github.com/stnoonan/spnego-http-auth-nginx-module/archive/master.zip
+unzip master.zip
+mv spnego-http-auth-nginx-module-master spnego-http-auth-nginx-module
+
+./configure                                 \
+--prefix=.                                  \
+--sbin-path=nginx                           \
+--conf-path=configuration                   \
+--pid-path=process_identifier               \
+--error-log-path=error_log                  \
+--http-log-path=http_log                    \
+--user=nobody                               \
+--group=nobody                              \
+--without-http_gzip_module                  \
+--without-http_rewrite_module               \
+--with-cc-opt="-O2"                         \
+--with-http_ssl_module                      \
+--with-openssl=$OPENSSL_VERSION             \
+--add-module=spnego-http-auth-nginx-module
+
+make
+
+cd ../..
+rm -rf nginx
+mkdir nginx
+cp build/nginx-$NGINX_VERSION/objs/nginx nginx/
+touch nginx/configuration
+rm -rf build
+```
+
+Grant Nginx the ability to bind to port 443 with this command:
+
+`sudo setcap cap_net_bind_service=+eip /home/nemo/nginx/nginx`
+
+Now that Nginx is installed, edit the configuration file (that was automatically created) at `/home/nemo/nginx/configuration`. You can use this configuration:
+
+```
+user nemo nemo;
+
+worker_processes 2; # The number of processes should be less than or equal to the number of actual CPUs
+worker_priority 15; # renice workers to reduce priority compared to system processes for machine health. Worst case nginx will get ~25% system resources at nice=15
+
+events {
+        worker_connections 1024;
+}
+
+error_log /home/nemo/logs/nginx/main_error.log;
+
+http {
+        error_log /home/nemo/logs/nginx/http_error.log;
+        server_tokens off; # Don't send the nginx version number in error pages and server header
+
+        # Timeouts, do not keep connections open longer then necessary to reduce resource usage and deny Slowloris type attacks.
+        client_body_timeout 4s; # Maximum time between packets the client can pause when sending nginx any data
+        client_header_timeout 4s; # Maximum time the client has to send the entire header to nginx
+        keepalive_timeout 75s; # Timeout which a single keep-alive client connection will stay open
+        send_timeout 24s; # Maximum time between packets nginx is allowed to pause when sending the client data
+
+        log_format meaningful '$time_iso8601 $remote_addr $request_method $request_uri "$http_user_agent" $http_referer $request_length $bytes_sent $request_time';
+
+        ssl_protocols TLSv1.2;
+        ssl_prefer_server_ciphers on;
+        ssl_ciphers 'ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-SHA384:ECDHE-RSA-AES256-SHA384:ECDHE-ECDSA-AES128-SHA256:ECDHE-RSA-AES128-SHA256';
+        ssl_session_timeout 1d;
+        ssl_session_cache shared:SSL:50m;
+        ssl_session_tickets off;
+
+        types {
+                application/javascript                js;
+                text/css                              css;
+                image/x-icon                          ico;
+                text/plain                            txt;
+                application/json                      map;
+                application/font-woff                 woff;
+                application/font-woff2                woff2;
+                application/vnd.ms-fontobject         eot;
+                application/x-font-ttf                ttf;
+                image/svg+xml                         svg;
+                image/png                             png;
+        }
+
+        server {
+                server_name nemo.example.org;
+                listen 0.0.0.0:443 ssl;
+
+                location / {
+                        proxy_set_header Host $host;
+                        proxy_set_header X-Forwarded-Host $server_name;
+                        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+                        proxy_set_header X-Forwarded-Proto https;
+                        proxy_set_header X-Real-IP $remote_addr;
+                        proxy_pass http://127.0.0.1:8000;
+                }
+
+                location /static/ { alias /home/nemo/static/; }
+                location /favicon.ico { alias /home/nemo/static/favicon.ico; }
+
+                ssl_certificate /home/nemo/secrets/nemo.example.org.crt;
+                ssl_certificate_key /home/nemo/secrets/nemo.example.org.key;
+
+                access_log /home/nemo/logs/nginx/proxy_server_access.log meaningful;
+                error_log /home/nemo/logs/nginx/proxy_server_error.log info;
+        }
+}
+```
+
+# TODO: this guide is not yet complete. More to come on running and testing NEMO...
