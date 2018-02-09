@@ -15,7 +15,7 @@ Three software programs are necessary to run NEMO on your personal computer:
 
 If you already have this software installed then proceed to step # to download, configure, and run NEMO.
 
-# Step 1: install Python 3.6+
+# Install Python 3.6+
 Open your web browser and navigate to [https://www.python.org/](https://www.python.org/). Find `Download` from the site's menubar, and download the latest version of Python 3.
 
 ![Python.org](https://github.com/usnistgov/NEMO/blob/master/documentation/python.org.png)
@@ -46,6 +46,9 @@ Run the installer. The following tweaks are recommended when installing Python, 
 
 Complete the installation process. **Python is now installed.**
 
+# Install Git version control
+Download Git from [https://git-scm.com/downloads](https://git-scm.com/downloads). Run the installer. There are many preferences to choose, however they do not affect this guide substantially. If you are unsure which preferences to choose, some recommended choices are shown below.
+
 # Install PyCharm IDE (Professional Edition)
 The PyCharm Integrated Development Environment (IDE) is a fantastic tool for Python development. You can configure runtime settings for NEMO, debug the program, and much more. There are two versions of PyCharm: community edition which is free, and professional edition which is not. This guide assumes you download and use the professional edition. If you plan to do any serious work with Python then you will want the professional edition. The professional edition comes with a 30 day evaluation period, so you do not need to purchase it immediately.
 
@@ -65,26 +68,25 @@ You may be prompted with a Windows Security Alert. Click "Allow access". This al
 
 There are a number of introductory screens for PyCharm, such as selecting a visual style. Select your preferences and proceed.
 
----
+# Runtime information and settings customization
 
 Below is a sample `settings.py` file that will allow NEMO to run on your personal computer. These settings can be used without modification for development and testing of NEMO.
 
-The settings reference particular locations on the disk that must exist. You can either create these directories and files so that the settings will work, or you can change the settings to point to a new location.
-
-For this settings file, all NEMO runtime data is kept in the NEMO folder of the root directory (`C:\` in Windows or `/` in Linux/Mac). To use the development `settings.py` file, create these directories and files first...
+The settings reference particular locations on the disk that must exist. You can either create these directories and files so that the settings will work, or you can change the settings to point to a new location. For this settings file, all NEMO runtime data is kept in the NEMO folder of the root directory (`C:\` in Windows or `/` in Linux/Mac). To use the development `settings.py` file, create these directories and files first...
 
 ```
 nemo/
 |
-|--- email/                       # All emails NEMO would normally send are instead written here as text files
-|--- media/                       # Images and files uploaded to NEMO are stored here
-|--- secrets/                     # Contains all passwords, certificates, and keys that NEMO uses
-|    |--- django_secret_key.txt   # Used by Django for hashing and signing
-|--- settings.py                  # NEMO settings file
-|--- sqlite.db                    # SQLite database - this is automatically created by NEMO (see deployment instructions)
+|--- email/         # All emails NEMO would normally send are instead written here as text files
+|--- media/         # Images and files uploaded to NEMO are stored here
+|--- secrets/       # Contains all passwords, certificates, and keys that NEMO uses
+|--- settings.py    # NEMO settings file
+|--- sqlite.db      # SQLite database - you do not need to create this file, it will be created by Django in subsequent steps
 ```
 
 These development settings are not intended to be used with a static content server or reverse proxy. Static content is served by the Python WSGI server when `DEBUG = True`. This is a major difference between the development and production settings. You should use a static content server and reverse proxy in production. Nginx is recommended because it is easy to configure and use.
+
+Copy the content below and paste it into `settings.py`.
 
 ## **Do not use these settings for a production NEMO deployment. Many of the security settings have been disabled.**
 
@@ -163,11 +165,6 @@ TEMPLATES = [
 	},
 ]
 
-
-def get_file_contents(path):
-	with open(path) as f:
-		return f.read().strip()
-
 EMAIL_BACKEND = 'django.core.mail.backends.filebased.EmailBackend'
 EMAIL_FILE_PATH = '/nemo/email'
 
@@ -186,7 +183,7 @@ MEDIA_ROOT = '/nemo/media'
 MEDIA_URL = '/media/'
 
 # Make this unique, and don't share it with anybody.
-SECRET_KEY = get_file_contents('/nemo/secrets/django_secret_key.txt')
+SECRET_KEY = None
 
 # -------------------- Third party Django addons for NEMO --------------------
 # These are third party capabilities that NEMO employs. They are documented on
