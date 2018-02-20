@@ -1,3 +1,5 @@
+# This guide is currently incomplete, and has been removed from the sidebar until it is updated with more information and is more complete...
+
 Installing and running NEMO with Docker is a quick and easy way to run a production version of NEMO. The benefit of using Docker is that you can skip installing the Python interpreter, package dependencies, and setting environment variables. These things are all included with the image.
 
 This guide is intended for setting up a **production instance of NEMO**. See the [desktop development guide](https://github.com/usnistgov/NEMO/wiki/Installation-guide-for-desktop-development-on-Windows) if you just want to try out NEMO and explore its features.
