@@ -4,7 +4,6 @@
 * Installation guides for ...
     * [Desktop development](https://github.com/usnistgov/NEMO/wiki/Installation-guide-for-desktop-development-on-Windows)
     * [CentOS 7](https://github.com/usnistgov/NEMO/wiki/Installation-guide-with-CentOS-7)
-    * [Docker](https://github.com/usnistgov/NEMO/wiki/Installation-with-Docker)
 * [Initialization](https://github.com/usnistgov/NEMO/wiki/Initialization)
 * Management commands
 * First use & customization
