@@ -26,14 +26,19 @@ Latest stable NEMO version:
 | [Moment](http://momentjs.com/) | JavaScript | 2.10.2 | ![](https://badge.fury.io/js/moment.svg) | GitHub |
 | [TypeAhead](https://twitter.github.io/typeahead.js/) | JavaScript | 0.10.5 | ![](https://badge.fury.io/gh/twitter%2Ftypeahead.js.svg) | GitHub |
 
+# Planned transitions
+Migrating from Bootstrap 3 to 4 will be a major dependency transition. [DateTimePicker](https://github.com/Eonasdan/bootstrap-datetimepicker) will have to be upgraded at the same time. DateTimePicker has been rebranded as [Tempus Dominus](https://tempusdominus.github.io/bootstrap-4/). It is currently in alpha release (as of May 2018), and we'll likely need to wait for a stable release before integrating it.
+
+Twitter [TypeAhead](https://twitter.github.io/typeahead.js/) has not been updated for a long time (more than 3 years). Consider using the alternative: [Algolia](https://www.algolia.com/), or another package?
+
 # Optional dependencies
 | Name | Language | Current version | Source |
 | --- | --- | --- | --- |
 | cx_Oracle | Python | ![](https://badge.fury.io/py/cx_Oracle.svg) | pip |
 | django-debug-toolbar | Python | ![](https://badge.fury.io/py/django-debug-toolbar.svg) | pip |
 | gunicorn | Python | ![](https://badge.fury.io/py/gunicorn.svg) | pip |
-| [Nginx](http://nginx.org/en/download.html) | C | 1.12.2 as of January 2018 | Direct download |
-| [OpenSSL](https://www.openssl.org/source/) | C | 1.1.0g as of January 2018 | Direct download |
+| [Nginx](http://nginx.org/en/download.html) | C | 1.14.0 as of May 2018 | Direct download |
+| [OpenSSL](https://www.openssl.org/source/) | C | 1.1.0h as of May 2018 | Direct download |
 
 # Badges
 
