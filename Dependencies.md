@@ -9,7 +9,7 @@ Latest stable NEMO version:
 # Required dependencies
 | Name | Language | Version in use for NEMO | Current version | Source |
 | --- | --- | --- | --- | --- |
-| Python | C | 3.6.4 | ![](https://badge.fury.io/gh/python%2Fcpython.svg) | Direct download |
+| Python | C | 3.6.5 | ![](https://badge.fury.io/gh/python%2Fcpython.svg) | Direct download |
 | cryptography | Python | 2.1.4 | ![](https://badge.fury.io/py/cryptography.svg) | pip |
 | Django | Python | 1.11.9 | ![](https://badge.fury.io/py/Django.svg) | pip |
 | django-filter | Python | 1.1.0 | ![](https://badge.fury.io/py/django-filter.svg) | pip |
