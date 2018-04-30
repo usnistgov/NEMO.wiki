@@ -9,15 +9,15 @@ Latest stable NEMO version:
 # Required dependencies
 | Name | Language | Version in use for NEMO | Current version | Source |
 | --- | --- | --- | --- | --- |
-| Python | C | 3.6.5 | ![](https://badge.fury.io/gh/python%2Fcpython.svg) | Direct download |
-| cryptography | Python | 2.1.4 | ![](https://badge.fury.io/py/cryptography.svg) | pip |
-| Django | Python | 1.11.9 | ![](https://badge.fury.io/py/Django.svg) | pip |
+| [Python](https://www.python.org/) | C | 3.6.5 | ![](https://badge.fury.io/gh/python%2Fcpython.svg) | Direct download |
+| [cryptography](https://cryptography.io/en/latest/) | Python | 2.2.2 | ![](https://badge.fury.io/py/cryptography.svg) | pip |
+| Django | Python | 1.11.12 | ![](https://badge.fury.io/py/Django.svg) | pip |
 | django-filter | Python | 1.1.0 | ![](https://badge.fury.io/py/django-filter.svg) | pip |
-| djangorestframework | Python | 3.7.7 | ![](https://badge.fury.io/py/djangorestframework.svg) | pip |
-| ldap3 | Python | 2.4 | ![](https://badge.fury.io/py/ldap3.svg) | pip |
-| python-dateutil | Python | 2.6.1 | ![](https://badge.fury.io/py/python-dateutil.svg) | pip |
-| requests | Python | 2.18.4 | ![](https://badge.fury.io/py/requests.svg) | pip |
-| Pillow | Python | 5.0.0 | ![](https://badge.fury.io/py/Pillow.svg) | pip |
+| [djangorestframework](http://www.django-rest-framework.org/) | Python | 3.8.2 | ![](https://badge.fury.io/py/djangorestframework.svg) | pip |
+| [ldap3](https://ldap3.readthedocs.io) | Python | 2.5 | ![](https://badge.fury.io/py/ldap3.svg) | pip |
+| [python-dateutil](https://dateutil.readthedocs.io) | Python | 2.7.2 | ![](https://badge.fury.io/py/python-dateutil.svg) | pip |
+| [requests](http://docs.python-requests.org) | Python | 2.18.4 | ![](https://badge.fury.io/py/requests.svg) | pip |
+| [Pillow](https://pillow.readthedocs.io) | Python | 5.1.1 | ![](https://badge.fury.io/py/Pillow.svg) | pip |
 | [Bootstrap](https://github.com/twbs/bootstrap) | JavaScript | 3.3.4 | ![](https://badge.fury.io/gh/twbs%2Fbootstrap.svg) | GitHub |
 | [DateTimePicker](https://github.com/Eonasdan/bootstrap-datetimepicker) | JavaScript | 4.17.43 | ![](https://badge.fury.io/gh/Eonasdan%2Fbootstrap-datetimepicker.svg) | GitHub |
 | [FullCalendar](http://fullcalendar.io/download/) | JavaScript | 2.7.3 | ![](https://badge.fury.io/js/fullcalendar.svg) | GitHub |
