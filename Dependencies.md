@@ -11,8 +11,8 @@ Latest stable NEMO version:
 | --- | --- | --- | --- | --- |
 | [Python](https://www.python.org/) | C | 3.6.5 | ![](https://badge.fury.io/gh/python%2Fcpython.svg) | Direct download |
 | [cryptography](https://cryptography.io/en/latest/) | Python | 2.2.2 | ![](https://badge.fury.io/py/cryptography.svg) | pip |
-| Django | Python | 1.11.12 | ![](https://badge.fury.io/py/Django.svg) | pip |
-| django-filter | Python | 1.1.0 | ![](https://badge.fury.io/py/django-filter.svg) | pip |
+| [Django](https://www.djangoproject.com/) | Python | 1.11.12 | ![](https://badge.fury.io/py/Django.svg) | pip |
+| [django-filter](https://django-filter.readthedocs.io) | Python | 1.1.0 | ![](https://badge.fury.io/py/django-filter.svg) | pip |
 | [djangorestframework](http://www.django-rest-framework.org/) | Python | 3.8.2 | ![](https://badge.fury.io/py/djangorestframework.svg) | pip |
 | [ldap3](https://ldap3.readthedocs.io) | Python | 2.5 | ![](https://badge.fury.io/py/ldap3.svg) | pip |
 | [python-dateutil](https://dateutil.readthedocs.io) | Python | 2.7.2 | ![](https://badge.fury.io/py/python-dateutil.svg) | pip |
