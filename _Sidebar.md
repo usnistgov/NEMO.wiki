@@ -1,7 +1,7 @@
 ### Setup and use
 
 * [Deployment considerations](https://github.com/usnistgov/NEMO/wiki/Deployment-considerations)
-* Installation guide
+* [Installation guide](https://github.com/usnistgov/NEMO/wiki/Installation-with-Docker)
 * [Initialization](https://github.com/usnistgov/NEMO/wiki/Initialization)
 * Management commands
 * First use & customization
