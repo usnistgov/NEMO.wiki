@@ -243,4 +243,4 @@ Assuming you already have Docker installed, you can download and run NEMO with f
 docker run --detach --publish 8000:8000 --volume /home/user/nemo:/nemo nanofab/nemo
 ```
 
-The `--volume` option mounts your NEMO runtime directory `/home/nemo/NEMO/` to the container at `/root/NEMO/`.
+The `--volume` option mounts your NEMO runtime directory `/home/user/nemo/` to the container at `/nemo/`. Port 8000 is published to the host machine, and you can use a reverse proxy to expose NEMO on HTTPS port 443.
