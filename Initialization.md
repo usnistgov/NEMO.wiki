@@ -5,7 +5,7 @@ We highly recommend using TLS when sending email. This prevents unauthorized par
 
 When you're ready to test your settings, you can [use `manage.py` to send a test email](https://docs.djangoproject.com/en/1.11/ref/django-admin/#sendtestemail). Configure your settings.py first. Then, from the command line, source any environment variables you might need, and invoke `manage.py`:
 
-`python manage.py sendtestemail you@example.org`
+`django-admin sendtestemail you@example.org`
 
 If you get an error, or do not receive the test email, you can ask questions on the [NEMO email list](https://groups.google.com/a/list.nist.gov/forum/#!forum/nemo). If you encounter a problem that you think is particularly common, please help us by improving the documentation on this wiki.
 
@@ -21,9 +21,8 @@ You'll need to generate a [secret key](https://docs.djangoproject.com/en/1.11/re
 # Create the database
 
 ```
-cd /home/nemo/
-python3 manage.py makemigrations NEMO
-python3 manage.py migrate
+django-admin makemigrations NEMO
+django-admin manage.py migrate
 ```
 
 # "Run once" command
