@@ -1,9 +1,7 @@
 ### Setup and use
 
 * [Deployment considerations](https://github.com/usnistgov/NEMO/wiki/Deployment-considerations)
-* Installation guides for ...
-    * [Desktop development](https://github.com/usnistgov/NEMO/wiki/Installation-guide-for-desktop-development-on-Windows)
-    * [CentOS 7](https://github.com/usnistgov/NEMO/wiki/Installation-guide-with-CentOS-7)
+* Installation guide
 * [Initialization](https://github.com/usnistgov/NEMO/wiki/Initialization)
 * Management commands
 * First use & customization
