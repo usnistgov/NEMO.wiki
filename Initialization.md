@@ -3,7 +3,7 @@ Much of NEMO's functionality relies on sending emails, so it is important to ens
 
 We highly recommend using TLS when sending email. This prevents unauthorized parties from intercepting, reading, or modifying emails.
 
-When you're ready to test your settings, you can [use `manage.py` to send a test email](https://docs.djangoproject.com/en/1.11/ref/django-admin/#sendtestemail). Configure your settings.py first. Then, from the command line, source any environment variables you might need, and invoke `manage.py`:
+When you're ready to test your settings, you can [use `manage.py` to send a test email](https://docs.djangoproject.com/en/1.11/ref/django-admin/#sendtestemail). Configure your settings.py first. Then, invoke `django-admin` from the command line:
 
 `django-admin sendtestemail you@example.org`
 
@@ -24,14 +24,6 @@ You'll need to generate a [secret key](https://docs.djangoproject.com/en/1.11/re
 django-admin makemigrations NEMO
 django-admin manage.py migrate
 ```
-
-# "Run once" command
-
-To start NEMO on the command line: `gunicorn NEMO.wsgi:application`
-
-This will serve NEMO on the default address for Gunicorn: `127.0.0.1:8000`.
-
-To test NEMO by fetching the root URL, use: `curl 127.0.0.1:8000` or `curl localhost:8000`
 
 # TODO: add instructions for
 * systemd configuration (automatic startup on boot, and more)
