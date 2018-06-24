@@ -1,14 +1,12 @@
-# This guide is currently incomplete, and has been removed from the sidebar until it is updated with more information and is more complete...
+# This guide is currently incomplete, and is in the process of being improved...
 
 Installing and running NEMO with Docker is a quick and easy way to run a production version of NEMO. The benefit of using Docker is that you can skip installing the Python interpreter, package dependencies, and setting environment variables. These things are all included with the image.
-
-This guide is intended for setting up a **production instance of NEMO**. See the [desktop development guide](https://github.com/usnistgov/NEMO/wiki/Installation-guide-for-desktop-development-on-Windows) if you just want to try out NEMO and explore its features.
 
 NEMO requires certain runtime information to be available before running the container.
 
 Below is a template for NEMO settings that would be suitable for production. The settings **must be customized appropriately for your organization**. This is the single most important file for NEMO to run properly, and you should take your time to ensure it is correct. Furthermore, it's probably the most likely place where things can go wrong when configured improperly. So grab a coffee, take your time, and be thorough when crafting this file for your organization. In order to make things easier, several methods are described below to test your configuration and ensure it's working properly.
 
-The settings reference particular locations on disk that must exist, and external services that must be available for NEMO to work properly. A single, consolidated directory that contains all NEMO runtime information is recommended. Here is the suggested directory strcuture and contents:
+The settings reference particular locations on disk that must exist, and external services that must be available for NEMO to work properly. A single, consolidated directory that contains all NEMO runtime information is recommended. Here is the suggested directory structure and contents:
 
 ```
 nemo/
@@ -113,12 +111,6 @@ TEMPLATES = [
 	},
 ]
 
-
-def get_file_contents(path):
-	with open(path) as f:
-		return f.read().strip()
-
-
 # -------------------- Third party Django addons for NEMO --------------------
 # These are third party capabilities that NEMO employs. They are documented on
 # the respective project sites. Only customize these if you know what you're doing.
@@ -155,26 +147,18 @@ TIME_ZONE = 'America/New_York'
 
 DATABASES = {
 	'default': {
-		'OPTIONS': {
-			'threaded': True,
-		},
-		'ENGINE': 'django.db.backends.postgresql',
-		'NAME': 'NEMO',
-		'USER': 'NEMO',
-		'PASSWORD': get_file_contents('/path/to/secrets/database_password.txt'),
-		'HOST': 'database.example.org',
-		'PORT': '5432',
-		'CONN_MAX_AGE': 60,  # seconds
+		'ENGINE': 'django.db.backends.sqlite3',
+		'NAME': 'sqlite.db',
 	}
 }
 
-STATIC_ROOT = '/path/to/static/'
+STATIC_ROOT = '/nemo/static/'
 STATIC_URL = '/static/'
-MEDIA_ROOT = '/path/to/media/'
+MEDIA_ROOT = '/nemo/media/'
 MEDIA_URL = '/media/'
 
 # Make this unique, and don't share it with anybody.
-SECRET_KEY = get_file_contents('/path/to/secrets/django_secret_key.txt')
+SECRET_KEY = ''  # Generate this for yourself. You can use `nemo generate_secret_key` to help
 
 LOGGING = {
 	'version': 1,
@@ -187,12 +171,12 @@ LOGGING = {
 		'error_file': {
 			'level': 'WARNING',
 			'class': 'logging.FileHandler',
-			'filename': '/path/to/logs/django_error.log'
+			'filename': '/nemo/logs/django_error.log'
 		},
 		'security_file': {
 			'level': 'INFO',
 			'class': 'logging.FileHandler',
-			'filename': '/path/to/logs/django_security.log'
+			'filename': '/nemo/logs/django_security.log'
 		},
 	},
 	'loggers': {
@@ -229,12 +213,12 @@ LDAP_SERVERS = [
 	{
 		'url': 'ldap.another.org',
 		'domain': 'ANOTHER',
-		'certificate': '/path/to/secrets/root.crt',
+		'certificate': '/nemo/secrets/root.crt',
 	},
 	{
 		'url': 'ldap.example.org',
 		'domain': 'EXAMPLE',
-		'certificate': '/path/to/secrets/root.crt',
+		'certificate': '/nemo/secrets/root.crt',
 	},
 ]
 
@@ -251,12 +235,12 @@ IDENTITY_SERVICE = {
 
 You can now run the Docker container now that the NEMO runtime information exists.
 
-The NEMO Docker image is hosted on [Docker Hub](https://hub.docker.com/r/dylanklomparens/nemo/).
+The NEMO Docker image is hosted on [Docker Hub](https://hub.docker.com/r/nanofab/nemo/).
 
 Assuming you already have Docker installed, you can download and run NEMO with following command:
 
 ```
-docker run --publish 8000:8000 --volume /home/nemo/NEMO:/root/NEMO dylanklomparens/nemo
+docker run --detach --publish 8000:8000 --volume /home/user/nemo:/nemo nanofab/nemo
 ```
 
 The `--volume` option mounts your NEMO runtime directory `/home/nemo/NEMO/` to the container at `/root/NEMO/`.
