@@ -1,6 +1,6 @@
 # This guide is currently incomplete, and is in the process of being improved...
 
-Installing and running NEMO with Docker is a quick and easy way to run a production version of NEMO. The benefit of using Docker is that you can skip installing the Python interpreter, package dependencies, and setting environment variables. These things are all included with the image.
+Installing and running NEMO with Docker is a quick and easy way to run a production version of NEMO. The benefit of using Docker is that you can skip installing the Python interpreter, package dependencies, and setting environment variables. These things are all included with the image. The NEMO Docker image is hosted on [Docker Hub](https://hub.docker.com/r/nanofab/nemo/).
 
 NEMO requires certain runtime information to be available before running the container.
 
@@ -237,7 +237,7 @@ Now that NEMO has been installed and configured, you'll need to create the datab
 
 `docker run nanofab/nemo_splash_pad bash -c "django-admin makemigrations NEMO && django-admin migrate"`
 
-If you are using SQLite, the file `/home/nemo/sqlite.db` should now exist.
+If you are using SQLite, the database file should now exist. (Recall that the location of the database file is specified in `settings.py`.)
 
 # Create a super user
 
@@ -249,11 +249,8 @@ You will be prompted for a username, first name, last name, email address, and p
 
 # Running NEMO in Docker
 
-You can now run the Docker container now that the NEMO runtime information exists.
+You can now run the NEMO Docker container now that the NEMO runtime information exists:
 
-The NEMO Docker image is hosted on [Docker Hub](https://hub.docker.com/r/nanofab/nemo/).
-
-Assuming you already have Docker installed, you can download and run NEMO with following command:  
 `docker run --detach --publish 8000:8000 --volume /home/user/nemo:/nemo nanofab/nemo`
 
-The `--volume` option mounts your NEMO runtime directory `/home/user/nemo/` to the container at `/nemo/`. Port 8000 is published to the host machine, and you can use a reverse proxy to expose NEMO on HTTPS port 443.
+The `--volume` option mounts your NEMO runtime directory `/home/user/nemo/` to the container at `/nemo/`; customize this path to suit your needs. Port 8000 is published to the host machine, and you can use a reverse proxy to expose NEMO on HTTPS port 443.
