@@ -231,16 +231,29 @@ IDENTITY_SERVICE = {
 }
 ```
 
+# Create the database
+
+Now that NEMO has been installed and configured, you'll need to create the database. An SQLite database will be suitable for most organizations. If your organization has hundreds of concurrent NEMO users then consider using PostgreSQL. The procedure to construct the database is the same for SQLite and Postgres:
+
+`docker run nanofab/nemo_splash_pad bash -c "django-admin makemigrations NEMO && django-admin migrate"`
+
+If you are using SQLite, the file `/home/nemo/sqlite.db` should now exist.
+
+# Create a super user
+
+You will need to log in to NEMO in order to access and manage it. Create a "super user" with this command:
+
+`docker run nanofab/nemo_splash_pad django-admin createsuperuser`
+
+You will be prompted for a username, first name, last name, email address, and password. Enter the appropriate information. Note, that even though you enter a password, NEMO is designed to not store passwords in the database, therefore **the password you enter is discarded**. It will not work when you try to log in. NEMO relies exclusively on external authentication sources (such as LDAP or Kerberos) for authentication. Usernames are stored in NEMO, and these are authenticated against the external authentication source(s). So, your NEMO username must match the username of the external authentication source.
+
 # Running NEMO in Docker
 
 You can now run the Docker container now that the NEMO runtime information exists.
 
 The NEMO Docker image is hosted on [Docker Hub](https://hub.docker.com/r/nanofab/nemo/).
 
-Assuming you already have Docker installed, you can download and run NEMO with following command:
-
-```
-docker run --detach --publish 8000:8000 --volume /home/user/nemo:/nemo nanofab/nemo
-```
+Assuming you already have Docker installed, you can download and run NEMO with following command:  
+`docker run --detach --publish 8000:8000 --volume /home/user/nemo:/nemo nanofab/nemo`
 
 The `--volume` option mounts your NEMO runtime directory `/home/user/nemo/` to the container at `/nemo/`. Port 8000 is published to the host machine, and you can use a reverse proxy to expose NEMO on HTTPS port 443.
