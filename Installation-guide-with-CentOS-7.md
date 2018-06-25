@@ -1,6 +1,4 @@
-This guide is intended for setting up a **production instance of NEMO**. See the [desktop development guide](https://github.com/usnistgov/NEMO/wiki/Installation-guide-for-desktop-development-on-Windows) if you just want to try out NEMO and explore its features.
-
-This guide assumes you have the CentOS 7 operating system installed, and nothing else.
+This guide is intended for setting up a **production instance of NEMO**, and assumes you have the CentOS 7 operating system installed, and nothing else.
 
 **You will need root privileges on the server to proceed.**
 
