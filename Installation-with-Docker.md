@@ -249,7 +249,7 @@ You will be prompted for a username, first name, last name, email address, and p
 
 # Running NEMO in Docker
 
-You can now run the NEMO Docker container now that the NEMO runtime information exists:
+You can run the NEMO Docker container now that the NEMO runtime information exists:
 
 `docker run --detach --publish 8000:8000 --volume /home/user/nemo:/nemo nanofab/nemo`
 
