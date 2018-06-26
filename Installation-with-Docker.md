@@ -235,7 +235,7 @@ IDENTITY_SERVICE = {
 
 Now that NEMO has been installed and configured, you'll need to create the database. An SQLite database will be suitable for most organizations. If your organization has hundreds of concurrent NEMO users then consider using PostgreSQL. The procedure to construct the database is the same for SQLite and Postgres:
 
-`docker run nanofab/nemo_splash_pad bash -c "django-admin makemigrations NEMO && django-admin migrate"`
+`docker run nanofab/nemo bash -c "django-admin makemigrations NEMO && django-admin migrate"`
 
 If you are using SQLite, the database file should now exist. (Recall that the location of the database file is specified in `settings.py`.)
 
@@ -243,7 +243,7 @@ If you are using SQLite, the database file should now exist. (Recall that the lo
 
 You will need to log in to NEMO in order to access and manage it. Create a "super user" with this command:
 
-`docker run nanofab/nemo_splash_pad django-admin createsuperuser`
+`docker run nanofab/nemo django-admin createsuperuser`
 
 You will be prompted for a username, first name, last name, email address, and password. Enter the appropriate information. Note, that even though you enter a password, NEMO is designed to not store passwords in the database, therefore **the password you enter is discarded**. It will not work when you try to log in. NEMO relies exclusively on external authentication sources (such as LDAP or Kerberos) for authentication. Usernames are stored in NEMO, and these are authenticated against the external authentication source(s). So, your NEMO username must match the username of the external authentication source.
 
