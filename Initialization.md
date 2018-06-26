@@ -3,7 +3,7 @@ Much of NEMO's functionality relies on sending emails, so it is important to ens
 
 We highly recommend using TLS when sending email. This prevents unauthorized parties from intercepting, reading, or modifying emails.
 
-When you're ready to test your settings, you can [use `manage.py` to send a test email](https://docs.djangoproject.com/en/1.11/ref/django-admin/#sendtestemail). Configure your settings.py first. Then, invoke `django-admin` from the command line:
+When you're ready to test your settings, you can [use `django-admin` to send a test email](https://docs.djangoproject.com/en/1.11/ref/django-admin/#sendtestemail). Configure your settings.py first. Then, invoke `django-admin` from the command line:
 
 `django-admin sendtestemail you@example.org`
 
