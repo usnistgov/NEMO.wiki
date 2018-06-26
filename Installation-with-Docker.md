@@ -1,5 +1,3 @@
-# This guide is currently incomplete, and is in the process of being improved...
-
 Installing and running NEMO with Docker is a quick and easy way to run a production version of NEMO. The benefit of using Docker is that you can skip installing the Python interpreter, package dependencies, and setting environment variables. These things are all included with the image. The NEMO Docker image is hosted on [Docker Hub](https://hub.docker.com/r/nanofab/nemo/).
 
 NEMO requires certain runtime information to be available before running the container.
