@@ -231,6 +231,12 @@ IDENTITY_SERVICE = {
 }
 ```
 
+# Collect static files
+
+NEMO comes with static files, such as JavaScript and CSS, to improve the look and feel of the website. There are also static files included with the [Django web framework, used in the `/admin/`](https://docs.djangoproject.com/en/2.0/ref/contrib/admin/) section of the site. These static files are dispersed throughout the source tree, and can be collected into a single place by specifying `STATIC_ROOT` in `settings.py`. You will need to specify a location that is exposed as a Docker volume, so that the files can be served by a reverse proxy and static content server. The recommended default location is `STATIC_ROOT = '/nemo/static/'`. Then collect the files using this command:
+
+`docker run nanofab/nemo bash -c "django-admin collect static"`
+
 # Create the database
 
 Now that NEMO has been installed and configured, you'll need to create the database. An SQLite database will be suitable for most organizations. If your organization has hundreds of concurrent NEMO users then consider using PostgreSQL. The procedure to construct the database is the same for SQLite and Postgres:
