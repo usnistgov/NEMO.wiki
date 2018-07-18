@@ -235,13 +235,13 @@ IDENTITY_SERVICE = {
 
 NEMO comes with static files, such as JavaScript and CSS, to improve the look and feel of the website. There are also static files included with the [Django web framework, used in the `/admin/`](https://docs.djangoproject.com/en/2.0/ref/contrib/admin/) section of the site. These static files are dispersed throughout the source tree, and can be collected into a single place by specifying `STATIC_ROOT` in `settings.py`. You will need to specify a location that is exposed as a Docker volume, so that the files can be served by a reverse proxy and static content server. The recommended default location is `STATIC_ROOT = '/nemo/static/'`. Then collect the files using this command:
 
-`docker run nanofab/nemo django-admin collectstatic`
+`docker run --volume /home/user/nemo:/nemo nanofab/nemo django-admin collectstatic`
 
 # Create the database
 
 Now that NEMO has been installed and configured, you'll need to create the database. An SQLite database will be suitable for most organizations. If your organization has hundreds of concurrent NEMO users then consider using PostgreSQL. The procedure to construct the database is the same for SQLite and Postgres:
 
-`docker run nanofab/nemo bash -c "django-admin makemigrations NEMO && django-admin migrate"`
+`docker run --volume /home/user/nemo:/nemo nanofab/nemo bash -c "django-admin makemigrations NEMO && django-admin migrate"`
 
 If you are using SQLite, the database file should now exist. (Recall that the location of the database file is specified in `settings.py`.)
 
@@ -249,7 +249,7 @@ If you are using SQLite, the database file should now exist. (Recall that the lo
 
 You will need to log in to NEMO in order to access and manage it. Create a "super user" with this command:
 
-`docker run nanofab/nemo django-admin createsuperuser`
+`docker run --interactive --tty --volume /home/user/nemo:/nemo nanofab/nemo django-admin createsuperuser`
 
 You will be prompted for a username, first name, last name, email address, and password. Enter the appropriate information. Note, that even though you enter a password, NEMO is designed to not store passwords in the database, therefore **the password you enter is discarded**. It will not work when you try to log in. NEMO relies exclusively on external authentication sources (such as LDAP or Kerberos) for authentication. Usernames are stored in NEMO, and these are authenticated against the external authentication source(s). So, your NEMO username must match the username of the external authentication source.
 
