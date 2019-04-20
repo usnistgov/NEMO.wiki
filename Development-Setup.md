@@ -136,7 +136,7 @@ ADMINS = []
 MANAGERS = ADMINS
 
 EMAIL_BACKEND = 'django.core.mail.backends.filebased.EmailBackend'
-EMAIL_FILE_PATH = os.path.join(BASE_DIR, '/Users/Mat/nemo/logs/email_sink/')
+EMAIL_FILE_PATH = os.path.join(BASE_DIR, 'email_sink/')
 
 TIME_ZONE = 'America/New_York'
 
