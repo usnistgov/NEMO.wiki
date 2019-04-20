@@ -3,6 +3,7 @@
 * [Deployment considerations](https://github.com/usnistgov/NEMO/wiki/Deployment-considerations)
 * [Installation guide](https://github.com/usnistgov/NEMO/wiki/Installation-with-Docker)
 * [Initialization](https://github.com/usnistgov/NEMO/wiki/Initialization)
+* [Development Setup](https://github.com/usnistgov/NEMO/wiki/Development-Setup)
 * Management commands
 * First use & customization
 * Boot persistence
