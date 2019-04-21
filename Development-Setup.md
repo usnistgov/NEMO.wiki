@@ -232,14 +232,15 @@ AUTHENTICATION_BACKENDS = ['NEMO.views.authentication.RemoteUserAuthenticationBa
 
 ### Start NEMO
 1. In the top right corner, click "Add Configuration..."
-2. Click "+" and select "Python"
-3. Leave "Script Path" blank
-4. In "Environment Variables", add `REMOTE_USER` key and value `captain`
-5. In "Interpreter options", enter `manage.py runserver localhost:8000`
-6. In "working directory", select the second NEMO folder (NEMO/NEMO)
-7. Click "Apply"
+2. Click "+" and select "Python", then enter the following:
+* "Name": `start nemo`
+* "Script Path": `manage.py`
+* "Parameters": `runserver localhost:8000`
+2. In "Environment Variables", add `REMOTE_USER` key and value `captain`
+3. In "working directory", select the second NEMO folder (NEMO/NEMO)
+4. Click "Apply"
 
-Now you can run your saved configuration and access NEMO at http://localhost:8000
+You can now run your saved configuration and access NEMO at http://localhost:8000
 
 If you want to login as someone else, simply change the REMOTE_USER environment variable to another username (like "ned" or "professor"
 
