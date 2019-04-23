@@ -1,3 +1,5 @@
+For Windows Users, it is recommended to install all the programs as Administrator
+
 ### Download and Install Python
 1. Check if you have Python (3.6+) installed by running `python --version`
 2. If you don't have python on your system, download the latest version on [Python's Website](https://www.python.org/downloads/)
@@ -242,6 +244,6 @@ AUTHENTICATION_BACKENDS = ['NEMO.views.authentication.RemoteUserAuthenticationBa
 
 You can now run your saved configuration and access NEMO at http://localhost:8000
 
-If you want to login as someone else, simply change the REMOTE_USER environment variable to another username (like "ned" or "professor"
+If you want to login as someone else, simply change the REMOTE_USER environment variable to another username (like "ned" or "professor")
 
 
