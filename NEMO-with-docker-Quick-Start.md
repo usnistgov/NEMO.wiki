@@ -5,7 +5,7 @@ The only requirement is that Docker needs to be installed and running.
 
 Basic settings are provided for NEMO (the splash_pad settings), and for Nginx (bypassing authentication with a special header)
 
-1. Download [nemo-compose.zip](https://github.com/usnistgov/NEMO/blob/master/resources/nemo-compose.zip)
+1. Download [nemo-compose.zip](https://github.com/usnistgov/NEMO/raw/master/resources/nemo-compose.zip)
 2. Unzip the contents in a folder of your choice.
 3. If on MacOS or Linux, run the `start.sh` script
 4. If on Windows, open powershell as an administrator and execute `Set-ExecutionPolicy Unrestricted CurrentUser`, then run the `start.ps1` script
