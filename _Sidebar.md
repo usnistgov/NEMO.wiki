@@ -1,5 +1,6 @@
 ### Setup and use
 
+* [Quick Start](https://github.com/usnistgov/NEMO/wiki/NEMO-with-docker-Quick-Start)
 * [Deployment considerations](https://github.com/usnistgov/NEMO/wiki/Deployment-considerations)
 * [Installation guide](https://github.com/usnistgov/NEMO/wiki/Installation-with-Docker)
 * [Initialization](https://github.com/usnistgov/NEMO/wiki/Initialization)
