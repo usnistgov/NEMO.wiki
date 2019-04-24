@@ -2,7 +2,8 @@
 The following provides a way to quickly install NEMO, Nginx, and Control-Center on MacOS, Linux or Windows. 
 
 The only requirement is that Docker needs to be installed and running.
-See:
+
+To install Docker, refer to the instructions on Docker's website:
 * [Install Docker for Windows](https://docs.docker.com/docker-for-windows/install/)
 * [Install Docker for MacOS](https://docs.docker.com/docker-for-mac/install/)
 * Linux:
