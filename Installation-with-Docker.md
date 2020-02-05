@@ -261,3 +261,46 @@ You can run the NEMO Docker container now that the NEMO runtime information exis
 `docker run --detach --publish 8000:8000 --volume /home/user/nemo:/nemo nanofab/nemo`
 
 The `--volume` option mounts your NEMO runtime directory `/home/user/nemo/` to the container at `/nemo/`; customize this path to suit your needs. Port 8000 is published to the host machine, and you can use a reverse proxy to expose NEMO on HTTPS port 443.
+
+# NGINX Reverse proxy
+For Reverse proxy you can use [NGINX](https://www.nginx.com/)
+You can by the way use SSL certificate at server level instead of NEMO level. Here is an exemple of a nemo.conf file that you can put in /etc/nginx/sites-enabled/
+
+```
+### Redirection from http to https
+server {
+    listen 80;
+    listen [::]:80;
+    server_name myserver.example.com;
+    return 301 https://myserver.example.com/$request_uri;
+}
+#  https server
+server {
+        listen 443 ssl http2;
+        ssl on;
+
+        ssl_certificate        /etc/nginx/ssl/server_certificate.pem;
+        ssl_certificate_key     /etc/nginx/ssl/server_certificate.key;
+        ssl_protocols       TLSv1.2;
+
+
+        charset UTF-8;
+
+        server_name myserver.example.com;
+
+        # NEMO reverse proxy for port 8000
+        location / {
+                proxy_pass http://127.0.0.1:8000;
+		proxy_buffering off;
+		proxy_set_header X-Real-IP $remote_addr;
+                }
+
+
+    # Static files
+
+	location /static/ { alias /nemo/static/; }
+
+    location /favicon.ico { alias /nemo/static/favicon.ico; }
+
+}
+```
