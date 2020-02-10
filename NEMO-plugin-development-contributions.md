@@ -37,7 +37,7 @@ for more information, see [Overriding templates in Django](https://docs.djangopr
 ## Deploying your plugin
 Your plugin can be taken out of the apps folder and copied into its own folder. 
 
-## First mini plugin: Dark NEMO!!
+# Plugin example: Dark NEMO!
 Here is a step by step guide on how to create a dark NEMO plugin:
 * `mkdir NEMO/apps/dark_nemo`
 * `python NEMO/manage.py startapp dark_nemo NEMO/apps/dark_nemo --template=resources/conf/app_template --extension py,html`
@@ -57,3 +57,4 @@ dark_nemo/
     __init__.py
 ````
 * add `'NEMO.apps.dark_nemo',` to your `INSTALLED_APPS` setting in `settings.py`
+* launch NEMO and voilà! NEMO went dark!
