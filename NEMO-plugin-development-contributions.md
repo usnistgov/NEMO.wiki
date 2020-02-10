@@ -11,6 +11,10 @@ NEMO is built on top of Django (2.2 at the time of this writing) and thus can be
 * execute the following command:<br>
 `python NEMO/manage.py startapp <app_name> NEMO/apps/<app_name> --template=resources/conf/app_template --extension py,html`
 * in your `settings.py` file, add `'NEMO.apps.<app_name>'` in your `INSTALLED_APPS` setting
+
+That's the minimal configuration to start your own NEMO plugin!!
+
+Now, if you are planning on having web pages in your app/plugin:
 * in your project's master `urls.py` (NEMO/urls.py) add the following:
 
 ```
@@ -29,3 +33,27 @@ Make sure your app is set BEFORE `NEMO` in your `INSTALLED_APPS` setting.
 The same can be done for any `.html` files, by replacing them in the `templates` folder of your app.
 
 for more information, see [Overriding templates in Django](https://docs.djangoproject.com/en/2.2/howto/overriding-templates/)
+
+## Deploying your plugin
+Your plugin can be taken out of the apps folder and copied into its own folder. 
+
+## First mini plugin: Dark NEMO!!
+Here is a step by step guide on how to create a dark NEMO plugin:
+* `mkdir NEMO/apps/dark_nemo`
+* `python NEMO/manage.py startapp dark_nemo NEMO/apps/dark_nemo --template=resources/conf/app_template --extension py,html`
+* copy [NEMO's css file](https://github.com/usnistgov/NEMO/blob/master/NEMO/static/nemo.css) into `NEMO/apps/dark_nemo/static`
+* add the following at the top of the file:
+```
+body, .navbar, .navbar-text, .navbar-brand, .navbar-default .navbar-nav > li > a {
+    background: black;
+	color: white !important;
+}
+```
+* delete everything else in the `dark_nemo` folder: `templates`, `migrations`, and all `.py` files. You should have the following structure:
+```
+dark_nemo/
+    static/
+        nemo.css
+    __init__.py
+````
+* add `'NEMO.apps.dark_nemo',` to your `INSTALLED_APPS` setting in `settings.py`
