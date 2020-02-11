@@ -106,3 +106,7 @@ You could now release your `NEMO-dark` plugin on [PyPI](https://pypi.org/), or m
 Find out more about releasing on PyPI by going to [https://pypi.org/](https://pypi.org/)<br>
 Find out more about packaging by following [Django Tutorial](https://docs.djangoproject.com/en/2.2/intro/reusable-apps/)
 
+# More examples
+2 plugin examples can be found within NEMO itself, in the `NEMO/apps` folder:
+*`kiosk` is a plugin with a completely separate set of pages to be used on tablets with a badge reader, allowing users to enable/disable tools in labs via interlocks.
+*`area_access` is a somewhat similar plugin, meant to also be used on tablets with a badge reader, allowing users to get in and out of areas, unlocking the doors through interlocks.
