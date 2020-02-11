@@ -102,7 +102,7 @@ NEMO-dark/
 * now that `NEMO-dark` is installed, make sure it is present in your `INSTALLED_APPS` setting and before `NEMO`.
 
 ### Releasing NEMO-dark
-You could now release your `NEMO-dark` plugin on [PyPI](https://pypi.org/), or make it into a dist file and host it somewhere.
-Find out more about releasing on PyPI by going to [https://pypi.org/](https://pypi.org/)
+You could now release your `NEMO-dark` plugin on [PyPI](https://pypi.org/), or make it into a dist file and host it somewhere.<br>
+Find out more about releasing on PyPI by going to [https://pypi.org/](https://pypi.org/)<br>
 Find out more about packaging by following [Django Tutorial](https://docs.djangoproject.com/en/2.2/intro/reusable-apps/)
 
