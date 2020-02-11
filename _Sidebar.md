@@ -12,6 +12,7 @@
 ### Development
 
 * [Development Setup](https://github.com/usnistgov/NEMO/wiki/Development-Setup)
+* [Plugin Development](https://github.com/usnistgov/NEMO/wiki/NEMO-plugin-development)
 
 ***
 
