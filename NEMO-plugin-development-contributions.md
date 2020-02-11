@@ -39,9 +39,11 @@ Your plugin can be taken out of the apps folder and copied into its own folder.
 
 # Plugin example: Dark NEMO!
 Here is a step by step guide on how to create a dark NEMO plugin:
-* `mkdir NEMO/apps/dark_nemo`
-* `python NEMO/manage.py startapp dark_nemo NEMO/apps/dark_nemo --template=resources/conf/app_template --extension py,html`
-* copy [NEMO's css file](https://github.com/usnistgov/NEMO/blob/master/NEMO/static/nemo.css) into `NEMO/apps/dark_nemo/static`
+
+### Creating the app
+* `mkdir NEMO/apps/NEMO-dark`
+* `python NEMO/manage.py startapp NEMO-dark NEMO/apps/NEMO-dark --template=resources/conf/app_template --extension py,html`
+* copy [NEMO's css file](https://github.com/usnistgov/NEMO/blob/master/NEMO/static/nemo.css) into `NEMO/apps/NEMO-dark/static`
 * add the following at the top of the file:
 ```
 body, .navbar, .navbar-text, .navbar-brand, .navbar-default .navbar-nav > li > a {
@@ -49,12 +51,58 @@ body, .navbar, .navbar-text, .navbar-brand, .navbar-default .navbar-nav > li > a
 	color: white !important;
 }
 ```
-* delete everything else in the `dark_nemo` folder: `templates`, `migrations`, and all `.py` files. You should have the following structure:
+* delete everything else in the `NEMO-dark` folder: `templates`, `migrations`, and all `.py` files. You should have the following structure:
 ```
-dark_nemo/
+NEMO-dark/
     static/
         nemo.css
     __init__.py
-````
-* add `'NEMO.apps.dark_nemo',` to your `INSTALLED_APPS` setting in `settings.py`
+```
+* add `'NEMO.apps.NEMO-dark',` to your `INSTALLED_APPS` setting in `settings.py`
 * launch NEMO and voilà! NEMO went dark!
+
+### Packaging the app/plugin/package
+* create a directory outside of NEMO's codebase and name it `NEMO-dark`
+* move the folder `NEMO/apps/NEMO-dark` into the new `NEMO-dark` folder
+* you should now have the following structure:
+```
+NEMO-dark/
+    NEMO-dark/
+        static/
+            nemo.css
+        __init__.py
+```
+* add a `setup.py` file with the following content:
+```
+from setuptools import setup, find_packages
+
+setup(
+	name='NEMO-dark',
+	version='1.0.0',
+	packages=find_packages(),
+	include_package_data=True,
+)
+```
+* add a `MANIFEST.in` file with the following content:
+```
+recursive-include NEMO-dark/static *
+```
+* the new folder structure should look like:
+```
+NEMO-dark/
+    NEMO-dark/
+        static/
+            nemo.css
+        __init__.py
+    setup.py
+    MANIFEST.in
+```
+* if you are using the same python environment for NEMO, install NEMO-dark by using `pip install NEMO-dark`
+* if you are using a virtual environment for NEMO, go to NEMO's root folder and install NEMO-dark by using `pip install ../NEMO-dark` assuming your virtual environment is setup at the NEMO's root folder, and assuming the folder `NEMO-dark` is in the same folder as NEMO's root folder
+* now that `NEMO-dark` is installed, make sure it is present in your `INSTALLED_APPS` setting and before `NEMO`.
+
+### Releasing NEMO-dark
+You could now release your `NEMO-dark` plugin on [PyPI](https://pypi.org/), or make it into a dist file and host it somewhere.
+Find out more about releasing on PyPI by going to [https://pypi.org/](https://pypi.org/)
+Find out more about packaging by following [Django Tutorial](https://docs.djangoproject.com/en/2.2/intro/reusable-apps/)
+
