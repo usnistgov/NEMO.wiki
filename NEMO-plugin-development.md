@@ -108,5 +108,5 @@ Find out more about packaging by following [Django Tutorial](https://docs.django
 
 # More examples
 2 plugin examples can be found within NEMO itself, in the `NEMO/apps` folder:
-*`kiosk` is a plugin with a completely separate set of pages to be used on tablets with a badge reader, allowing users to enable/disable tools in labs via interlocks.
-*`area_access` is a somewhat similar plugin, meant to also be used on tablets with a badge reader, allowing users to get in and out of areas, unlocking the doors through interlocks.
+* `kiosk` is a plugin with a completely separate set of pages to be used on tablets with a badge reader, allowing users to enable/disable tools in labs via interlocks.
+* `area_access` is a somewhat similar plugin, meant to also be used on tablets with a badge reader, allowing users to get in and out of areas, unlocking the doors through interlocks.
