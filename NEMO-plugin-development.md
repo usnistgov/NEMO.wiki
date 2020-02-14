@@ -48,7 +48,7 @@ Here is a step by step guide on how to create a dark NEMO plugin:
 ```
 body, .navbar, .navbar-text, .navbar-brand, .navbar-default .navbar-nav > li > a {
     background: black;
-	color: white !important;
+    color: white !important;
 }
 ```
 * delete everything else in the `NEMO_dark` folder: `templates`, `migrations`, and all `.py` files. You should have the following structure:
