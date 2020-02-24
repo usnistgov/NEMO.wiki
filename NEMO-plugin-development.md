@@ -18,7 +18,7 @@ Now, if you are planning on having web pages in your app/plugin:
 * in your project's master `urls.py` (NEMO/urls.py) add the following:
 
 ```
-if 'NEMO.apps.<app_name>' in settings.INSTALLED_APPS:
+if apps.is_installed("NEMO.apps.<app_name>"):
     urlpatterns += [path('<app_path>', include('NEMO.apps.<app_name>.urls'))]
 ```
 where `<app_path>` is the path you want to organize your app urls under.
