@@ -14,7 +14,9 @@ NEMO is built on top of Django (2.2 at the time of this writing) and thus can be
 
 That's the minimal configuration to start your own NEMO plugin!!
 
-Now, if you are planning on having web pages in your app/plugin:
+***
+
+Now, if you are planning on having web pages in your app/plugin (_this is only needed if your plugin name does not start with 'NEMO', if it does, urls will be included automatically_):
 * in your project's master `urls.py` (NEMO/urls.py) add the following:
 
 ```
@@ -22,6 +24,8 @@ if apps.is_installed("NEMO.apps.<app_name>"):
     urlpatterns += [path('<app_path>', include('NEMO.apps.<app_name>.urls'))]
 ```
 where `<app_path>` is the path you want to organize your app urls under.
+***
+
 
 That's it! you can now start NEMO and navigate to `/<app_path>` and see your first plugin page!
 
