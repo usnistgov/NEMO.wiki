@@ -19,12 +19,24 @@ Download and install the following packages in order to compile Python. Also cre
 
 ## Execute these commands with root privileges:
 ```
-yum --assumeyes install gcc wget sqlite-devel openssl-devel git unzip
+yum --assumeyes install gcc wget openssl-devel git unzip make
 useradd --comment "NEMO" nemo
 su nemo
 ```
 
 ## Execute these commands as the `nemo` user (unprivileged):
+To compile and install SQLite... (the version in centos isn't compatible with django 2.2)
+
+```
+cd /home/nemo
+wget https://www.sqlite.org/2019/sqlite-autoconf-3290000.tar.gz
+tar -xzf sqlite-autoconf-3290000.tar.gz
+cd /home/nemo/sqlite-autoconf-3290000
+./configure --prefix=/home/nemo/sqlite
+make
+make install
+rm -rf /home/nemo/sqlite-autoconf-3290000 /home/nemo/sqlite-autoconf-3290000.tar.gz
+```
 
 To compile and install Python...
 
@@ -53,10 +65,12 @@ Additionally, the settings file should be on the Python import search path. You 
 Edit `/home/nemo/.bashrc` to set environment variables to point to the correct Python interpreter and settings by adding:
 
 ```
-PATH=/home/nemo/python/bin:/home/nemo/nginx:$PATH
+PATH=/home/nemo/python/bin:/home/nemo/nginx:/home/nemo/sqlite/bin:$PATH
 PYTHONPATH=/home/nemo
+LD_LIBRARY_PATH=/home/nemo/sqlite/lib
+LD_RUN_PATH=/home/nemo/sqlite/lib
 DJANGO_SETTINGS_MODULE=settings
-export PATH PYTHONPATH DJANGO_SETTINGS_MODULE
+export PATH PYTHONPATH LD_LIBRARY_PATH LD_RUN_PATH DJANGO_SETTINGS_MODULE 
 ```
 
 Refresh the environment variables by closing the bash terminal and reopening it as the `nemo` user. Ensure the proper Python interpreter is available in your `PATH` environment variable using `which python3`... the first line of output should be `/home/nemo/python/bin`.
