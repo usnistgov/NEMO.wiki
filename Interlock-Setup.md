@@ -1,5 +1,8 @@
 ### Interlock Setup
 Nemo can be setup to use interlock for tools.
+
+#### To enabled this feature, you need to set `INTERLOCKS_ENABLED = True` in your `settings.py`
+
 2 categories of Interlocks are supported out of the box:
 1. Stanford Interlocks
 2. [WebRelay Interlocks](https://www.controlbyweb.com/products.html)
