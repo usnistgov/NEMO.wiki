@@ -19,7 +19,7 @@ Download and install the following packages in order to compile Python. Also cre
 
 ## Execute these commands with root privileges:
 ```
-yum --assumeyes install gcc wget openssl-devel git unzip make
+yum --assumeyes install gcc wget sqlite-devel openssl-devel git unzip make
 useradd --comment "NEMO" nemo
 su nemo
 ```
