@@ -44,4 +44,4 @@ If you are running NEMO in development mode, i.e. using runserver and NOT using 
 # ProXR Interlocks
 [ProXR Products](https://store.ncd.io/shop/?fwp_product_type=relay-controllers)
 
-> _NEMO has been tested with this [High-Power ProXR Relay Controller](https://store.ncd.io/product/industrial-high-power-relay-controller-2-channel-8-channel-adc/) by Matt Lowe at the University of Minnesota but should work with most web-enabled ProXR interlocks_
+> _NEMO has been tested with this [High-Power ProXR Relay Controller](https://store.ncd.io/product/industrial-high-power-relay-controller-2-channel-8-channel-adc/) by Matt Lowe at the University of Minnesota but should work with most TCP/IP ProXR interlocks_
