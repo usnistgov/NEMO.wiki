@@ -20,7 +20,7 @@ Follow the instructions on how to setup and configure your specific type of WebR
 Default ip to connect to is 192.168.1.2 if there are any conflicts, disconnect any other network adapters from you computer (WIFI etc.), try again with the default ip, and then change it to another one that would not conflict with your configuration.
 
 ### Running NEMO in Development mode
-If you are running NEMO in development mode, i.e. using runserver and NOT using the docker app, you set it up the following way:
+If you are running NEMO in development mode, i.e. using runserver and NOT using the docker app, you can set it up the following way:
 1. Configure your Interlock Card in Administration/Detailed Administration/Interlock Cards
     * Server: 192.168.1.2 (or use the ip from your interlock configuration)
     * Port: 80 (or use the port number from your interlock configuration
