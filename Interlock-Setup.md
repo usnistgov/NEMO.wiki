@@ -3,11 +3,13 @@ Nemo can be setup to use interlock for tools.
 
 #### To enabled this feature, you need to set `INTERLOCKS_ENABLED = True` in your `settings.py`
 
-2 categories of Interlocks are supported out of the box:
+3 categories of Interlocks are supported out of the box:
 1. Stanford Interlocks
-2. [WebRelay Interlocks](https://www.controlbyweb.com/products.html)
+2. [WebRelay Interlocks](https://github.com/usnistgov/NEMO/wiki/Interlock-Setup/#webrelay-interlocks)
+3. [ProXr Interlocks](https://github.com/usnistgov/NEMO/wiki/Interlock-Setup/#proxr-interlocks) (contribution from [Matt Lowe](https://github.com/4Lowe) at the University of Minnesota)
 
-For simplicity, we will focus here on the WebRelay Interlocks.
+# WebRelay Interlocks
+[WebRelay Products](https://www.controlbyweb.com/products.html)
 
 > _NEMO has been successfully tested with the [WebRelay Quad](https://www.controlbyweb.com/webrelay-quad/) but should work with any web-enabled WebRelay interlocks_
 
@@ -39,3 +41,7 @@ If you are running NEMO in development mode, i.e. using runserver and NOT using 
     * Go to the tool control page in NEMO, select a tool and click "Start using the Tool" and the corresponding relay will be activated
     * Use "Stop using the Tool" when you are done and the corresponding relay will be deactivated.
 
+# ProXr Interlocks
+[ProXr Products](https://store.ncd.io/shop/?fwp_product_type=relay-controllers)
+
+> _NEMO has been tested with this [High-Power ProXr Relay Controller](https://store.ncd.io/product/industrial-high-power-relay-controller-2-channel-8-channel-adc/) by Matt Lowe at the University of Minnesota but should work with most web-enabled ProXr interlocks_
