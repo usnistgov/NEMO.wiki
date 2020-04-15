@@ -273,7 +273,7 @@ server {
     listen 80;
     listen [::]:80;
     server_name myserver.example.com;
-    return 301 https://myserver.example.com/$request_uri;
+    return 301 https://$host$request_uri;
 }
 #  https server
 server {
