@@ -89,7 +89,7 @@ MIDDLEWARE = [
 	'django.middleware.clickjacking.XFrameOptionsMiddleware',
 	'django.middleware.common.BrokenLinkEmailsMiddleware',
 	'NEMO.middleware.DeviceDetectionMiddleware',
-	'NEMO.middleware.RemoteUserAuthenticationMiddleware',
+	'NEMO.middleware.HTTPHeaderAuthenticationMiddleware',
 ]
 
 TEMPLATES = [
