@@ -89,7 +89,7 @@ MIDDLEWARE = [
 	'django.middleware.clickjacking.XFrameOptionsMiddleware',
 	'django.middleware.common.BrokenLinkEmailsMiddleware',
 	'NEMO.middleware.DeviceDetectionMiddleware',
-	'NEMO.middleware.HTTPHeaderAuthenticationMiddleware',
+	#'NEMO.middleware.HTTPHeaderAuthenticationMiddleware', needed for Nginx Authentication
 ]
 
 TEMPLATES = [
