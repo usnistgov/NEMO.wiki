@@ -199,9 +199,6 @@ LOGGING = {
 # ------------ Organization specific settings (NEMO specific; NOT supported by Django) ------------
 # Customize these to suit your needs
 
-site_title = "NEMO"
-facility_name = "NanoFab"
-
 # When true, all available URLs and NEMO functionality is enabled.
 # When false, conditional URLs are removed to reduce the attack surface of NEMO.
 # Reduced functionality for NEMO is desirable for the public facing version
