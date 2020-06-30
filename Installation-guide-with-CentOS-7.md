@@ -170,6 +170,7 @@ INSTALLED_APPS = [
 	'NEMO',
 	'rest_framework',
 	'django_filters',
+	'mptt',
 ]
 
 MIDDLEWARE = [
