@@ -82,7 +82,7 @@ Refresh the environment variables by closing the bash terminal and reopening it 
 
 # Install NEMO and Gunicorn
 
-`pip3 install git+https://github.com/usnistgov/NEMO.git gunicorn`
+`pip3 install NEMO gunicorn`
 
 # Runtime information and settings customization
 
