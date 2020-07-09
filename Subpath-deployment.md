@@ -1,4 +1,4 @@
-NEMO can be deployed on a subpath/subfolder `nemo`, granted you set those variables:
+NEMO can be deployed on a subpath/subfolder `nemo`, as long as you set the following variables:
 
 in `settings.py`:
 
