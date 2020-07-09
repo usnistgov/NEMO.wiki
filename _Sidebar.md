@@ -1,18 +1,26 @@
 ### Setup and use
 
 * [Quick Start](https://github.com/usnistgov/NEMO/wiki/NEMO-with-docker-Quick-Start)
-* [Deployment considerations](https://github.com/usnistgov/NEMO/wiki/Deployment-considerations)
-* [Installation guide](https://github.com/usnistgov/NEMO/wiki/Installation-with-Docker)
 * [Initialization](https://github.com/usnistgov/NEMO/wiki/Initialization)
 * [Interlock Setup](https://github.com/usnistgov/NEMO/wiki/Interlock-Setup)
 * Management commands
 * First use & customization
 * Boot persistence
 
+***
+
 ### Development
 
 * [Development Setup](https://github.com/usnistgov/NEMO/wiki/Development-Setup)
 * [Plugin Development](https://github.com/usnistgov/NEMO/wiki/NEMO-plugin-development)
+
+***
+
+### Deployment
+
+* [Deployment considerations](https://github.com/usnistgov/NEMO/wiki/Deployment-considerations)
+* [Installation guide](https://github.com/usnistgov/NEMO/wiki/Installation-with-Docker)
+* [Subpath Deployment](https://github.com/usnistgov/NEMO/wiki/Subpath-deployment)
 
 ***
 
