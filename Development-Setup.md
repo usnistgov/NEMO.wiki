@@ -76,6 +76,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'rest_framework.authtoken',
     'django_filters',
+    'mptt',
 ]
 
 MIDDLEWARE = [
@@ -87,11 +88,13 @@ MIDDLEWARE = [
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     # 'NEMO.middleware.HTTPHeaderAuthenticationMiddleware',
-    'django.contrib.auth.middleware.RemoteUserMiddleware',
+    # RemoteUser middleware to authenticate using env var REMOTE_USER
+    'NEMO.middleware.RemoteUserAuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'django.middleware.common.BrokenLinkEmailsMiddleware',
     'NEMO.middleware.DeviceDetectionMiddleware',
+    'NEMO.middleware.ImpersonateMiddleware',
 ]
 
 TEMPLATES = [
