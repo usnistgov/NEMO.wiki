@@ -51,3 +51,14 @@ The result will contain the following data:
 * start: start date
 * end: end date
 * quantity: quantity (minutes of tool usage, area access, staff charge or training, number of consumables, etc.)
+
+## Excel import
+This data can be imported directly in Excel.
+
+1. Using json file. Find the data you want in NEMO, then:
+* click "GET" and choose "json". 
+* right click and "Save as" to save the file.
+* open Excel and create a new blank file
+* navigate to "Data" and click "Get Data" > "From File", "JSON" and select the previously saved file.
+
+2. From a blank workbook, navigate to the "Data" tab and choose "From Web"
