@@ -1,13 +1,15 @@
 The REST Api data can be imported directly in Excel.
 
 ## Using json file:
+
     * Find the data you want in NEMO, then:
     * click "GET" and choose "json". 
     * right click and "Save as" to save the file.
     * open Excel and create a new blank workbook
     * navigate to "Data" and click "Get Data" > "From File", "JSON" and select the previously saved file.
 
-## Using web query:
+## Using Web URL:
+
     * Open Excel and create a blank workbook
     * Navigate to the "Data" tab and choose "From Web"
     * Enter the full URL like https://nemo.nist.gov/api/billing?start=9/1/2019&end=9/30/2019
