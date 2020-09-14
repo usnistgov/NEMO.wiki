@@ -1,4 +1,4 @@
-### Setup
+### Setup and use
 
 * [Quick Start](https://github.com/usnistgov/NEMO/wiki/NEMO-with-docker-Quick-Start)
 * [Initialization](https://github.com/usnistgov/NEMO/wiki/Initialization)
@@ -23,9 +23,11 @@
 
 ***
 
-### Use
+### Rest API
 
-* [Rest API - Billing API](https://github.com/usnistgov/NEMO/wiki/Rest-API)
+* [Base objects](https://github.com/usnistgov/NEMO/wiki/Base-objects-Rest-API)
+* [Billing API](https://github.com/usnistgov/NEMO/wiki/Billing-API)
+* [Getting data in Microsoft Excel](https://github.com/usnistgov/NEMO/wiki/Excel-Import)
 
 ***
 
