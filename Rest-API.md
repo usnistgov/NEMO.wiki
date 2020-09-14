@@ -56,11 +56,11 @@ The result will contain the following data:
 This data can be imported directly in Excel.
 
 1. Using json file:
-* Find the data you want in NEMO, then:
-* click "GET" and choose "json". 
-* right click and "Save as" to save the file.
-* open Excel and create a new blank workbook
-* navigate to "Data" and click "Get Data" > "From File", "JSON" and select the previously saved file.
+    * Find the data you want in NEMO, then:
+    * click "GET" and choose "json". 
+    * right click and "Save as" to save the file.
+    * open Excel and create a new blank workbook
+    * navigate to "Data" and click "Get Data" > "From File", "JSON" and select the previously saved file.
 
 2. Using web query:
     * Open Excel and create a blank workbook
