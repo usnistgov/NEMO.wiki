@@ -1,4 +1,4 @@
-### Setup and use
+### Setup
 
 * [Quick Start](https://github.com/usnistgov/NEMO/wiki/NEMO-with-docker-Quick-Start)
 * [Initialization](https://github.com/usnistgov/NEMO/wiki/Initialization)
@@ -22,6 +22,8 @@
 * [Subpath Deployment](https://github.com/usnistgov/NEMO/wiki/Subpath-deployment)
 
 ***
+
+### Use
 
 * [Rest API - Billing API](https://github.com/usnistgov/NEMO/wiki/Rest-API)
 
