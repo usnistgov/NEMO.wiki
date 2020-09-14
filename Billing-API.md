@@ -9,7 +9,7 @@ The billing API provides a consistent view of the following billable items in NE
 * training sessions
 
 ## URL and parameters
-The billing API is accessible by going to "/api/billing?start=9/1/2019&end=9/30/2019"
+The billing API is accessible by going to `/api/billing?start=9/1/2019&end=9/30/2019`
 Accepted parameters are:
 
 * start (required): date in format "MM/DD/YYYY"
