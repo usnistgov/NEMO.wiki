@@ -14,7 +14,7 @@ The REST Api data can be imported directly in Excel.
 * Navigate to the `Data` tab and choose `From Web`
 * Enter the full URL like `https://nemo.nist.gov/api/billing?start=9/1/2019&end=9/30/2019`
 * Authenticate using the authentication method you set up in NEMO
-* Click `Connect
+* Click `Connect`
 * Click `To Table`, then `ok`
 * Click on the expand icon next to `Column1`
 * Uncheck `Use original column as prefix`
