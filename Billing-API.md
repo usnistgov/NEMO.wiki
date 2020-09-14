@@ -1,3 +1,5 @@
+## Billable Items
+
 The billing API provides a consistent view of the following billable items in NEMO:
 * tool usage
 * area access
@@ -6,6 +8,7 @@ The billing API provides a consistent view of the following billable items in NE
 * staff charges
 * training sessions
 
+## URL and parameters
 The billing API is accessible by going to "/api/billing?start=9/1/2019&end=9/30/2019"
 Accepted parameters are:
 
@@ -17,7 +20,8 @@ Accepted parameters are:
 * project_name: name of the project to get billing for
 * project_id: id of the project to get billing for
 
-The result will contain the following data:
+## Response
+The response will contain the following data:
 * type: type of billable item
 * name: name of billable item
 * details: more details about the billable item
