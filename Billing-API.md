@@ -22,16 +22,16 @@ Accepted parameters are:
 
 ## Response
 The response will contain the following data:
-* type: type of billable item
-* name: name of billable item
-* details: more details about the billable item
-* account: account name
-* account_id: id of the account
-* project: project name
-* project_id: id of the project
-* application: application identifier
-* username: username of the billed user
-* user_id: id of the billed user
-* start: start date
-* end: end date
-* quantity: quantity (minutes of tool usage, area access, staff charge or training, number of consumables, etc.)
+* **type**: type of billable item
+* **name**: name of billable item
+* **details**: more details about the billable item
+* **account**: account name
+* **account_id**: id of the account
+* **project**: project name
+* **project_id**: id of the project
+* **application**: application identifier
+* **username**: username of the billed user
+* **user_id**: id of the billed user
+* **start**: start date
+* **end**: end date
+* **quantity**: quantity (minutes of tool usage, area access, staff charge or training, number of consumables, etc.)
