@@ -23,6 +23,10 @@
 
 ***
 
+### * [Rest API - Billing API](https://github.com/usnistgov/NEMO/wiki/Rest-API)
+
+***
+
 ### Policies and general information
 
 * [Community](https://github.com/usnistgov/NEMO/wiki/Community)
