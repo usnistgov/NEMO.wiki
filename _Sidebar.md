@@ -4,8 +4,6 @@
 * [Initialization](https://github.com/usnistgov/NEMO/wiki/Initialization)
 * [Interlock Setup](https://github.com/usnistgov/NEMO/wiki/Interlock-Setup)
 * Management commands
-* First use & customization
-* Boot persistence
 
 ***
 
