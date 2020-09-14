@@ -18,7 +18,7 @@ Here is a list of available objects:
 
 ## Billing API
 
-The billing API provides a consistent view of all billing items in NEMO:
+The billing API provides a consistent view of the following billable items in NEMO:
 * tool usage
 * area access
 * consumables
