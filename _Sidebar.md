@@ -27,7 +27,7 @@
 
 * [Base objects](https://github.com/usnistgov/NEMO/wiki/Base-objects-Rest-API)
 * [Billing API](https://github.com/usnistgov/NEMO/wiki/Billing-API)
-* [Getting data in Microsoft Excel](https://github.com/usnistgov/NEMO/wiki/Excel-Import)
+* [Importing data in Excel](https://github.com/usnistgov/NEMO/wiki/Excel-Import)
 
 ***
 
