@@ -1,3 +1,19 @@
+## How to install plugins using Docker
+If you are using the NEMO docker container, we recommend using docker-compose. With docker-compose, you can install plugins using the following example:
+
+```
+version: "3.5"
+services:
+  nemo:
+    container_name: nemo
+    image: nanofab/nemo:3.6.1
+    # Install NEMO-allauth and postgres driver
+    command: >
+      bash -c "pip install NEMO-allauth &&
+               pip install psycopg2-binary==2.8.6 &&
+               /usr/local/bin/start_NEMO_in_Docker.sh"
+```
+
 ## NEMO Plugins
 Here is a list of plugins for NEMO that we know of:
 * [NEMO-keycloak](https://pypi.org/project/NEMO-keycloak/): plugin to use Keycloak authentication with NEMO<br>
