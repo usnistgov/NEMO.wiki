@@ -6,10 +6,10 @@ version: "3.5"
 services:
   nemo:
     container_name: nemo
-    image: nanofab/nemo:3.6.1
+    image: nanofab/nemo:3.7.0
     # Install NEMO-allauth and postgres driver
     command: >
-      bash -c "pip install NEMO-allauth &&
+      bash -c "pip install NEMO-allauth==1.4.0 &&
                pip install psycopg2-binary==2.8.6 &&
                /usr/local/bin/start_NEMO_in_Docker.sh"
 ```
