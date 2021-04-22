@@ -20,6 +20,7 @@
 
 * [Deployment considerations](https://github.com/usnistgov/NEMO/wiki/Deployment-considerations)
 * [Installation guide](https://github.com/usnistgov/NEMO/wiki/Installation-with-Docker)
+* [Docker compose installation](https://github.com/usnistgov/NEMO/wiki/Docker-Compose-installation)
 * [Subpath Deployment](https://github.com/usnistgov/NEMO/wiki/Subpath-deployment)
 
 ***
