@@ -22,3 +22,6 @@ Developer: Prometheus Computing
 * [NEMO-allauth](https://pypi.org/project/NEMO-allauth/): plugin to use social authentication with NEMO<br>
 Latest version: [![PyPI version](https://badge.fury.io/py/NEMO-allauth.svg)](https://badge.fury.io/py/NEMO-allauth)<br>
 Developer: Prometheus Computing
+* [NEMO-billing](https://pypi.org/project/NEMO-billing/): plugin to create rates and invoices in NEMO<br>
+Latest version: [![PyPI version](https://badge.fury.io/py/NEMO-billing.svg)](https://badge.fury.io/py/NEMO-billing)<br>
+Developer: Prometheus Computing
