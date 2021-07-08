@@ -1,5 +1,7 @@
 ```python
+# ------------------------------------------------------------------
 # -------------------- Django settings for NEMO --------------------
+# ------------------------------------------------------------------
 # Customize these to suit your needs. Documentation can be found at:
 # https://docs.djangoproject.com/en/1.2/ref/settings/
 
@@ -11,19 +13,34 @@ AUTH_USER_MODEL = 'NEMO.User'
 WSGI_APPLICATION = 'NEMO.wsgi.application'
 ROOT_URLCONF = 'NEMO.urls'
 
-# Information security
+# -------------------- Session --------------------
 SESSION_COOKIE_AGE = 2419200  # 2419200 seconds == 4 weeks
+# Whether to expire the session when the user closes their browser
 SESSION_EXPIRE_AT_BROWSER_CLOSE = True
-SESSION_COOKIE_SECURE = True
-CSRF_COOKIE_SECURE = False # change back to True
-CSRF_COOKIE_AGE = None
-CSRF_USE_SESSIONS = False
-X_FRAME_OPTIONS = 'DENY'
+# Whether to use a secure cookie for the session cookie. If this is set to True, the cookie will be marked as “secure”, which means browsers may ensure that the cookie is only sent under an HTTPS connection.
+SESSION_COOKIE_SECURE = False # Set to True if you have a HTTPS Certificate installed
+
+# -------------------- CSRF --------------------
+# Whether to use a secure cookie for the CSRF cookie. If this is set to True, the cookie will be marked as “secure”, which means browsers may ensure that the cookie is only sent with an HTTPS connection.
+CSRF_COOKIE_SECURE = False # Set to True if you have a HTTPS Certificate installed
+# Set to None to use session-based CSRF cookies, which keep the cookies in-memory instead of persistent storage
+CSRF_COOKIE_AGE = None # Keeps the cookies in-memory
+# Whether to store the CSRF token in a the user's session vs in a cookie
+CSRF_USE_SESSIONS = False # Using cookie
+
+# -------------------- Other Security Settings --------------------
+# If True, the SecurityMiddleware sets the "X-XSS-Protection: 1; mode=block" header on all responses that do not already have it.
 SECURE_BROWSER_XSS_FILTER = True
+# If True, the SecurityMiddleware sets the "X-Content-Type-Options: nosniff" header on all responses that do not already have it.
 SECURE_CONTENT_TYPE_NOSNIFF = True
-SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+# If set to a non-zero integer value, the SecurityMiddleware sets the HTTP Strict Transport Security header on all responses that do not already have it.
 SECURE_HSTS_SECONDS = 15768000
-SECURE_SSL_REDIRECT = False # try to enable ssl
+# If True, the SecurityMiddleware adds the includeSubDomains directive to the HTTP Strict Transport Security header.
+SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+# If True, the SecurityMiddleware redirects all non-HTTPS requests to HTTPS (except for those URLs matching a regular expression listed in SECURE_REDIRECT_EXEMPT).
+SECURE_SSL_REDIRECT = False # Set to True if you have a HTTPS Certificate installed
+# Set to 'DENY' to prevent frames even from the same server
+X_FRAME_OPTIONS = 'SAMEORIGIN'
 
 # Authentication
 LOGIN_URL = 'login'
