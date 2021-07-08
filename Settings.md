@@ -203,6 +203,7 @@ LOGGING = {
             "level": "WARNING",  # Log all warnings and errors to this file
             "class": "logging.FileHandler",
             "filename": "/nemo/logs/nemo_error.log",
+            "formatter": "verbose",
         },
         "file": {
             "class": "logging.FileHandler",
@@ -274,6 +275,7 @@ LDAP_SERVERS = [
 IDENTITY_SERVICE = {
     "available": False,
     "url": "myidentityservice.com",
+    "domains": [],
 }
 
 ```
