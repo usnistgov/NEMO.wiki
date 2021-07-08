@@ -13,7 +13,7 @@ Latest stable NEMO version:
 | [cryptography](https://cryptography.io/en/latest/) | Python | 3.4.7 | ![](https://badge.fury.io/py/cryptography.svg) | pip |
 | [Django](https://www.djangoproject.com/) | Python | 2.2.24 | ![](https://badge.fury.io/py/Django.svg) | pip |
 | [django-filter](https://django-filter.readthedocs.io) | Python | 2.4.0 | ![](https://badge.fury.io/py/django-filter.svg) | pip |
-| [drf-flex-fields](https://drf-flex-fields.readthedocs.io) | Python | 0.9.1 | ![](https://badge.fury.io/py/drf-flex-fields.svg) | pip |
+| [drf-flex-fields](https://github.com/rsinger86/drf-flex-fields) | Python | 0.9.1 | ![](https://badge.fury.io/py/drf-flex-fields.svg) | pip |
 | [djangorestframework](http://www.django-rest-framework.org/) | Python | 3.12.4 | ![](https://badge.fury.io/py/djangorestframework.svg) | pip |
 | [ldap3](https://ldap3.readthedocs.io) | Python | 2.9 | ![](https://badge.fury.io/py/ldap3.svg) | pip |
 | [python-dateutil](https://dateutil.readthedocs.io) | Python | 2.8.1 | ![](https://badge.fury.io/py/python-dateutil.svg) | pip |
