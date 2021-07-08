@@ -1,3 +1,4 @@
+```python
 # -------------------- Django settings for NEMO --------------------
 # Customize these to suit your needs. Documentation can be found at:
 # https://docs.djangoproject.com/en/1.2/ref/settings/
@@ -228,3 +229,4 @@ IDENTITY_SERVICE = {
 	'url': 'myidentityservice.com',
 	'domains': '',
 }
+```
