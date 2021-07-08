@@ -10,15 +10,16 @@ Latest stable NEMO version:
 | Name | Language | Version in use for NEMO | Current version | Source |
 | --- | --- | --- | --- | --- |
 | [Python](https://www.python.org/) | C | 3.6.5 | ![](https://badge.fury.io/gh/python%2Fcpython.svg) | Direct download |
-| [cryptography](https://cryptography.io/en/latest/) | Python | 2.8 | ![](https://badge.fury.io/py/cryptography.svg) | pip |
-| [Django](https://www.djangoproject.com/) | Python | 2.2.13 | ![](https://badge.fury.io/py/Django.svg) | pip |
-| [django-filter](https://django-filter.readthedocs.io) | Python | 2.2.0 | ![](https://badge.fury.io/py/django-filter.svg) | pip |
-| [djangorestframework](http://www.django-rest-framework.org/) | Python | 3.11.0 | ![](https://badge.fury.io/py/djangorestframework.svg) | pip |
-| [ldap3](https://ldap3.readthedocs.io) | Python | 2.6.1 | ![](https://badge.fury.io/py/ldap3.svg) | pip |
+| [cryptography](https://cryptography.io/en/latest/) | Python | 3.4.7 | ![](https://badge.fury.io/py/cryptography.svg) | pip |
+| [Django](https://www.djangoproject.com/) | Python | 2.2.24 | ![](https://badge.fury.io/py/Django.svg) | pip |
+| [django-filter](https://django-filter.readthedocs.io) | Python | 2.4.0 | ![](https://badge.fury.io/py/django-filter.svg) | pip |
+| [drf-flex-fields](https://drf-flex-fields.readthedocs.io) | Python | 0.9.1 | ![](https://badge.fury.io/py/drf-flex-fields.svg) | pip |
+| [djangorestframework](http://www.django-rest-framework.org/) | Python | 3.12.4 | ![](https://badge.fury.io/py/djangorestframework.svg) | pip |
+| [ldap3](https://ldap3.readthedocs.io) | Python | 2.9 | ![](https://badge.fury.io/py/ldap3.svg) | pip |
 | [python-dateutil](https://dateutil.readthedocs.io) | Python | 2.8.1 | ![](https://badge.fury.io/py/python-dateutil.svg) | pip |
-| [requests](http://docs.python-requests.org) | Python | 2.22.0 | ![](https://badge.fury.io/py/requests.svg) | pip |
-| [Pillow](https://pillow.readthedocs.io) | Python | 7.2.0 | ![](https://badge.fury.io/py/Pillow.svg) | pip |
-| [django-mptt](https://django-mptt.readthedocs.io) | Python | 0.11.0 | ![](https://badge.fury.io/py/django-mptt.svg) | pip |
+| [requests](http://docs.python-requests.org) | Python | 2.25.1 | ![](https://badge.fury.io/py/requests.svg) | pip |
+| [Pillow](https://pillow.readthedocs.io) | Python | 8.2.0 | ![](https://badge.fury.io/py/Pillow.svg) | pip |
+| [django-mptt](https://django-mptt.readthedocs.io) | Python | 0.12.0 | ![](https://badge.fury.io/py/django-mptt.svg) | pip |
 | [Bootstrap](https://github.com/twbs/bootstrap) | JavaScript | 3.3.4 | ![](https://badge.fury.io/gh/twbs%2Fbootstrap.svg) | GitHub |
 | [DateTimePicker](https://github.com/Eonasdan/bootstrap-datetimepicker) | JavaScript | 4.17.43 | ![](https://badge.fury.io/gh/Eonasdan%2Fbootstrap-datetimepicker.svg) | GitHub |
 | [FullCalendar](http://fullcalendar.io/download/) | JavaScript | 2.7.3 | ![](https://badge.fury.io/js/fullcalendar.svg) | GitHub |
@@ -38,8 +39,8 @@ Twitter [TypeAhead](https://twitter.github.io/typeahead.js/) has not been update
 | cx_Oracle | Python | ![](https://badge.fury.io/py/cx_Oracle.svg) | pip |
 | django-debug-toolbar | Python | ![](https://badge.fury.io/py/django-debug-toolbar.svg) | pip |
 | gunicorn | Python | ![](https://badge.fury.io/py/gunicorn.svg) | pip |
-| [Nginx](http://nginx.org/en/download.html) | C | 1.14.0 as of May 2018 | Direct download |
-| [OpenSSL](https://www.openssl.org/source/) | C | 1.1.0h as of May 2018 | Direct download |
+| [Nginx](http://nginx.org/en/download.html) | C | 1.21.0 as of July 2021 | Direct download |
+| [OpenSSL](https://www.openssl.org/source/) | C | 1.1.1 as of July 2021 | Direct download |
 
 # Badges
 
