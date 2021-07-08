@@ -259,6 +259,7 @@ INTERLOCKS_ENABLED = False
 # AUTHENTICATION_BACKENDS = ['NEMO.views.authentication.RemoteUserAuthenticationBackend']
 
 # Specify your list of LDAP authentication servers only if you choose to use LDAP authentication
+# Below is an example with a free ldap testing server. Usernames and passwords available at https://www.forumsys.com/tutorials/integration-how-to/ldap/online-ldap-test-server/
 LDAP_SERVERS = [
     {
         "url": "ldap.forumsys.com",
