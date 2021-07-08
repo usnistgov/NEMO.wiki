@@ -4,6 +4,7 @@
 * [Quick Start](https://github.com/usnistgov/NEMO/wiki/NEMO-with-docker-Quick-Start)
 * [Initialization](https://github.com/usnistgov/NEMO/wiki/Initialization)
 * [Interlock Setup](https://github.com/usnistgov/NEMO/wiki/Interlock-Setup)
+* [Settings](https://github.com/usnistgov/NEMO/wiki/Settings)
 * Management commands
 
 ***
