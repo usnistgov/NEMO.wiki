@@ -3,12 +3,16 @@ If you wish to get the JSON version, click on the `GET` button and choose `json`
 
 Here is a list of available objects:
 
-* users: `/api/users/`
-* projects: `/api/projects/`
 * accounts: `/api/accounts/`
-* tools: `/api/tools/`
-* reservations: `/api/reservations/`
-* usage_events: `/api/usage_events/`
 * area_access_records: `/api/area_access_records/`
-* tasks: `/api/tasks/`
+* areas: `/api/areas/`
+* projects: `/api/projects/`
+* reservations: `/api/reservations/`
+* resources: `/api/resources/`
 * scheduled_outages: `/api/scheduled_outages/`
+* staff_charges: `/api/staff_charges/`
+* tasks: `/api/tasks/`
+* tools: `/api/tools/`
+* training_sessions: `/api/training_sessions/`
+* usage_events: `/api/usage_events/`
+* users: `/api/users/`
