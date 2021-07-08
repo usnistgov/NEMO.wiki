@@ -28,7 +28,7 @@ CSRF_COOKIE_AGE = None # Keeps the cookies in-memory
 # Whether to store the CSRF token in a the user's session vs in a cookie
 CSRF_USE_SESSIONS = False # Using cookie
 
-# -------------------- Other Security Settings --------------------
+# -------------------- Security --------------------
 # If True, the SecurityMiddleware sets the "X-XSS-Protection: 1; mode=block" header on all responses that do not already have it.
 SECURE_BROWSER_XSS_FILTER = True
 # If True, the SecurityMiddleware sets the "X-Content-Type-Options: nosniff" header on all responses that do not already have it.
@@ -42,22 +42,32 @@ SECURE_SSL_REDIRECT = False # Set to True if you have a HTTPS Certificate instal
 # Set to 'DENY' to prevent frames even from the same server
 X_FRAME_OPTIONS = 'SAMEORIGIN'
 
-# Authentication
+# -------------------- Authentication URLs --------------------
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'login'
 
-# Date and time formats
-DATETIME_FORMAT = "D, Y-m-d, H:i"
-DATE_FORMAT = "Y-m-d"
-TIME_FORMAT = "H:i"
-DATETIME_INPUT_FORMATS = ['%Y-%m-%d %H:%M']
-DATE_INPUT_FORMATS = ['%Y-%m-%d']
-TIME_INPUT_FORMATS = ['%H:%M']
+# -------------------- Date and time formats --------------------
+# See allowed formats at https://docs.djangoproject.com/en/2.2/ref/templates/builtins/#std:templatefilter-date
+DATETIME_FORMAT = "l, F jS, Y @ g:i A"
+SHORT_DATETIME_FORMAT = "m/d/Y @ g:i A"
+DATE_FORMAT = "m/d/Y"
+TIME_FORMAT = "g:i A"
 
+# -------------------- Input date and time formats --------------------
+# See allowed formats at https://docs.python.org/3/library/datetime.html#strftime-strptime-behavior
+DATETIME_INPUT_FORMATS = ['%m/%d/%Y %I:%M %p']
+DATE_INPUT_FORMATS = ['%m/%d/%Y']
+TIME_INPUT_FORMATS = ['%I:%M %p']
+
+# -------------------- Internationalization and localization --------------------
+# A boolean that specifies whether Django’s translation system should be enabled. This provides an easy way to turn it off, for performance. If this is set to False, Django will make some optimizations so as not to load the translation machinery.
 USE_I18N = False
+# A boolean that specifies if localized formatting of data will be enabled by default or not. If this is set to True, e.g. Django will display numbers and dates using the format of the current locale
 USE_L10N = False
+# A boolean that specifies if datetimes will be timezone-aware by default or not. If this is set to True, Django will use timezone-aware datetimes internally. Otherwise, Django will use naive datetimes in local time.
 USE_TZ = True
 
+# -------------------- Installed Apps --------------------
 INSTALLED_APPS = [
 	'django.contrib.auth',
 	'django.contrib.contenttypes',
@@ -66,12 +76,15 @@ INSTALLED_APPS = [
 	'django.contrib.staticfiles',
 	'django.contrib.admin',
 	'django.contrib.humanize',
-	'NEMO',
 	'rest_framework',
+	'NEMO',
+	'NEMO.apps.kiosk', # Comment out if you are not planning on using the Kiosk tablet pages
+	'NEMO.apps.area_access', # Comment out if you are not planning on using the Area Access tablets screen
 	'django_filters',
 	'mptt',
 ]
 
+# -------------------- Middleware Settings --------------------
 MIDDLEWARE = [
 	'django.middleware.security.SecurityMiddleware',
 	'django.middleware.common.CommonMiddleware',
@@ -81,17 +94,21 @@ MIDDLEWARE = [
 	'django.contrib.messages.middleware.MessageMiddleware',
 	'django.middleware.clickjacking.XFrameOptionsMiddleware',
 	'django.middleware.common.BrokenLinkEmailsMiddleware',
+	'NEMO.middleware.SessionTimeout', # Needed for LDAP and other non-SSO authentication. Add a middleware to identify when the user's session has expired.
 	'NEMO.middleware.DeviceDetectionMiddleware',
-#	'NEMO.middleware.HTTPHeaderAuthenticationMiddleware', # needed for Nginx Authentication
+	'NEMO.middleware.ImpersonateMiddleware',
+#	'NEMO.middleware.HTTPHeaderAuthenticationMiddleware', # Needed for Nginx or other remote user Authentication. Add a middleware to look for remote user in http header.
 ]
 
+# -------------------- Template Settings --------------------
 TEMPLATES = [
 	{
 		'BACKEND': 'django.template.backends.django.DjangoTemplates',
 		'APP_DIRS': True,
 		'OPTIONS': {
 			'context_processors': [
-				'NEMO.context_processors.show_logout_button',  # Add a 'request context processor' in order to figure out whether to display the logout button. If the site is configured to use the LDAP authentication backend then we want to provide a logoff button (in the menu bar). Otherwise the Kerberos authentication backend is used and no logoff button is necessary.
+				'NEMO.context_processors.show_logout_button',  # Needed for LDAP and other non-SSO authentication
+				# 'NEMO.context_processors.hide_logout_button',  # Needed for SSO authentication
 				'NEMO.context_processors.base_context',
 				'django.contrib.auth.context_processors.auth',
 				'django.template.context_processors.debug',
@@ -119,26 +136,36 @@ REST_FRAMEWORK = {
 }
 
 
-# ------------ Organization specific settings (officially supported by Django) ------------
+# -------------------- Organization specific settings (officially supported by Django) --------------------
 
-# ALLOWED_HOSTS = ['*']
-# ALLOWED_HOSTS = [
-# 	'nemo.mydomain.com'
-# ]
+# ALLOWED_HOSTS = ['*'] # * allows any domain. Use at your own risk. Not recommended.
+ALLOWED_HOSTS = ['localhost', '192.168.1.2', 'nemo.mydomain.com'] # Prefered way of specifying allowed hosts.
 
-SERVER_EMAIL = 'NEMO Server Administrator <admin@nemo.server>'
+# -------------------- Emails --------------------
+# The email address that error messages come from, such as those sent to ADMINS and MANAGERS.
+SERVER_EMAIL = 'NEMO Server Administrator <admin@mydomain.com>'
+# Default email address to use for various automated correspondence from the site manager(s).
+DEFAULT_FROM_EMAIL = 'NEMO Webmaster <webmaster@mydomain.com>'
 
 ADMINS = [
-	('Captain', 'captain@domain.com'),
+	('Captain', 'captain@mydomain.com'),
 ]
 MANAGERS = ADMINS
 
-EMAIL_BACKEND = 'django.core.mail.backends.filebased.EmailBackend'
-EMAIL_FILE_PATH = '/nemo/emails/'
-DEFAULT_FROM_EMAIL = 'NEMO'
+# -------------------- SMTP Server config --------------------
+# Uncomment the following if using an email SMTP server
+# EMAIL_HOST = 'mydomain.com'
+# EMAIL_PORT = 25
 
+# -------------------- Email written to files --------------------
+# Uncomment the following for testing
+# EMAIL_BACKEND = 'django.core.mail.backends.filebased.EmailBackend' # 
+# EMAIL_FILE_PATH = '/nemo/emails/'
+
+# See the list of timezones https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 TIME_ZONE = 'America/New_York'
 
+# -------------------- Database -------------------- 
 DATABASES = {
 	'default': {
 		'ENGINE': 'django.db.backends.sqlite3',
@@ -154,69 +181,66 @@ MEDIA_URL = '/media/'
 # Make this unique, and don't share it with anybody.
 SECRET_KEY = 'secret-key'  # Generate this for yourself. You can use `nemo generate_secret_key` to help
 
+# -------------------- Logging -------------------- 
 LOGGING = {
 	'version': 1,
 	'disable_existing_loggers': False,
-        'formatters': {
-            'default': {
-                'format': 'NEMO %(levelname)s %(message)s',
-            },
-            'verbose': {
-                'format': '%(levelname)s %(asctime)s %(module)s %(process)d %(thread)d %(message)s',
-                'datefmt': "%d/%b/%Y %H:%M:%S",
-            },
-            'simple': {
-                'format': '[%(asctime)s] %(name)s %(levelname)s %(message)s',
-                'datefmt': '%d/%b/%Y %H:%M:%S'
-            },
-        },
-        'handlers': {
-		'mail_admins': {
-			'level': 'INFO',
+	'formatters': {
+		'default': {
+			'format': 'NEMO %(levelname)s %(message)s',
+		},
+		'verbose': {
+			'format': '%(levelname)s %(asctime)s %(module)s %(process)d %(thread)d %(message)s',
+			'datefmt': "%d/%b/%Y %H:%M:%S",
+		},
+		'simple': {
+			'format': '[%(asctime)s] %(name)s %(levelname)s %(message)s',
+			'datefmt': '%d/%b/%Y %H:%M:%S'
+		},
+	},
+	'handlers': {
+		'email_admins': {
+			'level': 'ERROR', # Only email admins for errors
 			'class': 'django.utils.log.AdminEmailHandler'
 		},
 		'error_file': {
-			'level': 'WARNING',
+			'level': 'WARNING', # Log all warnings and errors to this file
 			'class': 'logging.FileHandler',
-			'filename': '/nemo/logs/django_error.log'
+			'filename': '/nemo/logs/nemo_error.log'
 		},
-		'security_file': {
-			'level': 'INFO',
+		'file': {
 			'class': 'logging.FileHandler',
-			'filename': '/nemo/logs/django_security.log'
+			'filename': '/nemo/logs/nemo.log',
+			'formatter': 'simple',
 		},
-                'file': {
-                    'level': 'DEBUG',
-                    'class': 'logging.FileHandler',
-                    'filename': '/nemo/logs/nemo.log',
-                    'formatter': 'simple',
-                },
-                'console': {
-                    'formatter': 'simple',
-                    'class': 'logging.StreamHandler',
-                }
-            },
+		'console': {
+			'formatter': 'simple',
+			'class': 'logging.StreamHandler',
+		}
+	},
 	'loggers': {
+		'': {
+			'handlers': ['file', 'console', 'error_file', 'email_admins'],
+			'level': 'WARNING', # Change to DEBUG when debugging
+			'propagate': True,
+		},
+		'NEMO': {
+			'level': 'INFO', # Change to DEBUG when debugging
+			'propagate': True,
+		},
+		'django': {
+			'level': 'WARNING',
+			'propagate': True,
+		},
 		'django.request': {
-			'handlers': ['mail_admins', 'error_file'],
-			'level': 'WARNING',
+			'level': 'ERROR',
 			'propagate': True,
 		},
-		'django.security': {
-			'handlers': ['mail_admins', 'security_file'],
-			'level': 'WARNING',
-			'propagate': True,
-		},
-                'NEMO': {
-                    'level': 'DEBUG',
-                    'handlers': ['file', 'console'],
-                    'propagate': True,
-                },
-        }
+	}
 }
 
 
-# ------------ Organization specific settings (NEMO specific; NOT supported by Django) ------------
+# -------------------- Organization specific settings (NEMO specific; NOT supported by Django) -------------------- 
 # Customize these to suit your needs
 
 # When true, all available URLs and NEMO functionality is enabled.
@@ -229,18 +253,28 @@ ALLOW_CONDITIONAL_URLS = True
 # When false, the feature will be disabled
 INTERLOCKS_ENABLED = False
 
-# There are two options to authenticate users:
-#   1) A decoupled "REMOTE_USER" method (such as Kerberos authentication from a reverse proxy)
+# There are three options out-of-the-box to authenticate users (uncomment the one you decide on):
+#   1) A decoupled remote user via HTTP HEADER method (such as Kerberos authentication from a reverse proxy etc.)
+# AUTHENTICATION_BACKENDS = ['NEMO.views.authentication.NginxKerberosAuthorizationHeaderAuthenticationBackend']
 #   2) LDAP authentication from NEMO itself
-AUTHENTICATION_BACKENDS = ['NEMO.views.authentication.LDAPAuthenticationBackend']
+# AUTHENTICATION_BACKENDS = ['NEMO.views.authentication.LDAPAuthenticationBackend']
+#   3) A REMOTE USER authentication used when developing
+# AUTHENTICATION_BACKENDS = ['NEMO.views.authentication.RemoteUserAuthenticationBackend']
 
 # Specify your list of LDAP authentication servers only if you choose to use LDAP authentication
 LDAP_SERVERS = [
+	{
+		'url': 'ldap.forumsys.com',
+		'port': 389,
+		'use_ssl': False,
+		'bind_as_authentication': False,
+		'base_dn': 'dc=example,dc=com',
+	},
 ]
 
 # NEMO can integrate with a custom Identity Service to manage user accounts on
 # related computer systems, which streamlines user onboarding and offboarding.
-
+# You would need to build this service yourself.
 IDENTITY_SERVICE = {
 	'available': False,
 	'url': 'myidentityservice.com',
