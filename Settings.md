@@ -251,7 +251,7 @@ ALLOW_CONDITIONAL_URLS = True
 
 # When true, interlock function will be enabled and request will be made to lock/unlock interlocks.
 # When false, the feature will be disabled
-INTERLOCKS_ENABLED = True
+INTERLOCKS_ENABLED = False
 
 # There are three options out-of-the-box to authenticate users (uncomment the one you decide on):
 #   1) A decoupled remote user via HTTP HEADER method (such as Kerberos authentication from a reverse proxy etc.)
