@@ -8,7 +8,7 @@
 # Core settings
 # DANGER: SETTING "DEBUG = True" ON A PRODUCTION SYSTEM IS EXTREMELY DANGEROUS.
 # ONLY SET "DEBUG = True" FOR DEVELOPMENT AND TESTING!!!
-DEBUG = True
+DEBUG = False
 AUTH_USER_MODEL = "NEMO.User"
 WSGI_APPLICATION = "NEMO.wsgi.application"
 ROOT_URLCONF = "NEMO.urls"
@@ -77,6 +77,7 @@ INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.humanize",
     "rest_framework",
+    "rest_framework.authtoken",
     "NEMO",
     "NEMO.apps.kiosk",  # Comment out if you are not planning on using the Kiosk tablet pages
     "NEMO.apps.area_access",  # Comment out if you are not planning on using the Area Access tablets screen
@@ -94,10 +95,11 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "django.middleware.common.BrokenLinkEmailsMiddleware",
-    "NEMO.middleware.SessionTimeout",  # Needed for LDAP and other non-SSO authentication. Add a middleware to identify when the user's session has expired.
     "NEMO.middleware.DeviceDetectionMiddleware",
     "NEMO.middleware.ImpersonateMiddleware",
+    "NEMO.middleware.SessionTimeout",  # Needed for LDAP and other non-SSO authentication. Add a middleware to identify when the user's session has expired.
     # 	'NEMO.middleware.HTTPHeaderAuthenticationMiddleware', # Needed for Nginx or other remote user Authentication. Add a middleware to look for remote user in http header.
+    #   'NEMO.middleware.RemoteUserAuthenticationMiddleware', # Needed for development setup with REMOTE_USER environment variable
 ]
 
 # -------------------- Template Settings --------------------
@@ -171,6 +173,7 @@ DATABASES = {
     }
 }
 
+STATICFILES_STORAGE = 'django.contrib.staticfiles.storage.ManifestStaticFilesStorage'  # Comment this line out for dev. This makes sure static files have a version to avoid having to clear browser cache between releases.
 STATIC_ROOT = "/nemo/static/"
 STATIC_URL = "/static/"
 MEDIA_ROOT = "/nemo/media/"
