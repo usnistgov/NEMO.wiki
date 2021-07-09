@@ -137,7 +137,7 @@ http {
 }
 ```
 
-an example of nemo's `settings.py` can be found [here](https://github.com/usnistgov/NEMO/wiki/Installation-with-Docker#settingspy-template-for-production-deployment-of-nemo)
+an example of nemo's `settings.py` can be found [here](https://github.com/usnistgov/NEMO/wiki/Settings)
 
 # Usage
 
