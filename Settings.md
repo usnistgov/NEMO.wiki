@@ -135,6 +135,10 @@ REST_FRAMEWORK = {
     "DEFAULT_FILTER_BACKENDS": ("django_filters.rest_framework.DjangoFilterBackend",),
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 1000,
+    # Formats used when exporting data in REST API (for export in json, excel, html etc.)
+    "DATETIME_FORMAT": "%m-%d-%Y %H:%M:%S",
+    "DATE_FORMAT": "%m-%d-%Y",
+    "TIME_FORMAT": "%H:%M:%S",
 }
 
 
