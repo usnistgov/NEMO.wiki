@@ -152,9 +152,17 @@ ALLOWED_HOSTS = ["localhost", "192.168.1.2", "nemo.mydomain.com"]  # Preferred w
 SERVER_EMAIL = "NEMO Administrator <admin@mydomain.com>"
 # Default email address to use for various automated correspondence from the site manager(s).
 DEFAULT_FROM_EMAIL = "NEMO Webmaster <webmaster@mydomain.com>"
+# Name of the reservation calendar invite organizer.
+RESERVATION_ORGANIZER = "NEMO"
+# Email used as the reservation calendar invite organizer email. Defaults to "no_reply" which is an invalid email. Setting a real email address here will mean that email will receive all the responses from every user when they accepted the invitation.
+RESERVATION_ORGANIZER_EMAIL = "no_reply"
 
+# -------------------- Elevated roles --------------------
+# Admins will receive error emails when email admin handler is set in the logging configuration
 ADMINS = [("Captain", "captain@mydomain.com")]
 MANAGERS = ADMINS
+# Lab managers receive updates about all tasks and issues created even if they are not the tool owner or backup owner
+LAB_MANAGERS = ["captain@mydomain.com"]
 
 # -------------------- SMTP Server config --------------------
 # Uncomment the following if using an email SMTP server
