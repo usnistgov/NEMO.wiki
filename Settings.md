@@ -48,6 +48,7 @@ LOGIN_REDIRECT_URL = "login"
 
 # -------------------- Date and time formats --------------------
 # See allowed formats at https://docs.djangoproject.com/en/2.2/ref/templates/builtins/#std:templatefilter-date
+# Those formats are used ONLY IF USE_L10N = False (see below)
 DATETIME_FORMAT = "l, F jS, Y @ g:i A"
 SHORT_DATETIME_FORMAT = "m/d/Y @ g:i A"
 DATE_FORMAT = "m/d/Y"
