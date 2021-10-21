@@ -51,7 +51,8 @@ LOGIN_REDIRECT_URL = "login"
 # Those formats are used ONLY IF USE_L10N = False (see below)
 DATETIME_FORMAT = "l, F jS, Y @ g:i A"
 SHORT_DATETIME_FORMAT = "m/d/Y @ g:i A"
-DATE_FORMAT = "m/d/Y"
+DATE_FORMAT = "l, F jS, Y"
+SHORT_DATE_FORMAT = "m/d/Y"
 TIME_FORMAT = "g:i A"
 
 # -------------------- Input date and time formats --------------------
