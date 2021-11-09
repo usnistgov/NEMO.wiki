@@ -134,7 +134,7 @@ TEMPLATES = [
 # http://www.django-rest-framework.org/
 REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": ("NEMO.permissions.BillingAPI",),
-    "DEFAULT_FILTER_BACKENDS": ("django_filters.rest_framework.DjangoFilterBackend",),
+    "DEFAULT_FILTER_BACKENDS": ("NEMO.rest_filter_backend.NEMOFilterBackend",),
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 1000,
     # Formats used when exporting data in REST API (for export in json, excel, html etc.)
