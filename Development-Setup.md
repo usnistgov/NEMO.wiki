@@ -41,6 +41,7 @@ If you are running Windows, I recommend installing [git bash](https://git-scm.co
     * `BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))`
     * `DEBUG = True`
     * `'NEMO.middleware.RemoteUserAuthenticationMiddleware'` is in middleware
+    * Uncomment `AUTHENTICATION_BACKENDS = ['NEMO.views.authentication.RemoteUserAuthenticationBackend']`
     * `ALLOWED_HOSTS = ['localhost']`
     * use file email backend with `EMAIL_FILE_PATH = os.path.join(BASE_DIR, 'email_sink/')`
     * database with name `'NAME': os.path.join(BASE_DIR, 'nemo.db'),`
