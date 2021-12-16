@@ -17,3 +17,9 @@ These guidelines and settings are for PyCharm. Adapt them to whichever IDE you a
    * Place '(' on new line
    * Force parentheses if multiline
    * Force trailing comma if multiline
+
+## Tests
+Always run the tests after changing any code in NEMO, even if the changes seem isolated and don't seem to interfere with the rest.
+
+* run `export PYTHONPATH="$PYTHONPATH:$(pwd)/NEMO/tests"`
+* run `python NEMO/manage.py test tests --settings=test_settings`
