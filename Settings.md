@@ -163,8 +163,6 @@ RESERVATION_ORGANIZER_EMAIL = "no_reply"
 # Admins will receive error emails when email admin handler is set in the logging configuration
 ADMINS = [("Captain", "captain@mydomain.com")]
 MANAGERS = ADMINS
-# Lab managers receive updates about all tasks and issues created even if they are not the tool owner or backup owner
-LAB_MANAGERS = ["captain@mydomain.com"]
 
 # -------------------- SMTP Server config --------------------
 # Uncomment the following if using an email SMTP server
