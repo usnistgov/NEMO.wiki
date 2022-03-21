@@ -10,6 +10,7 @@
 # ONLY SET "DEBUG = True" FOR DEVELOPMENT AND TESTING!!!
 DEBUG = False
 AUTH_USER_MODEL = "NEMO.User"
+DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
 WSGI_APPLICATION = "NEMO.wsgi.application"
 ROOT_URLCONF = "NEMO.urls"
 
@@ -47,7 +48,7 @@ LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "login"
 
 # -------------------- Date and time formats --------------------
-# See allowed formats at https://docs.djangoproject.com/en/2.2/ref/templates/builtins/#std:templatefilter-date
+# See allowed formats at https://docs.djangoproject.com/en/3.2/ref/templates/builtins/#std:templatefilter-date
 # Those formats are used ONLY IF USE_L10N = False (see below)
 DATETIME_FORMAT = "l, F jS, Y @ g:i A"
 SHORT_DATETIME_FORMAT = "m/d/Y @ g:i A"
@@ -138,9 +139,9 @@ REST_FRAMEWORK = {
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 1000,
     # Formats used when exporting data in REST API (for export in json, excel, html etc.)
-    "DATETIME_FORMAT": "%m-%d-%Y %H:%M:%S",
-    "DATE_FORMAT": "%m-%d-%Y",
-    "TIME_FORMAT": "%H:%M:%S",
+    # "DATETIME_FORMAT": "%m-%d-%Y %H:%M:%S",
+    # "DATE_FORMAT": "%m-%d-%Y",
+    # "TIME_FORMAT": "%H:%M:%S",
 }
 
 
@@ -156,7 +157,7 @@ SERVER_EMAIL = "NEMO Administrator <admin@mydomain.com>"
 DEFAULT_FROM_EMAIL = "NEMO Webmaster <webmaster@mydomain.com>"
 # Name of the reservation calendar invite organizer.
 RESERVATION_ORGANIZER = "NEMO"
-# Email used as the reservation calendar invite organizer email. Defaults to "no_reply" which is an invalid email. Setting a real email address here will mean that email will receive all the responses from every user when they accepted the invitation.
+# Email used as the reservation calendar invite organizer email. Defaults to "no_reply" which is an invalid email. Setting a real email address here will mean that email will receive all the responses from every user after they accept the invitation.
 RESERVATION_ORGANIZER_EMAIL = "no_reply"
 
 # -------------------- Elevated roles --------------------
