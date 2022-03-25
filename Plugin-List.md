@@ -16,9 +16,11 @@ services:
 
 ## NEMO Plugins
 Here is a list of plugins for NEMO that we know of:
-* [NEMO-allauth](https://pypi.org/project/NEMO-allauth/): plugin to use social authentication with NEMO<br>
+* [NEMO-allauth](https://gitlab.com/nemo-community/prometheus-computing/nemo-allauth): plugin to use social authentication with NEMO<br>
 Latest version: [![PyPI version](https://badge.fury.io/py/NEMO-allauth.svg)](https://badge.fury.io/py/NEMO-allauth)<br>
-Developer: Prometheus Computing
-* [NEMO-billing](https://pypi.org/project/NEMO-billing/): plugin to create rates and invoices in NEMO<br>
+Developer: [Prometheus Computing](https://nemo.prometheuscomputing.com/)
+* [NEMO-billing](https://gitlab.com/nemo-community/prometheus-computing/nemo-billing): plugin to create rates and invoices in NEMO<br>
 Latest version: [![PyPI version](https://badge.fury.io/py/NEMO-billing.svg)](https://badge.fury.io/py/NEMO-billing)<br>
-Developer: Prometheus Computing
+Developer: [Prometheus Computing](https://nemo.prometheuscomputing.com/)
+* [NEMO-reporting](https://gitlab.com/nemo-community/4d-labs/nemo-reporting): plugin adding a variety of reports to NEMO<br>
+Developer: [4D Labs](http://www.4dlabs.ca/)
