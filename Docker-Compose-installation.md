@@ -22,7 +22,7 @@ version: '3'
 services:
   nginx:
     container_name: "nginx"
-    image: nanofab/nginx:2.6.0
+    image: nanofab/nginx:2.12.0
     ports:
       - "80:80"
     volumes:
