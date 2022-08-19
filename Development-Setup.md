@@ -54,7 +54,7 @@ If you are running Windows, I recommend installing [git bash](https://git-scm.co
 1. in the bottom of the Pycharm IDE, click "Terminal"
 2. execute `pip install .` (this step can take several minutes)
 3. execute `cd NEMO` then `python manage.py migrate`
-4. execute `python manage.py loaddata fixtures/splash_pad.json`
+4. execute `python manage.py loaddata ../resources/fixtures/splash_pad.json`
 
 ### Start NEMO
 1. In the top right corner of Pycharm, click "Add Configuration..."
