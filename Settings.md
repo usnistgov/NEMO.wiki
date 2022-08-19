@@ -84,6 +84,7 @@ INSTALLED_APPS = [
     "NEMO",
     "NEMO.apps.kiosk",  # Comment out if you are not planning on using the Kiosk tablet pages
     "NEMO.apps.area_access",  # Comment out if you are not planning on using the Area Access tablets screen
+    "NEMO.apps.sensors",  # Comment out if you are not planning on using the Sensors feature
     "django_filters",
     "mptt",
 ]
