@@ -56,6 +56,10 @@ DATE_FORMAT = "l, F jS, Y"
 SHORT_DATE_FORMAT = "m/d/Y"
 TIME_FORMAT = "g:i A"
 
+# Date and time formats, used in file names when exporting data
+EXPORT_DATE_FORMAT = "m_d_Y"
+EXPORT_TIME_FORMAT = "h_i_s"
+
 # -------------------- Input date and time formats --------------------
 # See allowed formats at https://docs.python.org/3/library/datetime.html#strftime-strptime-behavior
 DATETIME_INPUT_FORMATS = ["%m/%d/%Y %I:%M %p"]
