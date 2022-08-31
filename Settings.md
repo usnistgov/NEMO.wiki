@@ -105,10 +105,13 @@ MIDDLEWARE = [
     "django.middleware.common.BrokenLinkEmailsMiddleware",
     "NEMO.middleware.DeviceDetectionMiddleware",
     "NEMO.middleware.ImpersonateMiddleware",
-    "NEMO.middleware.SessionTimeout",  # Needed for LDAP and other non-SSO authentication. Add a middleware to identify when the user's session has expired.
-    # 	'NEMO.middleware.HTTPHeaderAuthenticationMiddleware', # Needed for Nginx or other remote user Authentication. Add a middleware to look for remote user in http header.
+    "NEMO.middleware.SessionTimeout",  # Needed for LDAP and other non-SSO authentication. Adds a middleware to identify when the user's session has expired.
+    # 	'NEMO.middleware.HTTPHeaderAuthenticationMiddleware', # Needed for Nginx or other remote user Authentication. Adds a middleware to look for remote user in http header (which can be customized)
     #   'NEMO.middleware.RemoteUserAuthenticationMiddleware', # Needed for development setup with REMOTE_USER environment variable
 ]
+
+# By default HTTPHeaderAuthenticationMiddleware will look in the `AUTHORIZATION` HTTP header.
+AUTHENTICATION_HEADER = "AUTHORIZATION"
 
 # -------------------- Template Settings --------------------
 TEMPLATES = [
