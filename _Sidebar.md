@@ -5,6 +5,7 @@
 * [Initialization](https://github.com/usnistgov/NEMO/wiki/Initialization)
 * [Interlock Setup](https://github.com/usnistgov/NEMO/wiki/Interlock-Setup)
 * [Settings](https://github.com/usnistgov/NEMO/wiki/Settings)
+* [Audit log and tracking changes](https://github.com/usnistgov/NEMO/wiki/Audit-log-and-tracking-changes)
 * Management commands
 
 ***
