@@ -163,6 +163,9 @@ ALLOWED_HOSTS = ["localhost", "192.168.1.2", "nemo.mydomain.com"]  # Preferred w
 SERVER_EMAIL = "NEMO Administrator <admin@mydomain.com>"
 # Default email address to use for various automated correspondence from the site manager(s).
 DEFAULT_FROM_EMAIL = "NEMO Webmaster <webmaster@mydomain.com>"
+# Change this to True to ALWAYS use DEFAULT_FROM_EMAIL as sender for all emails and use REPLY_TO with the original sender
+# Useful when using a single email address (gmail) that prevents "spoofing" (sending as someone else)
+EMAIL_USE_DEFAULT_AND_REPLY_TO = False
 # Name of the reservation calendar invite organizer.
 RESERVATION_ORGANIZER = "NEMO"
 # Email used as the reservation calendar invite organizer email. Defaults to "no_reply" which is an invalid email. Setting a real email address here will mean that email will receive all the responses from every user after they accept the invitation.
