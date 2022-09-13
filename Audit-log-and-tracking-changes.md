@@ -4,7 +4,7 @@ It can be set in 4 steps:
 
 1. `pip install django-auditlog`
 2. Add `'auditlog'` in your settings' `INSTALLED_APPS`
-3. Add `'auditlog.middleware.AuditlogMiddleware'` to your settings' `MIDDLEWARE`
+3. Add `'NEMO.middleware.NEMOAuditlogMiddleware'` to your settings' `MIDDLEWARE`
 4. Define what you want to track in your `settings.py`:
 
 ```python
