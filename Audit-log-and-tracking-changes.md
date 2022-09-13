@@ -18,6 +18,7 @@ AUDITLOG_INCLUDE_TRACKING_MODELS = [
     "NEMO.PhysicalAccessLevel",
 ]
 
-The log entries are then available in Detailed administration -> AUDIT LOG -> Log entries
-
 ```
+
+The log entries will be available in Detailed administration -> AUDIT LOG -> Log entries
+For Users, the user history will include the user's tracked data
