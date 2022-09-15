@@ -310,10 +310,11 @@ IDENTITY_SERVICE = {
 
 # Audit log. Update this list based on your audit needs. See supported fields at https://django-auditlog.readthedocs.io/en/latest/usage.html#settings
 AUDITLOG_INCLUDE_TRACKING_MODELS = (
-    # Track user access expiration changes and roles
+    # Track changes to user access expiration, roles and managed projects
     {
         "model": "NEMO.User",
         "include_fields": ["access_expiration", "is_staff", "is_service_personnel", "is_technician", "is_facility_manager", "is_superuser"],
+        "m2m_fields": ["managed_projects"],
     },
     # Track all project and account changes
     "NEMO.Project",
