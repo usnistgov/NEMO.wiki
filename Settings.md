@@ -91,6 +91,7 @@ INSTALLED_APPS = [
     "NEMO.apps.sensors",  # Comment out if you are not planning on using the Sensors feature
     "django_filters",
     "mptt",
+    "auditlog",
 ]
 
 # -------------------- Middleware Settings --------------------
@@ -103,6 +104,7 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "django.middleware.common.BrokenLinkEmailsMiddleware",
+    "NEMO.middleware.NEMOAuditlogMiddleware",
     "NEMO.middleware.DeviceDetectionMiddleware",
     "NEMO.middleware.ImpersonateMiddleware",
     "NEMO.middleware.SessionTimeout",  # Needed for LDAP and other non-SSO authentication. Adds a middleware to identify when the user's session has expired.
@@ -158,6 +160,11 @@ REST_FRAMEWORK = {
 # ALLOWED_HOSTS = ['*'] # '*' allows any domain. Use at your own risk. Not recommended.
 ALLOWED_HOSTS = ["localhost", "192.168.1.2", "nemo.mydomain.com"]  # Preferred way of specifying allowed hosts.
 
+# -------------------- Elevated roles --------------------
+# Admins will receive error emails when email admin handler is set in the logging configuration
+ADMINS = [("Captain", "captain@mydomain.com")]
+MANAGERS = ADMINS
+
 # -------------------- Emails --------------------
 # The email address that error messages come from, such as those sent to ADMINS and MANAGERS.
 SERVER_EMAIL = "NEMO Administrator <admin@mydomain.com>"
@@ -170,11 +177,6 @@ EMAIL_USE_DEFAULT_AND_REPLY_TO = False
 RESERVATION_ORGANIZER = "NEMO"
 # Email used as the reservation calendar invite organizer email. Defaults to "no_reply" which is an invalid email. Setting a real email address here will mean that email will receive all the responses from every user after they accept the invitation.
 RESERVATION_ORGANIZER_EMAIL = "no_reply"
-
-# -------------------- Elevated roles --------------------
-# Admins will receive error emails when email admin handler is set in the logging configuration
-ADMINS = [("Captain", "captain@mydomain.com")]
-MANAGERS = ADMINS
 
 # -------------------- SMTP Server config --------------------
 # Uncomment the following if using an email SMTP server
@@ -305,5 +307,17 @@ IDENTITY_SERVICE = {
     "url": "myidentityservice.com",
     "domains": [],
 }
+
+# Audit log. Update this list based on your audit needs. See supported fields at https://django-auditlog.readthedocs.io/en/latest/usage.html#settings
+AUDITLOG_INCLUDE_TRACKING_MODELS = (
+    # Track user access expiration changes and roles
+    {
+        "model": "NEMO.User",
+        "include_fields": ["access_expiration", "is_staff", "is_service_personnel", "is_technician", "is_facility_manager", "is_superuser"],
+    },
+    # Track all project and account changes
+    "NEMO.Project",
+    "NEMO.Account",
+)
 
 ```
