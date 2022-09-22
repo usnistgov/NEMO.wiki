@@ -20,5 +20,7 @@ Here is a list of plugins for NEMO that we know of:
 Developer: [Prometheus Computing](https://nemo.prometheuscomputing.com/)
 * [NEMO-billing](https://gitlab.com/nemo-community/prometheus-computing/nemo-billing): plugin to create rates and invoices in NEMO [![Latest Release](https://gitlab.com/nemo-community/prometheus-computing/nemo-billing/-/badges/release.svg)](https://gitlab.com/nemo-community/prometheus-computing/nemo-billing/-/releases)<br>
 Developer: [Prometheus Computing](https://nemo.prometheuscomputing.com/)
+* [NEMO-group-email](https://gitlab.com/nemo-community/prometheus-computing/nemo-group-email): plugin to email different users using Django Groups [![Latest Release](https://gitlab.com/nemo-community/prometheus-computing/nemo-group-email/-/badges/release.svg)](https://gitlab.com/nemo-community/prometheus-computing/nemo-group-email/-/releases)<br>
+Developer: [Prometheus Computing](https://nemo.prometheuscomputing.com/)
 * [NEMO-reporting](https://gitlab.com/nemo-community/4d-labs/nemo-reporting): plugin adding a variety of reports to NEMO [![Latest Release](https://gitlab.com/nemo-community/4d-labs/nemo-reporting/-/badges/release.svg)](https://gitlab.com/nemo-community/4d-labs/nemo-reporting/-/releases)<br>
 Developer: [4D Labs](http://www.4dlabs.ca/)
