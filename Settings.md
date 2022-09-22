@@ -3,7 +3,7 @@
 # -------------------- Django settings for NEMO --------------------
 # ------------------------------------------------------------------
 # Customize these to suit your needs. Documentation can be found at:
-# https://docs.djangoproject.com/en/1.2/ref/settings/
+# https://docs.djangoproject.com/en/3.2/ref/settings/
 
 # Core settings
 # DANGER: SETTING "DEBUG = True" ON A PRODUCTION SYSTEM IS EXTREMELY DANGEROUS.
@@ -316,9 +316,10 @@ AUDITLOG_INCLUDE_TRACKING_MODELS = (
         "include_fields": ["access_expiration", "is_staff", "is_service_personnel", "is_technician", "is_facility_manager", "is_superuser"],
         "m2m_fields": ["managed_projects"],
     },
-    # Track all project and account changes
+    # Track all project, account and Customization changes
     "NEMO.Project",
     "NEMO.Account",
+    "NEMO.Customization",
 )
 
 ```
