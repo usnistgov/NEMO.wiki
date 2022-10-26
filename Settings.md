@@ -287,6 +287,9 @@ INTERLOCKS_ENABLED = False
 #   3) A REMOTE USER authentication used when developing
 # AUTHENTICATION_BACKENDS = ['NEMO.views.authentication.RemoteUserAuthenticationBackend']
 
+# Username regex validation. For example limit usernames to only alphanumerics and underscore
+# USERNAME_REGEX = "^[A-Za-z0-9_]+$"
+
 # Specify your list of LDAP authentication servers only if you choose to use LDAP authentication
 # Below is an example with a free ldap testing server. Usernames and passwords available at https://www.forumsys.com/tutorials/integration-how-to/ldap/online-ldap-test-server/
 LDAP_SERVERS = [
