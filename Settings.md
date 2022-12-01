@@ -159,6 +159,8 @@ REST_FRAMEWORK = {
 
 # ALLOWED_HOSTS = ['*'] # '*' allows any domain. Use at your own risk. Not recommended.
 ALLOWED_HOSTS = ["localhost", "192.168.1.2", "nemo.mydomain.com"]  # Preferred way of specifying allowed hosts.
+# Set this main URL if you are using multiple versions of NEMO simultaneously but want all links (in emails) to send users to the same URL.
+# MAIN_URL = "nemo.example.com"
 
 # -------------------- Elevated roles --------------------
 # Admins will receive error emails when email admin handler is set in the logging configuration
