@@ -1,11 +1,10 @@
 If you want to track who and what changes are made to NEMO's data, we recommend setting up and using the excellent plugin [Django Auditlog](https://django-auditlog.readthedocs.org)
 
-It can be set in 4 steps:
+It can be set in 3 steps:
 
-1. `pip install django-auditlog`
-2. Add `'auditlog'` in your settings' `INSTALLED_APPS`
-3. Add `'NEMO.middleware.NEMOAuditlogMiddleware'` to your settings' `MIDDLEWARE`
-4. Define what you want to track in your `settings.py`:
+1. Add `'auditlog'` in your settings' `INSTALLED_APPS`
+2. Add `'NEMO.middleware.NEMOAuditlogMiddleware'` to your settings' `MIDDLEWARE`
+3. Define what you want to track in your `settings.py`:
 
 ```python
 AUDITLOG_INCLUDE_TRACKING_MODELS = [
