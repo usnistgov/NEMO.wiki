@@ -9,8 +9,8 @@ services:
     image: nanofab/nemo:3.7.0
     # Install NEMO-allauth and postgres driver
     command: >
-      bash -c "pip install NEMO-allauth==1.4.0 &&
-               pip install psycopg2-binary==2.8.6 &&
+      bash -c "pip install NEMO-allauth==1.8.0 &&
+               pip install psycopg2-binary==2.9.3 &&
                /usr/local/bin/start_NEMO_in_Docker.sh"
 ```
 
