@@ -18,6 +18,8 @@ AUDITLOG_INCLUDE_TRACKING_MODELS = [
 ]
 
 ```
+NEMO Model names and fields can be found in [models.py](https://github.com/usnistgov/NEMO/blob/master/NEMO/models.py)
 
 The log entries will be available in Detailed administration -> AUDIT LOG -> Log entries
+
 For Users, the user history will include the user's tracked data
