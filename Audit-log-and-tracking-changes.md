@@ -8,10 +8,10 @@ It can be set in 3 steps:
 
 ```python
 AUDITLOG_INCLUDE_TRACKING_MODELS = [
-    # Track access expiration for users
+    # Track access expiration for users as well as role changes
     {
         "model": "NEMO.User",
-        "include_fields": ["access_expiration"],
+        "include_fields": ["access_expiration", "is_staff", "is_user_office", "is_accounting_officer", "is_service_personnel", "is_technician", "is_facility_manager", "is_superuser"],
     },
     # Track all changes on PhysicalAccessLevel
     "NEMO.PhysicalAccessLevel",
