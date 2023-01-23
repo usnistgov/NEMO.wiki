@@ -22,5 +22,11 @@ Developer: [Prometheus Computing](https://nemo.prometheuscomputing.com/)
 Developer: [Prometheus Computing](https://nemo.prometheuscomputing.com/)
 * [NEMO-group-email](https://gitlab.com/nemo-community/prometheus-computing/nemo-group-email): plugin to email different users using Django Groups [![Latest Release](https://gitlab.com/nemo-community/prometheus-computing/nemo-group-email/-/badges/release.svg)](https://gitlab.com/nemo-community/prometheus-computing/nemo-group-email/-/releases)<br>
 Developer: [Prometheus Computing](https://nemo.prometheuscomputing.com/)
+* [NEMO-user-details](https://gitlab.com/nemo-community/prometheus-computing/nemo-user-details): plugin to add details to NEMO users [![Latest Release](https://gitlab.com/nemo-community/prometheus-computing/nemo-user-details/-/badges/release.svg)](https://gitlab.com/nemo-community/prometheus-computing/nemo-user-details/-/releases)<br>
+Developer: [Prometheus Computing](https://nemo.prometheuscomputing.com/)
+* [NEMO-periodic-table-question](https://gitlab.com/nemo-community/prometheus-computing/nemo-periodic-table-question): plugin to add a periodic table widget for NEMO questions [![Latest Release](https://gitlab.com/nemo-community/prometheus-computing/nemo-periodic-table-question/-/badges/release.svg)](https://gitlab.com/nemo-community/prometheus-computing/nemo-periodic-table-question/-/releases)<br>
+Developer: [Prometheus Computing](https://nemo.prometheuscomputing.com/)
+* [NEMO-reports](https://gitlab.com/nemo-community/prometheus-computing/nemo-reports): plugin adding a variety of reports to NEMO [![Latest Release](https://gitlab.com/nemo-community/prometheus-computing/nemo-reports/-/badges/release.svg)](https://gitlab.com/nemo-community/prometheus-computing/nemo-reports/-/releases)<br>
+Developer: [Prometheus Computing](https://nemo.prometheuscomputing.com/)
 * [NEMO-reporting](https://gitlab.com/nemo-community/4d-labs/nemo-reporting): plugin adding a variety of reports to NEMO [![Latest Release](https://gitlab.com/nemo-community/4d-labs/nemo-reporting/-/badges/release.svg)](https://gitlab.com/nemo-community/4d-labs/nemo-reporting/-/releases)<br>
 Developer: [4D Labs](http://www.4dlabs.ca/)
