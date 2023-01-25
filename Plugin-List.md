@@ -20,8 +20,6 @@ Here is a list of plugins for NEMO that we know of:
 Developer: [Prometheus Computing](https://nemo.prometheuscomputing.com/)
 * [NEMO-billing](https://gitlab.com/nemo-community/prometheus-computing/nemo-billing): plugin to create rates and invoices in NEMO [![Latest Release](https://gitlab.com/nemo-community/prometheus-computing/nemo-billing/-/badges/release.svg)](https://gitlab.com/nemo-community/prometheus-computing/nemo-billing/-/releases)<br>
 Developer: [Prometheus Computing](https://nemo.prometheuscomputing.com/)
-* [NEMO-group-email](https://gitlab.com/nemo-community/prometheus-computing/nemo-group-email): plugin to email different users using Django Groups [![Latest Release](https://gitlab.com/nemo-community/prometheus-computing/nemo-group-email/-/badges/release.svg)](https://gitlab.com/nemo-community/prometheus-computing/nemo-group-email/-/releases)<br>
-Developer: [Prometheus Computing](https://nemo.prometheuscomputing.com/)
 * [NEMO-user-details](https://gitlab.com/nemo-community/prometheus-computing/nemo-user-details): plugin to add details to NEMO users [![Latest Release](https://gitlab.com/nemo-community/prometheus-computing/nemo-user-details/-/badges/release.svg)](https://gitlab.com/nemo-community/prometheus-computing/nemo-user-details/-/releases)<br>
 Developer: [Prometheus Computing](https://nemo.prometheuscomputing.com/)
 * [NEMO-periodic-table-question](https://gitlab.com/nemo-community/prometheus-computing/nemo-periodic-table-question): plugin to add a periodic table widget for NEMO questions [![Latest Release](https://gitlab.com/nemo-community/prometheus-computing/nemo-periodic-table-question/-/badges/release.svg)](https://gitlab.com/nemo-community/prometheus-computing/nemo-periodic-table-question/-/releases)<br>
