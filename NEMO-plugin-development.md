@@ -79,12 +79,12 @@ NEMO_dark/
 ```
 * add a `setup.py` file with the following content:
 ```
-from setuptools import setup, find_packages
+from setuptools import setup, find_namespace_packages
 
 setup(
 	name='NEMO_dark',
 	version='1.0.0',
-	packages=find_packages(),
+	packages=find_namespace_packages(),
 	include_package_data=True,
 )
 ```
