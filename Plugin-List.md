@@ -16,15 +16,15 @@ services:
 
 ## NEMO Plugins
 Here is a list of plugins for NEMO that we know of:
-* [NEMO-allauth](https://gitlab.com/nemo-community/prometheus-computing/nemo-allauth): plugin to use social authentication with NEMO [![Latest Release](https://gitlab.com/nemo-community/prometheus-computing/nemo-allauth/-/badges/release.svg)](https://gitlab.com/nemo-community/prometheus-computing/nemo-allauth/-/releases)<br>
-Developer: [Prometheus Computing](https://nemo.prometheuscomputing.com/)
-* [NEMO-billing](https://gitlab.com/nemo-community/prometheus-computing/nemo-billing): plugin to create rates and invoices in NEMO [![Latest Release](https://gitlab.com/nemo-community/prometheus-computing/nemo-billing/-/badges/release.svg)](https://gitlab.com/nemo-community/prometheus-computing/nemo-billing/-/releases)<br>
-Developer: [Prometheus Computing](https://nemo.prometheuscomputing.com/)
-* [NEMO-user-details](https://gitlab.com/nemo-community/prometheus-computing/nemo-user-details): plugin to add details to NEMO users [![Latest Release](https://gitlab.com/nemo-community/prometheus-computing/nemo-user-details/-/badges/release.svg)](https://gitlab.com/nemo-community/prometheus-computing/nemo-user-details/-/releases)<br>
-Developer: [Prometheus Computing](https://nemo.prometheuscomputing.com/)
-* [NEMO-periodic-table-question](https://gitlab.com/nemo-community/prometheus-computing/nemo-periodic-table-question): plugin to add a periodic table widget for NEMO questions [![Latest Release](https://gitlab.com/nemo-community/prometheus-computing/nemo-periodic-table-question/-/badges/release.svg)](https://gitlab.com/nemo-community/prometheus-computing/nemo-periodic-table-question/-/releases)<br>
-Developer: [Prometheus Computing](https://nemo.prometheuscomputing.com/)
-* [NEMO-reports](https://gitlab.com/nemo-community/prometheus-computing/nemo-reports): plugin adding a variety of reports to NEMO [![Latest Release](https://gitlab.com/nemo-community/prometheus-computing/nemo-reports/-/badges/release.svg)](https://gitlab.com/nemo-community/prometheus-computing/nemo-reports/-/releases)<br>
-Developer: [Prometheus Computing](https://nemo.prometheuscomputing.com/)
+* [NEMO-allauth](https://gitlab.com/nemo-community/atlantis-labs/nemo-allauth): plugin to use social authentication with NEMO [![Latest Release](https://gitlab.com/nemo-community/atlantis-labs/nemo-allauth/-/badges/release.svg)](https://gitlab.com/nemo-community/atlantis-labs/nemo-allauth/-/releases)<br>
+Developer: [Atlantis Labs](https://atlantislabs.io/)
+* [NEMO-billing](https://gitlab.com/nemo-community/atlantis-labs/nemo-billing): plugin to create rates and invoices in NEMO [![Latest Release](https://gitlab.com/nemo-community/atlantis-labs/nemo-billing/-/badges/release.svg)](https://gitlab.com/nemo-community/atlantis-labs/nemo-billing/-/releases)<br>
+Developer: [Atlantis Labs](https://atlantislabs.io/)
+* [NEMO-user-details](https://gitlab.com/nemo-community/atlantis-labs/nemo-user-details): plugin to add details to NEMO users [![Latest Release](https://gitlab.com/nemo-community/atlantis-labs/nemo-user-details/-/badges/release.svg)](https://gitlab.com/nemo-community/atlantis-labs/nemo-user-details/-/releases)<br>
+Developer: [Atlantis Labs](https://atlantislabs.io/)
+* [NEMO-periodic-table-question](https://gitlab.com/nemo-community/atlantis-labs/nemo-periodic-table-question): plugin to add a periodic table widget for NEMO questions [![Latest Release](https://gitlab.com/nemo-community/atlantis-labs/nemo-periodic-table-question/-/badges/release.svg)](https://gitlab.com/nemo-community/atlantis-labs/nemo-periodic-table-question/-/releases)<br>
+Developer: [Atlantis Labs](https://atlantislabs.io/)
+* [NEMO-reports](https://gitlab.com/nemo-community/atlantis-labs/nemo-reports): plugin adding a variety of reports to NEMO [![Latest Release](https://gitlab.com/nemo-community/atlantis-labs/nemo-reports/-/badges/release.svg)](https://gitlab.com/nemo-community/atlantis-labs/nemo-reports/-/releases)<br>
+Developer: [Atlantis Labs](https://atlantislabs.io/)
 * [NEMO-reporting](https://gitlab.com/nemo-community/4d-labs/nemo-reporting): plugin adding a variety of reports to NEMO [![Latest Release](https://gitlab.com/nemo-community/4d-labs/nemo-reporting/-/badges/release.svg)](https://gitlab.com/nemo-community/4d-labs/nemo-reporting/-/releases)<br>
 Developer: [4D Labs](http://www.4dlabs.ca/)
