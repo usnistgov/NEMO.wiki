@@ -143,4 +143,7 @@ an example of nemo's `settings.py` can be found [here](https://github.com/usnist
 
 run `docker-compose up -d` in the base folder to start everything
 
+(first time only, create a superuser)
+run `docker exec --interactive --tty nemo django-admin createsuperuser`
+
 run `docker-compose down` to stop and remove all containers
