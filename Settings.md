@@ -109,7 +109,7 @@ MIDDLEWARE = [
     # 	'NEMO.middleware.HTTPHeaderAuthenticationMiddleware', # Needed for Nginx or other remote user Authentication. Adds a middleware to look for remote user in http header (which can be customized)
     #   'NEMO.middleware.RemoteUserAuthenticationMiddleware', # Needed for development setup with REMOTE_USER environment variable
     "NEMO.middleware.ImpersonateMiddleware", # This needs to be added AFTER any kind of authentication middleware
-    "NEMO.middleware.NEMOAuditlogMiddleware", # This needs to be set AFTER ImpersonateMiddleware to correctly set the user in the audit log 
+    "NEMO.middleware.NEMOAuditlogMiddleware", # This needs to be set AFTER ImpersonateMiddleware to correctly set the user in the audit log. If set before the ImpersonateMiddleware, the admin user will be the one recorded as making changes, not the impersonated user. 
 ]
 
 # By default HTTPHeaderAuthenticationMiddleware will look in the `AUTHORIZATION` HTTP header.
