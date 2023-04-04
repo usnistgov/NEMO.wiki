@@ -159,8 +159,9 @@ REST_FRAMEWORK = {
 
 # ALLOWED_HOSTS = ['*'] # '*' allows any domain. Use at your own risk. Not recommended.
 ALLOWED_HOSTS = ["localhost", "192.168.1.2", "nemo.mydomain.com"]  # Preferred way of specifying allowed hosts.
-# Set this main URL if you are running multiple instances of NEMO simultaneously but want all links (in emails) to send users to the same URL.
-# MAIN_URL = "nemo.example.com"
+# Uncomment the following line(s) to use the "X_FORWARDED_HOST" and/or "X_FORWARDED_PORT" headers of the web server to build all links (sent in emails) and URLs (Rest API). Those headers need to be configured in your Nginx/Apache web server.
+# USE_X_FORWARDED_HOST = True
+# USE_X_FORWARDED_PORT = True
 
 # -------------------- Elevated roles --------------------
 # Admins will receive error emails when email admin handler is set in the logging configuration
