@@ -159,9 +159,9 @@ REST_FRAMEWORK = {
 
 # ALLOWED_HOSTS = ['*'] # '*' allows any domain. Use at your own risk. Not recommended.
 ALLOWED_HOSTS = ["localhost", "192.168.1.2", "nemo.mydomain.com"]  # Preferred way of specifying allowed hosts.
-# Uncomment the following line(s) to use the "X_FORWARDED_HOST" and/or "X_FORWARDED_PORT" headers of the web server to build all links (sent in emails) and URLs (Rest API). Those headers need to be configured in your Nginx/Apache web server. The host also needs to be in ALLOWED_HOSTS.
+# Uncomment the following line to use the "X_FORWARDED_HOST" header of the web server to build all links (sent in emails) and URLs (Rest API). This header need to be configured in your Nginx/Apache web server. The host also needs to be in ALLOWED_HOSTS.
+# Django will use the HTTP_HOST variable if provided, but if that is different from the host you want in links and URLs, enabling this setting will give you an option to override it using X_FORWARDED_HOST
 # USE_X_FORWARDED_HOST = True
-# USE_X_FORWARDED_PORT = True
 
 # -------------------- Elevated roles --------------------
 # Admins will receive error emails when email admin handler is set in the logging configuration
