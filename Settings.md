@@ -40,7 +40,7 @@ SECURE_HSTS_SECONDS = 15768000
 SECURE_HSTS_INCLUDE_SUBDOMAINS = True
 # If True, the SecurityMiddleware redirects all non-HTTPS requests to HTTPS (except for those URLs matching a regular expression listed in SECURE_REDIRECT_EXEMPT).
 SECURE_SSL_REDIRECT = False  # Set to True if you have a HTTPS Certificate installed
-# Set to 'DENY' to prevent frames even from the same server
+# Set to "DENY" to prevent frames even from the same server
 X_FRAME_OPTIONS = "SAMEORIGIN"
 
 # -------------------- Authentication URLs --------------------
@@ -106,8 +106,8 @@ MIDDLEWARE = [
     "django.middleware.common.BrokenLinkEmailsMiddleware",
     "NEMO.middleware.DeviceDetectionMiddleware",
     "NEMO.middleware.SessionTimeout",  # Needed for LDAP and other non-SSO authentication. Adds a middleware to identify when the user's session has expired.
-    # 	'NEMO.middleware.HTTPHeaderAuthenticationMiddleware', # Needed for Nginx or other remote user Authentication. Adds a middleware to look for remote user in http header (which can be customized)
-    #   'NEMO.middleware.RemoteUserAuthenticationMiddleware', # Needed for development setup with REMOTE_USER environment variable
+    # "NEMO.middleware.HTTPHeaderAuthenticationMiddleware", # Needed for Nginx or other remote user Authentication. Adds a middleware to look for remote user in http header (which can be customized)
+    # "NEMO.middleware.RemoteUserAuthenticationMiddleware", # Needed for development setup with REMOTE_USER environment variable
     "NEMO.middleware.ImpersonateMiddleware", # This needs to be added AFTER any kind of authentication middleware
     "NEMO.middleware.NEMOAuditlogMiddleware", # This needs to be set AFTER ImpersonateMiddleware to correctly set the user in the audit log. If set before the ImpersonateMiddleware, the admin user will be the one recorded as making changes, not the impersonated user. 
 ]
@@ -123,7 +123,7 @@ TEMPLATES = [
         "OPTIONS": {
             "context_processors": [
                 "NEMO.context_processors.show_logout_button",  # Needed for LDAP and other non-SSO authentication
-                # 'NEMO.context_processors.hide_logout_button',  # Needed for SSO authentication
+                # "NEMO.context_processors.hide_logout_button",  # Needed for SSO authentication
                 "NEMO.context_processors.base_context",
                 "django.contrib.auth.context_processors.auth",
                 "django.template.context_processors.debug",
@@ -143,9 +143,16 @@ TEMPLATES = [
 
 # Django REST framework:
 # http://www.django-rest-framework.org/
+from rest_framework.settings import DEFAULTS
 REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": ("NEMO.permissions.DjangoModelPermissions",),
     "DEFAULT_FILTER_BACKENDS": ("NEMO.rest_filter_backend.NEMOFilterBackend",),
+    # Uncomment to add token authentication option. 
+    "DEFAULT_AUTHENTICATION_CLASSES": ("rest_framework.authentication.TokenAuthentication", "rest_framework.authentication.SessionAuthentication"),
+    # Uncomment to add option to download data in XLSX format
+    # "DEFAULT_RENDERER_CLASSES": DEFAULTS["DEFAULT_RENDERER_CLASSES"] + ["drf_excel.renderers.XLSXRenderer"],
+    # Uncomment to add CSV parser
+    # "DEFAULT_PARSER_CLASSES": DEFAULTS["DEFAULT_PARSER_CLASSES"] + ["NEMO.parsers.CSVParser"],
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 1000,
     # Formats used when exporting data in REST API (for export in json, excel, html etc.)
@@ -157,7 +164,7 @@ REST_FRAMEWORK = {
 
 # -------------------- Organization specific settings (officially supported by Django) --------------------
 
-# ALLOWED_HOSTS = ['*'] # '*' allows any domain. Use at your own risk. Not recommended.
+# ALLOWED_HOSTS = ["*"] # "*" allows any domain. Use at your own risk. Not recommended.
 ALLOWED_HOSTS = ["nemo.mydomain.com", "localhost", "192.168.1.2"]  # Preferred way of specifying allowed hosts.
 # Change this SERVER_DOMAIN setting to specify the server domain to use for building links when a request IS NOT available (for email reminders and other timed services).
 SERVER_DOMAIN = "https://{}".format(ALLOWED_HOSTS[0])
@@ -185,13 +192,13 @@ RESERVATION_ORGANIZER_EMAIL = "no_reply"
 
 # -------------------- SMTP Server config --------------------
 # Uncomment the following if using an email SMTP server
-# EMAIL_HOST = 'mydomain.com'
+# EMAIL_HOST = "mydomain.com"
 # EMAIL_PORT = 25
 
 # -------------------- Email written to files --------------------
 # Uncomment the following for testing
-# EMAIL_BACKEND = 'django.core.mail.backends.filebased.EmailBackend' #
-# EMAIL_FILE_PATH = '/nemo/emails/'
+# EMAIL_BACKEND = "django.core.mail.backends.filebased.EmailBackend"
+# EMAIL_FILE_PATH = "/nemo/emails/"
 
 # See the list of timezones https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 TIME_ZONE = "America/New_York"
@@ -204,13 +211,13 @@ DATABASES = {
     }
 }
 
-STATICFILES_STORAGE = 'django.contrib.staticfiles.storage.ManifestStaticFilesStorage'  # Comment this line out for dev. This makes sure static files have a version to avoid having to clear browser cache between releases.
+STATICFILES_STORAGE = "django.contrib.staticfiles.storage.ManifestStaticFilesStorage"  # Comment this line out for dev. This makes sure static files have a version to avoid having to clear browser cache between releases.
 STATIC_ROOT = "/nemo/static/"
 STATIC_URL = "/static/"
 MEDIA_ROOT = "/nemo/media/"
 MEDIA_URL = "/media/"
 
-# Make this unique, and don't share it with anybody.
+# Make this unique, and do not share it with anybody.
 SECRET_KEY = "secret-key"  # Generate this for yourself. You can use `nemo generate_secret_key` to help
 
 # -------------------- Logging --------------------
@@ -286,11 +293,11 @@ INTERLOCKS_ENABLED = False
 
 # There are three options out-of-the-box to authenticate users (uncomment the one you decide on):
 #   1) A decoupled remote user via HTTP HEADER method (such as Kerberos authentication from a reverse proxy etc.)
-# AUTHENTICATION_BACKENDS = ['NEMO.views.authentication.NginxKerberosAuthorizationHeaderAuthenticationBackend']
+# AUTHENTICATION_BACKENDS = ["NEMO.views.authentication.NginxKerberosAuthorizationHeaderAuthenticationBackend"]
 #   2) LDAP authentication from NEMO itself
-# AUTHENTICATION_BACKENDS = ['NEMO.views.authentication.LDAPAuthenticationBackend']
+# AUTHENTICATION_BACKENDS = ["NEMO.views.authentication.LDAPAuthenticationBackend"]
 #   3) A REMOTE USER authentication used when developing
-# AUTHENTICATION_BACKENDS = ['NEMO.views.authentication.RemoteUserAuthenticationBackend']
+# AUTHENTICATION_BACKENDS = ["NEMO.views.authentication.RemoteUserAuthenticationBackend"]
 
 # Username regex validation. For example limit usernames to only alphanumerics and underscore
 # USERNAME_REGEX = "^[A-Za-z0-9_]+$"
