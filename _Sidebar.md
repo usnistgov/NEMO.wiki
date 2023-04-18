@@ -1,6 +1,6 @@
 ### Setup and use
 
-* [Feature Manual](https://github.com/usnistgov/NEMO/raw/master/documentation/NEMO_Feature_Manual.pdf)
+* [Feature Manual](https://www.nist.gov/document/nemofeaturemanualpdf)
 * [Quick Start](https://github.com/usnistgov/NEMO/wiki/NEMO-with-docker-Quick-Start)
 * [Initialization](https://github.com/usnistgov/NEMO/wiki/Initialization)
 * [Interlock Setup](https://github.com/usnistgov/NEMO/wiki/Interlock-Setup)
