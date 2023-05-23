@@ -9,7 +9,7 @@ NEMO is built on top of Django (2.2 at the time of this writing) and thus can be
 * open the terminal tab within PyCharm (or open your own command line outside of PyCharm)
 * create a new app folder for your app using `mkdir NEMO/apps/<app_name>` where `<app_name>` is the name of your app
 * execute the following command:<br>
-`python NEMO/manage.py startapp <app_name> NEMO/apps/<app_name> --template=resources/conf/app_template.zip --extension py,html`
+`python manage.py startapp <app_name> NEMO/apps/<app_name> --template=resources/conf/app_template.zip --extension py,html`
 * in your `settings.py` file, add `'NEMO.apps.<app_name>'` in your `INSTALLED_APPS` setting
 
 That's the minimal configuration to start your own NEMO plugin!!
@@ -47,7 +47,7 @@ Here is a step by step guide on how to create a dark NEMO plugin:
 
 ### Creating the app
 * `mkdir NEMO/apps/NEMO_dark`
-* `python NEMO/manage.py startapp NEMO_dark NEMO/apps/NEMO_dark --template=resources/conf/app_template.zip --extension py,html`
+* `python manage.py startapp NEMO_dark NEMO/apps/NEMO_dark --template=resources/conf/app_template.zip --extension py,html`
 * copy [NEMO's css file](https://github.com/usnistgov/NEMO/blob/master/NEMO/static/nemo.css) into `NEMO/apps/NEMO_dark/static`
 * add the following at the top of the file:
 ```
