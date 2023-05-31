@@ -83,12 +83,12 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "django.contrib.admin",
     "django.contrib.humanize",
-    "rest_framework",
-    "rest_framework.authtoken",
-    "NEMO",
     "NEMO.apps.kiosk",  # Comment out if you are not planning on using the Kiosk tablet pages
     "NEMO.apps.area_access",  # Comment out if you are not planning on using the Area Access tablets screen
     "NEMO.apps.sensors",  # Comment out if you are not planning on using the Sensors feature
+    "NEMO",
+    "rest_framework",
+    "rest_framework.authtoken",
     "django_filters",
     "mptt",
     "auditlog",
