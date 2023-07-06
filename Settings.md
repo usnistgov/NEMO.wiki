@@ -177,6 +177,8 @@ ADMINS = [("Captain", "captain@mydomain.com")]
 MANAGERS = ADMINS
 
 # -------------------- Emails --------------------
+# The email prefix for all NEMO communication
+NEMO_EMAIL_SUBJECT_PREFIX = "[NEMO] "
 # The email address that error messages come from, such as those sent to ADMINS and MANAGERS.
 SERVER_EMAIL = "NEMO Administrator <admin@mydomain.com>"
 # Default email address to use for various automated correspondence from the site manager(s).
