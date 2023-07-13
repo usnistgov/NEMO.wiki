@@ -22,7 +22,7 @@ version: '3'
 services:
   nginx:
     container_name: "nginx"
-    image: nanofab/nginx:2.12.0
+    image: nanofab/nginx:3.1.0
     ports:
       - "80:80"
     volumes:
@@ -31,7 +31,7 @@ services:
     restart: always
   nemo:
     container_name: "nemo"
-    image: nanofab/nemo:3.9.2
+    image: nanofab/nemo:4.5.5
     volumes:
       - ./nemo:/nemo
     restart: unless-stopped
