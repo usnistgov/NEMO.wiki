@@ -23,7 +23,7 @@ nemo/
 ```
 
 ## `settings.py` template for production deployment of NEMO
-An example can be found [on the settings page](https://github.com/usnistgov/NEMO/wiki/Settings)
+An example can be found [on the settings page](https://github.com/usnistgov/NEMO/blob/master/resources/settings.py)
 
 # Create a super user
 
