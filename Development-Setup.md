@@ -35,7 +35,7 @@ If you are running Windows, I recommend installing [git bash](https://git-scm.co
 1. In the left side panel, right click on the second NEMO folder (NEMO -> NEMO) and select "New -> Python File"
 2. Enter the name `settings` and confirm.
 3. In the settings.py file, if you see a notification to install package requirements, do it.
-4. In settings.py, paste the settings from [Settings](https://github.com/usnistgov/NEMO/wiki/Settings)
+4. In settings.py, paste the settings from [Settings](https://github.com/usnistgov/NEMO/blob/master/resources/settings.py)
 5. Make sure you have in settings.py:
     * `import os`
     * `BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))`
