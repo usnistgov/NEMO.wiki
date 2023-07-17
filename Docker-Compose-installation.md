@@ -137,7 +137,7 @@ http {
 }
 ```
 
-an example of nemo's `settings.py` can be found [here](https://github.com/usnistgov/NEMO/wiki/Settings)
+an example of nemo's `settings.py` can be found [here](https://github.com/usnistgov/NEMO/blob/master/resources/settings.py)
 
 # Usage
 
