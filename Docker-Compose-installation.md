@@ -70,7 +70,6 @@ http {
 
 	# HTTPS
 	# Uncomment the following lines for HTTPS:
-	# ssl on;
 	# ssl_certificate server.crt;
 	# ssl_certificate_key server.key;
 
