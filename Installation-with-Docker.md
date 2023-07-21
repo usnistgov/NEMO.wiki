@@ -57,7 +57,6 @@ server {
 #  https server
 server {
         listen 443 ssl http2;
-        ssl on;
 
         ssl_certificate        /etc/nginx/ssl/server_certificate.pem;
         ssl_certificate_key     /etc/nginx/ssl/server_certificate.key;
