@@ -63,7 +63,7 @@ If you are running Windows, I recommend installing [git bash](https://git-scm.co
 * "Script Path": `manage.py`
 * "Parameters": `runserver localhost:8000`
 2. In "Environment Variables", add `REMOTE_USER` key and value `captain`
-3. In "working directory", select the second NEMO folder (NEMO/NEMO)
+3. In "working directory", select the NEMO folder
 4. Click "Apply"
 
 You can now run your saved configuration and access NEMO at http://localhost:8000
