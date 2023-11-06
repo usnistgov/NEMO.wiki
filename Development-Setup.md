@@ -31,6 +31,18 @@ If you are running Windows, I recommend installing [git bash](https://git-scm.co
 5. Select "Virtualenv Environment". Base Interpreter should be already selected as the version you installed in step 1
 6. Click "Ok"
 
+### Enable Formatting with black
+Starting on version 5.0.0, NEMO uses [Black](https://github.com/psf/black) for formatting. In order to have your code style checked automatically:
+1. In the bottom of the Pycharm IDE, click "Terminal"
+2. Execute `pip install black` to install Black on NEMO VirtualEnv 
+3. Go to "File -> Settings" (windows) or "Pycharm -> Preferences" on MacOS.
+4. Go to "Editor -> Code Style -> Python" and uncheck "use tab character"
+5. Go to "Tools -> Black" and
+  * Enable the two check-boxes under "Use Black formatter:"
+  * Add `--line-length=120` in the "Settings" field
+6. Click "OK"
+
+
 ### Create Settings for NEMO
 1. In the left side panel, right click on the second NEMO folder (NEMO -> NEMO) and select "New -> Python File"
 2. Enter the name `settings` and confirm.
