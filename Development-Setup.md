@@ -44,13 +44,13 @@ Starting on version 5.0.0, NEMO uses [Black](https://github.com/psf/black) for f
 
 
 ### Create Settings for NEMO
-1. In the left side panel, right click on the second NEMO folder (NEMO -> NEMO) and select "New -> Python File"
+1. In the left side panel, right click on the main NEMO folder (not NEMO -> NEMO subfolder) and select "New -> Python File"
 2. Enter the name `settings` and confirm.
 3. In the settings.py file, if you see a notification to install package requirements, do it.
 4. In settings.py, paste the settings from [Settings](https://github.com/usnistgov/NEMO/blob/master/resources/settings.py)
 5. Make sure you have in settings.py:
     * `import os`
-    * `BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))`
+    * `BASE_DIR = os.path.dirname(os.path.abspath(__file__))`
     * `DEBUG = True`
     * `'NEMO.middleware.RemoteUserAuthenticationMiddleware'` is in middleware
     * Uncomment `AUTHENTICATION_BACKENDS = ['NEMO.views.authentication.RemoteUserAuthenticationBackend']`
@@ -65,8 +65,8 @@ Starting on version 5.0.0, NEMO uses [Black](https://github.com/psf/black) for f
 ### Initialize NEMO and populate database
 1. in the bottom of the Pycharm IDE, click "Terminal"
 2. execute `pip install .` (this step can take several minutes)
-3. execute `cd NEMO` then `python manage.py migrate`
-4. execute `python manage.py loaddata ../resources/fixtures/splash_pad.json`
+3. execute `python manage.py migrate`
+4. execute `python manage.py loaddata ./resources/fixtures/splash_pad.json`
 
 ### Start NEMO
 1. In the top right corner of Pycharm, click "Add Configuration..."
