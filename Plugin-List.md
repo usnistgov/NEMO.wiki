@@ -30,3 +30,6 @@ Developer: [Atlantis Labs](https://atlantislabs.io/)
 Developer: [4D Labs](http://www.4dlabs.ca/)
 * [NEMO-stockroom](https://gitlab.com/nemo-community/upenn/nemo-stockroom-cart): plugin allowing users to request consumables and staff to keep track and fulfill requests [![Latest Release](https://gitlab.com/nemo-community/upenn/nemo-stockroom-cart/-/badges/release.svg)](https://gitlab.com/nemo-community/upenn/nemo-stockroom-cart/-/releases)<br>
 Developer: [UPenn Singh Center](http://www.nano.upenn.edu/)
+* [NEMO-mqtt](https://gitlab.com/r-xyz/nemo-mqtt): plugin allowing support for MQTT interlocks [![Latest Release](https://img.shields.io/pypi/v/nemo-mqtt?label=Latest%20Release&color=blue
+)](https://gitlab.com/r-xyz/nemo-mqtt/-/releases)<br>
+Developer: [r-xyz](http://www.github.com/r-xyz)
