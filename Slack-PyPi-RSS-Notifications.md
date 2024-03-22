@@ -1,5 +1,3 @@
-# Slack PyPi RSS Notifications
-
 While this is not unique to NEMO, it may be useful for maintaining awareness of new versions of NEMO via Slack RSS notifications.
 
 More information about monitoring RSS feeds with Slack can be found on the Slack website at:
