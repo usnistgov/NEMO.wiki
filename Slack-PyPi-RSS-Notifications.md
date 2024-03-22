@@ -10,13 +10,6 @@ You can subscribe to a PyPi RSS feed by running the following Slack command in t
 `/feed subscribe https://pypi.org/rss/project/nemo/releases.xml`
 
 It should respond similarly:
-
-```
-Slackbot
-Feed subscribed: [PyPI recent updates for NEMO](https://pypi.org/rss/project/nemo/releases.xml)
-[5.3.1](https://pypi.org/project/nemo/5.3.1/)
-NEMO is a laboratory logistics web application. Use it to schedule reservations, control tool access, track maintenance issues, and more.
-```
 <img width="1125" alt="Screenshot 2024-03-22 at 1 08 25 PM" src="https://github.com/usnistgov/NEMO/assets/1127228/c491b3ea-cfae-4325-8015-bebbb7cc876a">
 
 Furthermore, you can add multiple feeds for each of the various NEMO (or NEMO-CE) packages, by running "`/feed subscribe <url>`" for each:
