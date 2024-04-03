@@ -6,6 +6,7 @@
 * [Interlock Setup](https://github.com/usnistgov/NEMO/wiki/Interlock-Setup)
 * [Settings](https://github.com/usnistgov/NEMO/blob/master/resources/settings.py)
 * [Audit log and tracking changes](https://github.com/usnistgov/NEMO/wiki/Audit-log-and-tracking-changes)
+* [Slack-PyPi-RSS-Notifications](https://github.com/usnistgov/NEMO/wiki/Slack-PyPi-RSS-Notifications)
 * Management commands
 
 ***
