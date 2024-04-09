@@ -60,4 +60,5 @@ URL: https://pypi.org/rss/project/NEMO-CE/releases.xml
 - `/feed subscribe https://pypi.org/rss/project/NEMO-stockroom/releases.xml`
 - `/feed subscribe https://pypi.org/rss/project/NEMO-reports/releases.xml`
 
-- `/feed subscribe https://pypi.org/rss/project/NEMO/releases.xml` OR `/feed subscribe https://pypi.org/rss/project/NEMO-CE/releases.xml`
+- `/feed subscribe https://pypi.org/rss/project/NEMO/releases.xml`
+  - OR `/feed subscribe https://pypi.org/rss/project/NEMO-CE/releases.xml`
