@@ -26,6 +26,8 @@ Developer: [Atlantis Labs](https://atlantislabs.io/)
 Developer: [Atlantis Labs](https://atlantislabs.io/)
 * [NEMO-reports](https://gitlab.com/nemo-community/atlantis-labs/nemo-reports): plugin adding a variety of reports to NEMO [![Latest Release](https://gitlab.com/nemo-community/atlantis-labs/nemo-reports/-/badges/release.svg)](https://gitlab.com/nemo-community/atlantis-labs/nemo-reports/-/releases)<br>
 Developer: [Atlantis Labs](https://atlantislabs.io/)
+* [NEMO-publications](https://gitlab.com/nemo-community/atlantis-labs/nemo-publications): plugin allowing users to report their publications by DOI and link tools and projects [![Latest Release](https://gitlab.com/nemo-community/atlantis-labs/nemo-publications/-/badges/release.svg)](https://gitlab.com/nemo-community/atlantis-labs/nemo-publications/-/releases)<br>
+Developer: [Atlantis Labs](https://atlantislabs.io/)
 * [NEMO-reporting](https://gitlab.com/nemo-community/4d-labs/nemo-reporting): plugin adding a variety of reports to NEMO [![Latest Release](https://gitlab.com/nemo-community/4d-labs/nemo-reporting/-/badges/release.svg)](https://gitlab.com/nemo-community/4d-labs/nemo-reporting/-/releases)<br>
 Developer: [4D Labs](http://www.4dlabs.ca/)
 * [NEMO-stockroom](https://gitlab.com/nemo-community/upenn/nemo-stockroom-cart): plugin allowing users to request consumables and staff to keep track and fulfill requests [![Latest Release](https://gitlab.com/nemo-community/upenn/nemo-stockroom-cart/-/badges/release.svg)](https://gitlab.com/nemo-community/upenn/nemo-stockroom-cart/-/releases)<br>
