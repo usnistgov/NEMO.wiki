@@ -1,4 +1,4 @@
-We recommend using [docker compose](https://docs.docker.com/compose/) as it greatly simplifies the management and maintenance of docker containers.
+We recommend using [docker compose](https://docs.docker.com/compose/) as it greatly simplifies the management and maintenance of docker containers. Docker compose is now part of the docker package, so there is no extra installation steps after installing docker.
 
 # Configuration
 
