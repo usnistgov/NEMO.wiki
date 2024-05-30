@@ -25,6 +25,10 @@ nemo/
 ## `settings.py` template for production deployment of NEMO
 An example can be found [on the settings page](https://github.com/usnistgov/NEMO/blob/master/resources/settings.py)
 
+# Collect static files
+
+`docker run --interactive --tty --volume /home/user/nemo:/nemo nanofab/nemo django-admin collectstatic`
+
 # Create a super user
 
 You will need to log in to NEMO in order to access and manage it. Create a "super user" with this command:
