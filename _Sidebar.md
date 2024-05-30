@@ -1,13 +1,14 @@
 ### Setup and use
 
 * [Feature Manual](https://nemo.nist.gov/public/NEMO_Feature_Manual.pdf)
-* [Quick Start](https://github.com/usnistgov/NEMO/wiki/NEMO-with-docker-Quick-Start)
 * [Initialization](https://github.com/usnistgov/NEMO/wiki/Initialization)
 * [Interlock Setup](https://github.com/usnistgov/NEMO/wiki/Interlock-Setup)
 * [Settings](https://github.com/usnistgov/NEMO/blob/master/resources/settings.py)
 * [Audit log and tracking changes](https://github.com/usnistgov/NEMO/wiki/Audit-log-and-tracking-changes)
 * [Slack PyPi RSS notifications](https://github.com/usnistgov/NEMO/wiki/Slack-PyPi-RSS-Notifications)
 * Management commands
+
+[comment]: <> (Quick Start https://github.com/usnistgov/NEMO/wiki/NEMO-with-docker-Quick-Start)
 
 ***
 
