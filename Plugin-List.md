@@ -34,6 +34,8 @@ Developer: [Atlantis Labs](https://atlantislabs.io/)
 Developer: [Atlantis Labs](https://atlantislabs.io/)
 * [NEMO-osticket](https://gitlab.com/nemo-community/atlantis-labs/nemo-osticket): plugin integrating osTicket with NEMO, allowing users to create and search for tickets directly in NEMO [![Latest Release](https://gitlab.com/nemo-community/atlantis-labs/nemo-osticket/-/badges/release.svg)](https://gitlab.com/nemo-community/atlantis-labs/nemo-osticket/-/releases)<br>
 Developer: [Atlantis Labs](https://atlantislabs.io/)
+* [NEMO-wago-interlocks](https://gitlab.com/nemo-community/atlantis-labs/nemo-wago-interlocks): plugin allowing support for WAGO interlocks in NEMO [![Latest Release](https://gitlab.com/nemo-community/atlantis-labs/nemo-wago-interlocks/-/badges/release.svg)](https://gitlab.com/nemo-community/atlantis-labs/nemo-wago-interlocks/-/releases)<br>
+Developer: [Atlantis Labs](https://atlantislabs.io/)
 * [NEMO-reporting](https://gitlab.com/nemo-community/4d-labs/nemo-reporting): plugin adding a variety of reports to NEMO [![Latest Release](https://gitlab.com/nemo-community/4d-labs/nemo-reporting/-/badges/release.svg)](https://gitlab.com/nemo-community/4d-labs/nemo-reporting/-/releases)<br>
 Developer: [4D Labs](http://www.4dlabs.ca/)
 * [NEMO-stockroom](https://gitlab.com/nemo-community/upenn/nemo-stockroom-cart): plugin allowing users to request consumables and staff to keep track and fulfill requests [![Latest Release](https://gitlab.com/nemo-community/upenn/nemo-stockroom-cart/-/badges/release.svg)](https://gitlab.com/nemo-community/upenn/nemo-stockroom-cart/-/releases)<br>
