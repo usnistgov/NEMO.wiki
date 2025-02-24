@@ -16,6 +16,15 @@ services:
 
 ## NEMO Plugins
 Here is a list of plugins for NEMO that we know of:
+* [NEMO-sensors](https://github.com/usnistgov/nemo-sensors/): plugin to connect and display sensor data with NEMO [![Latest Release](https://img.shields.io/pypi/v/nemo-sensors?label=Latest%20Release&color=blue
+)](https://github.com/usnistgov/nemo-sensors/tags)<br>
+Maintainer: [NIST CNST](https://www.nist.gov/cnst)
+* [NEMO-contracts](https://github.com/usnistgov/nemo-contracts/): plugin to keep track of service contracts and procurements with NEMO [![Latest Release](https://img.shields.io/pypi/v/nemo-contracts?label=Latest%20Release&color=blue
+)](https://github.com/usnistgov/nemo-contracts/tags)<br>
+Maintainer: [NIST CNST](https://www.nist.gov/cnst)
+* [NEMO-custom-forms](https://github.com/usnistgov/nemo-custom-forms/): plugin to create custom forms in NEMO from a PDF form and manage approvals and custom actions [![Latest Release](https://img.shields.io/pypi/v/nemo-custom-forms?label=Latest%20Release&color=blue
+)](https://github.com/usnistgov/nemo-custom-forms/tags)<br>
+Maintainer: [NIST CNST](https://www.nist.gov/cnst)
 * [NEMO-allauth](https://gitlab.com/nemo-community/atlantis-labs/nemo-allauth): plugin to use social authentication with NEMO [![Latest Release](https://gitlab.com/nemo-community/atlantis-labs/nemo-allauth/-/badges/release.svg)](https://gitlab.com/nemo-community/atlantis-labs/nemo-allauth/-/releases)<br>
 Maintainer: [Atlantis Labs](https://atlantislabs.io/)
 * [NEMO-billing](https://gitlab.com/nemo-community/atlantis-labs/nemo-billing): plugin to create rates and invoices in NEMO [![Latest Release](https://gitlab.com/nemo-community/atlantis-labs/nemo-billing/-/badges/release.svg)](https://gitlab.com/nemo-community/atlantis-labs/nemo-billing/-/releases)<br>
