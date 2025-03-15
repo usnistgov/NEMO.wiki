@@ -35,7 +35,7 @@ You will need to log in to NEMO in order to access and manage it. Create a "supe
 
 `docker run --interactive --tty --volume /home/user/nemo:/nemo nanofab/nemo django-admin createsuperuser`
 
-You will be prompted for a username, first name, last name, email address, and password. Enter the appropriate information. Note, that even though you enter a password, NEMO is designed to not store passwords in the database, therefore **the password you enter is discarded**. It will not work when you try to log in. NEMO relies exclusively on external authentication sources (such as LDAP or Kerberos) for authentication. Usernames are stored in NEMO, and these are authenticated against the external authentication source(s). So, your NEMO username must match the username of the external authentication source.
+You will be prompted for a username, first name, last name, email address. Enter the appropriate information. Note that **no passwords are stored in NEMO**, since NEMO relies exclusively on external authentication sources (such as LDAP or Kerberos) for authentication. Usernames are stored in NEMO, and these are authenticated against the external authentication source(s). So, your NEMO username must match the username of the external authentication source.
 
 # Running NEMO in Docker
 
