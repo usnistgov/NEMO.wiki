@@ -1,6 +1,6 @@
 NEMO can be deployed on a subpath/subfolder `nemo`, as long as you set the following variables:
 
-in `settings.py`:
+1. in `settings.py`:
 
 ```
 STATIC_URL = '/nemo/static/'
@@ -8,11 +8,6 @@ MEDIA_URL = '/nemo/media/'
 FORCE_SCRIPT_NAME = '/nemo'
 ```
 
-and in your `nginx.conf`:
+2. make sure the `location` in nginx is set to `/nemo`
 
-```
-location /nemo {
-    ...
-    proxy_set_header SCRIPT_NAME /nemo;
-}
-```
+3. and set the environment variable `GUNICORN_SCRIPT_NAME` to `/nemo` in docker/docker-compose
