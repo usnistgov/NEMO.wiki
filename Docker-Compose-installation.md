@@ -8,6 +8,7 @@ Given the following directory structure:
 |--- docker-compose.yml           # Docker-compose master configuration of all containers
 |--- nemo/
 |    |--- settings.py             # Nemo settings
+|    |--- logs/                   # Nemo logs folder
 |--- nginx/
 |    |--- nginx.conf              # Nginx configuration
 |    |--- server.crt              # Optional certificate
