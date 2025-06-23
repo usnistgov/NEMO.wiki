@@ -17,7 +17,6 @@ Given the following directory structure:
 here is an example of `docker-compose.yml`:
 
 ```
-version: '3'
 services:
   nginx:
     container_name: "nginx"
