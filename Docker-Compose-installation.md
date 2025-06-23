@@ -12,7 +12,6 @@ Given the following directory structure:
 |    |--- nginx.conf              # Nginx configuration
 |    |--- server.crt              # Optional certificate
 |    |--- server.key              # Optional private key
-|    |--- server.keytab           # Optional Kerberos keytab config file
 ```
 
 here is an example of `docker-compose.yml`:
