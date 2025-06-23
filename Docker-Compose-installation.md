@@ -92,12 +92,10 @@ http {
 	# NEMO
 	server {
 		listen 80;
-		#auth_gss off;
 		#server_name ;
 		set $upstream http://nemo:8000;
 
 		location / {
-			#auth_gss on;
 			proxy_set_header Host $host;
 			proxy_set_header X-Forwarded-Host $server_name;
 			proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -110,7 +108,6 @@ http {
 
 		# NEMO RESTful API
 		location /api {
-			auth_gss off;
 			proxy_set_header Host $host;
 			proxy_set_header X-Forwarded-Host $server_name;
 			proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
