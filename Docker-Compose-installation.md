@@ -22,16 +22,16 @@ version: '3'
 services:
   nginx:
     container_name: "nginx"
-    image: nanofab/nginx:3.1.0
+    image: nginx:1.28.0
     ports:
       - "80:80"
     volumes:
-      - ./nginx:/root/nginx
-      - ./nemo/static:/root/nginx/nemo
+      - ./nginx:/etc/nginx
+      - ./nemo/static:/etc/nginx/nemo
     restart: always
   nemo:
     container_name: "nemo"
-    image: nanofab/nemo:4.5.5
+    image: nanofab/nemo:7.1.4
     volumes:
       - ./nemo:/nemo
     restart: unless-stopped
@@ -40,7 +40,6 @@ services:
 and an example of `nginx.conf`:
 
 ```
-daemon off;
 worker_processes auto;
 worker_cpu_affinity auto;
 events {}
@@ -61,9 +60,9 @@ http {
 	log_format meaningful '$remote_addr $request_method $request_uri "$http_user_agent" $http_referer $request_length $bytes_sent $request_time';
 
 	# TLS
-	ssl_protocols TLSv1.2;
+	ssl_protocols TLSv1.2 TLSv1.3;
 	ssl_prefer_server_ciphers on;
-	ssl_ciphers 'ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-SHA384:ECDHE-RSA-AES256-SHA384:ECDHE-ECDSA-AES128-SHA256:ECDHE-RSA-AES128-SHA256';
+	ssl_ciphers 'ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-SHA384:ECDHE-ECDSA-AES128-SHA256';
 	ssl_session_timeout 1d;
 	ssl_session_cache shared:SSL:50m;
 	ssl_session_tickets off;
@@ -72,13 +71,6 @@ http {
 	# Uncomment the following lines for HTTPS:
 	# ssl_certificate server.crt;
 	# ssl_certificate_key server.key;
-
-	# Kerberos authentication
-	# Uncomment the following 2 lines to enable it:
-	# auth_gss on;
-	# auth_gss_keytab server.keytab;
-	# Uncomment this only if you want basic fallback when user doesn't have a valid Kerberos ticket
-	# auth_gss_allow_basic_fallback off;
 
 	# Docker internal DNS address
 	resolver 127.0.0.11 ipv6=off;
@@ -130,8 +122,8 @@ http {
 			proxy_pass $upstream;
 		}
 
-		location = /favicon.ico { alias /root/nginx/nemo/favicon.ico; }
-		location /static { alias /root/nginx/nemo; }
+		location = /favicon.ico { alias /etc/nginx/nemo/favicon.ico; }
+		location /static { alias /etc/nginx/nemo; }
 	}
 }
 ```
