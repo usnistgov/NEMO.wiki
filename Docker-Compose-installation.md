@@ -134,3 +134,24 @@ run `docker compose up -d` in the base folder to start everything
 run `docker exec --interactive --tty nemo django-admin createsuperuser`
 
 run `docker compose down` to stop and remove all containers
+
+# Remote user authentication setup
+NEMO doesn't do authentication, it only deal with authorization, so you will need a way to authenticate users (using LDAP, NEMO-Allauth, or REMOTE-USER authentication).
+
+After installing NEMO and creating a superuser, when testing, you can bypass authentication (or rather force it to authenticate a specific user) by following those steps to configure Remote user authentication:
+
+in `settings.py`:
+1. make sure you have `'NEMO.middleware.HTTPHeaderAuthenticationMiddleware',` in the list of middlewares.
+2. use `AUTHENTICATION_BACKENDS = ['NEMO.views.authentication.RemoteUserAuthenticationBackend']`
+3. use `AUTHENTICATION_HEADER = "AUTHORIZATION"`
+
+in nginx.conf:
+- use `"proxy_set_header Authorization <your_username>;"`
+
+This will tell NEMO that `<your_username>` is authenticated and log that user in automatically.
+
+In production, you will need to setup Nginx or Apache (or whichever webserver you are using) to do proper authentication and set the `Authorization` header accordingly.
+
+There are docker images for Nginx for Shibboleth and Kerberos/Spnego:
+- https://hub.docker.com/r/nanofab/nginx-shibboleth
+- https://hub.docker.com/r/nanofab/nginx-spnego
