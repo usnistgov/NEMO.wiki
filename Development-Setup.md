@@ -1,7 +1,7 @@
 For Windows Users, it is recommended to install all the programs as Administrator
 
 ### Download and Install Python
-1. Check if you have Python (3.6+) installed by running `python --version`
+1. Check if you have Python (3.10+) installed by running `python --version`
 2. If you don't have python on your system, download the latest version on [Python's Website](https://www.python.org/downloads/)
 3. Install it. Make sure to check "Add Python to PATH" on Windows
 
