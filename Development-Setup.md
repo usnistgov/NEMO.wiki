@@ -31,25 +31,6 @@ If you are running Windows, I recommend installing [git bash](https://git-scm.co
 5. Select "Virtualenv Environment". Base Interpreter should be already selected as the version you installed in step 1
 6. Click "Ok"
 
-### Enable Python Formatting with black
-Starting in version 5.0.0, NEMO uses [Black](https://github.com/psf/black) for python formatting. In order to have your code style checked automatically:
-1. In the bottom of the Pycharm IDE, click "Terminal"
-2. Execute `pip install black` to install Black on NEMO VirtualEnv
-3. Then either set it up in Pycharm or use pre-commit hooks
-4. To set it up directly in Pycharm:
-   1. Go to "File -> Settings" (windows) or "Pycharm -> Preferences" on MacOS.
-   2. Go to "Editor -> Code Style -> Python" and uncheck "use tab character"
-   3. Go to "Tools -> Black" or "Tools -> Actions on Save -> Black -> Configure" and
-     * Enable the two check-boxes under "Use Black formatter:"
-     * Add `--line-length=120` in the "Settings" field
-   4. Click "OK"
-
-### Enable HTML Formatting with djlint
-Starting in version 5.4.0, NEMO uses [djLint](https://github.com/djlint/djlint) for html formatting. In order to have your code style checked automatically:
-1. In the bottom of the Pycharm IDE, click "Terminal"
-2. Execute `pip install djlint` to install djLint on NEMO VirtualEnv
-3. Run `djlint . --reformat --max-attribute-length=100 --max-line-length=120` after making changes to html files or use pre-commit hooks (see below)
-
 ### Set up pre-commit hooks
 To make code formatting easier, it is recommended to set up pre-commit hooks to have both python and html files automatically formatted.
 1. In the bottom of the Pycharm IDE, click "Terminal"
