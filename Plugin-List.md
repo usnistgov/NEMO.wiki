@@ -2,16 +2,13 @@
 If you are using the NEMO docker container, we recommend using docker-compose. With docker-compose, you can install plugins using the following example:
 
 ```
-version: "3.5"
 services:
   nemo:
     container_name: nemo
-    image: nanofab/nemo:3.7.0
+    image: nanofab/nemo:8.0.0
     # Install NEMO-allauth and postgres driver
-    command: >
-      bash -c "pip install NEMO-allauth==1.8.0 &&
-               pip install psycopg2-binary==2.9.3 &&
-               /usr/local/bin/start_NEMO_in_Docker.sh"
+    environment:
+      - NEMO_EXTRA_PIP_PACKAGES=NEMO-allauth==2.1.1 psycopg["binary"]==3.3.4
 ```
 
 ## NEMO Plugins
@@ -24,6 +21,9 @@ Maintainer: [NIST CNST](https://www.nist.gov/cnst)
 Maintainer: [NIST CNST](https://www.nist.gov/cnst)
 * [NEMO-custom-forms](https://github.com/usnistgov/nemo-custom-forms/): plugin to create custom forms in NEMO from a PDF form and manage approvals and custom actions [![Latest Release](https://img.shields.io/pypi/v/nemo-custom-forms?label=Latest%20Release&color=blue
 )](https://github.com/usnistgov/nemo-custom-forms/tags)<br>
+Maintainer: [NIST CNST](https://www.nist.gov/cnst)
+* [NEMO-online-training](https://github.com/usnistgov/nemo-online-training/): plugin to create online trainings in NEMO for prospective and existing users [![Latest Release](https://img.shields.io/pypi/v/nemo-online-training?label=Latest%20Release&color=blue
+)](https://github.com/usnistgov/nemo-online-training/tags)<br>
 Maintainer: [NIST CNST](https://www.nist.gov/cnst)
 * [NEMO-allauth](https://gitlab.com/nemo-community/atlantis-labs/nemo-allauth): plugin to use social authentication with NEMO [![Latest Release](https://img.shields.io/pypi/v/nemo-allauth?label=Latest%20Release&color=blue
 )](https://gitlab.com/nemo-community/atlantis-labs/nemo-allauth/-/releases)<br>
