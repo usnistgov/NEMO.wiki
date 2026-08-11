@@ -1,6 +1,6 @@
 # Reporting security issues
 
-**Short version: please report security issues by emailing nemo.security@nist.gov.**
+**Short version: please report security issues by emailing cnstapplications@nist.gov.**
 
 Normal bugs in NEMO can be reported to the [NEMO issues page on GitHub](https://github.com/usnistgov/NEMO/issues), but due to the sensitive nature of security issues, we ask that they not be publicly reported in this fashion.
 
